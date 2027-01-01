@@ -6,7 +6,7 @@ METHOD:PUBLISH
 X-WR-CALNAME:완주 전 마지막 한 줄
 BEGIN:VEVENT
 UID:race-47-day@lastline-before-finish
-DTSTAMP:20270101T082345Z
+DTSTAMP:20270101T084259Z
 DTSTART;VALUE=DATE:20270704
 DTEND;VALUE=DATE:20270705
 SUMMARY:대회일 — 골드코스트 마라톤 (풀 42.195km 컷 6:40)
@@ -23,7 +23,7 @@ URL:https://woojin3456k-source.github.io/genrank-last-line-Public/race/%EA%
 END:VEVENT
 BEGIN:VEVENT
 UID:race-47-train@lastline-before-finish
-DTSTAMP:20270101T082345Z
+DTSTAMP:20270101T084259Z
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 SUMMARY:훈련 시작 D-12주 — 골드코스트 마라톤
@@ -34,7 +34,7 @@ URL:https://woojin3456k-source.github.io/genrank-last-line-Public/#cutoff
 END:VEVENT
 BEGIN:VEVENT
 UID:race-47-regdeadline@lastline-before-finish
-DTSTAMP:20270101T082345Z
+DTSTAMP:20270101T084259Z
 DTSTART;VALUE=DATE:20270108
 DTEND;VALUE=DATE:20270109
 SUMMARY:접수 마감 — 골드코스트 마라톤
