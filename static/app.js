@@ -12,23 +12,60 @@
   var esc = C.esc, pad = C.pad, r0 = C.r0, sgn = C.sgn, fmtHMS = C.fmtHMS, fmtPace = C.fmtPace, fmtKm = C.fmtKm, fmtNum = C.fmtNum, fmtWon = C.fmtWon, fmtSigned = C.fmtSigned;
   var BASE = D.base || './';
 
-  /* ---------- 데이터 스냅샷 확인 배지 ---------- */
+  /* ---------- 데이터 스냅샷 로딩(스켈레톤)·느린 응답 안내·재시도 배지 ---------- */
   (function snapshotCheck() {
     if (!window.fetch) return;
     var sc = document.querySelector('script[src$="assets/app.js"]');
     var src = sc ? (sc.getAttribute('src') || '') : '';
     var base = src.replace(/assets\/app\.js.*$/, '');
-    fetch(base + 'data/genrank-snapshot.json').then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(function (s) {
-      var ew = s && s.edition && s.edition.week_start, cur = D.edition && D.edition.week_start;
-      if (ew && cur && ew > cur) banner('새 에디션(' + ew + ')이 있습니다. 새로고침하면 최신 주 순위로 다시 계산합니다.');
-    }).catch(function () {
-      var ed = D.edition ? (D.edition.week_start + ' · v' + D.edition.methodology_version) : '';
-      banner('데이터 스냅샷 파일을 불러오지 못했습니다. 화면은 내장 스냅샷(' + ed + ')으로 계산합니다.');
-    });
-    function banner(msg) { var el = $('data-banner'); if (el) { el.textContent = msg; el.hidden = false; } }
+    var SLOW_MS = 2000;
+    var loadingEl = $('snap-loading'), slowEl = $('snap-slow'), retrySlow = $('snap-retry'), bannerEl = $('data-banner'), mainEl = $('main');
+    var slowTimer = null;
+
+    function setBusy(on) { if (mainEl) mainEl.setAttribute('aria-busy', on ? 'true' : 'false'); }
+    function showBanner(msg, withRetry) {
+      if (!bannerEl) return;
+      bannerEl.textContent = '';
+      var span = document.createElement('span');
+      span.textContent = msg;
+      bannerEl.appendChild(span);
+      if (withRetry) {
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'btn btn-ghost btn-xs'; btn.id = 'data-retry'; btn.textContent = '다시 시도';
+        btn.addEventListener('click', load);
+        bannerEl.appendChild(btn);
+      }
+      bannerEl.hidden = false;
+    }
+    function hideBanner() { if (bannerEl) { bannerEl.hidden = true; bannerEl.textContent = ''; } }
+    function load() {
+      hideBanner();
+      if (slowEl) slowEl.hidden = true;
+      if (loadingEl) loadingEl.hidden = false;
+      setBusy(true);
+      clearTimeout(slowTimer);
+      slowTimer = setTimeout(function () { if (loadingEl && !loadingEl.hidden && slowEl) slowEl.hidden = false; }, SLOW_MS);
+      fetch(base + 'data/genrank-snapshot.json', { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (s) {
+        clearTimeout(slowTimer);
+        if (loadingEl) loadingEl.hidden = true;
+        if (slowEl) slowEl.hidden = true;
+        setBusy(false);
+        var ew = s && s.edition && s.edition.week_start, cur = D.edition && D.edition.week_start;
+        if (ew && cur && ew > cur) showBanner('새 에디션(' + ew + ')이 있습니다. 새로고침하면 최신 주 순위로 다시 계산합니다.', false);
+      }).catch(function () {
+        clearTimeout(slowTimer);
+        if (loadingEl) loadingEl.hidden = true;
+        if (slowEl) slowEl.hidden = true;
+        setBusy(false);
+        var ed = D.edition ? (D.edition.week_start + ' · v' + D.edition.methodology_version) : '';
+        showBanner('데이터 스냅샷 파일을 불러오지 못했습니다. 화면은 내장 스냅샷(' + ed + ')으로 계산합니다. [다시 시도]를 눌러 다시 불러와 보세요.', true);
+      });
+    }
+    if (retrySlow) retrySlow.addEventListener('click', load);
+    load();
   })();
 
   /* ---------- 오류 배너 공통 ---------- */
@@ -179,6 +216,22 @@
       $('rr-flips').textContent = res.moved;
       $('rr-flip-sub').textContent = '탈락 ' + res.race_eliminated.length + '개 + 순위 이동';
 
+      /* 첫 화면(히어로) 실시간 판정 + 현재 조건 요약 */
+      var hv = $('hero-verdict');
+      if (hv) hv.setAttribute('data-verdict', res.race_survivors_empty ? 'over' : (res.flip ? 'over' : 'ok'));
+      var hStamp = $('hero-stamp'); if (hStamp) hStamp.textContent = stateWord;
+      var hFlip = $('hero-flip'); if (hFlip) hFlip.textContent = res.flip_sentence;
+      var hMini = $('hero-mini');
+      if (hMini) {
+        var mini = '';
+        if (aiTop) mini = 'AI 1위 ' + aiTop.name + ' ' + sgn(aiTop.margin) + '분 ' + (aiTop.reason ? '탈락' : '통과');
+        if (top) mini += (mini ? ' ' : '') + '→ 내 조건 1위 ' + top.name + ' (여유 ' + sgn(top.margin) + '분)';
+        else if (aiTop) mini += ' → 컷 안에 드는 대회 없음';
+        hMini.textContent = mini + ' · 바뀐 순위 ' + res.moved + '개';
+      }
+      var rrCur = $('rr-current');
+      if (rrCur) rrCur.textContent = '목표 ' + fmtHMS(rr.goalMin) + ' · 주간 ' + rr.weekly + 'km · 예산 ' + fmtWon(rr.budget);
+
       var tbody = $('rr-race-tbody'), table = $('rr-race-table'), empty = $('rr-race-empty');
       tbody.innerHTML = res.race_ranked.map(raceRowHtml).join('') + res.race_eliminated.map(raceRowHtml).join('');
       if (res.race_survivors_empty) {
@@ -206,7 +259,7 @@
       $('sc-moved').textContent = res.moved + '개';
       $('sc-shoe').textContent = res.shoe_sentence;
       $('rr-race-sub').textContent = '풀 42.195km · ' + (rr.onlyUpcoming ? '예정 대회만' : '2026년 지난 대회 포함') + ' · 안전 등급 → GenRank 순위';
-      document.querySelectorAll('#rr-presets .chip').forEach(function (b) { b.classList.toggle('is-on', Number(b.dataset.min) === r0(rr.goalMin)); });
+      document.querySelectorAll('#rr-presets .chip').forEach(function (b) { var on = Number(b.dataset.min) === r0(rr.goalMin); b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       syncBookButtons();
       updateHash();
       return res;

@@ -412,3 +412,86 @@ h2{margin:0 0 12px;font-size:clamp(26px,4.8vw,46px);line-height:1.13;letter-spac
 #cost-table{min-width:620px}
 #cut-table td a,#cost-table td a,.tbl-rerank td a{word-break:keep-all}
 #cut-table th:first-child,#cut-table td:first-child{min-width:150px}
+
+/* ================= v3: 첫 화면 입력 · 반전 요약 카드 · 로딩/느린 응답 ================= */
+.hero-v3 > .wrap{position:relative;padding-top:16px;padding-bottom:24px}
+@media(min-width:900px){.hero-v3 > .wrap{padding-top:20px;padding-bottom:28px}}
+.hero-hook{margin:0 0 12px}
+.hero-hook .eyebrow{margin:0 0 5px}
+h1.hook{margin:0;font-size:clamp(29px,4.2vw,50px);line-height:1.04;letter-spacing:-.045em;font-weight:800;word-break:keep-all}
+@media(max-width:700px){h1.hook{font-size:clamp(28px,8.2vw,36px)}}
+
+.hero-tool{display:grid;grid-template-columns:1fr;border:2px solid var(--ink);background:var(--paper2);margin-top:10px}
+@media(min-width:960px){.hero-tool{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)}}
+.ctrl-hero{padding:12px 13px;display:flex;flex-direction:column;gap:9px;border-bottom:2px solid var(--ink);min-width:0}
+@media(min-width:960px){.ctrl-hero{padding:14px 18px;border-bottom:0;border-right:2px solid var(--ink)}}
+.goal-row{display:grid;grid-template-columns:1fr;gap:8px;align-items:end}
+@media(min-width:520px){.goal-row{grid-template-columns:132px 1fr;gap:12px}}
+@media(min-width:960px) and (max-width:1059px){.goal-row{grid-template-columns:1fr}}
+.preset-block{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ctrl-hero .fld-goal input{font-size:clamp(28px,6.8vw,36px);padding:1px 10px 3px;line-height:1.12}
+@media(min-width:520px){.ctrl-hero .fld-goal .lbl{flex-direction:column;align-items:flex-start;gap:1px;line-height:1.25}}
+.ctrl-hero .chip{padding:6px 8px;font-size:12px}
+.ctrl-hero .hint{font-size:11px;line-height:1.45}
+.ctrl-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+.ctrl-pair .input-unit{gap:5px;font-size:11.5px}
+.ctrl-pair .input-unit input{width:96px;padding:6px 6px;font-size:14.5px}
+@media(max-width:340px){.ctrl-pair{grid-template-columns:1fr}}
+
+.hero-verdict{padding:12px 13px;display:flex;flex-direction:column;gap:7px;min-width:0;background:var(--paper2)}
+@media(min-width:960px){.hero-verdict{padding:14px 20px}}
+.hv-line{font-size:clamp(17px,3.5vw,22px);line-height:1.36;font-weight:800}
+@media(min-width:960px){.hv-line{font-size:clamp(18px,1.72vw,23px)}}
+.hv-mini{margin:0;font-size:11.5px;line-height:1.5;color:var(--ink2);font-weight:600;word-break:keep-all}
+.hv-cta{margin:0;font-size:11.5px;font-weight:700}
+.hv-cta a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.hv-cta a:hover{color:var(--red)}
+
+.flip-card{position:relative;margin:14px 0 0;padding:12px 14px 10px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);box-shadow:6px 6px 0 var(--red)}
+@media(min-width:900px){.flip-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:24px;padding:13px 20px 11px}}
+.flip-card .fc-top{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:3px 14px;padding-bottom:6px;border-bottom:1px solid #3a3833;font-size:10px;font-weight:700;letter-spacing:.08em;color:#b9b4a8}
+.fc-kicker{color:#ff7a5c}
+.fc-big{grid-column:1;margin:9px 0 3px;font-size:clamp(20px,3vw,28px);font-weight:900;line-height:1.16;letter-spacing:-.035em;word-break:keep-all}
+.fc-num{display:inline-block;font-size:1.55em;line-height:.9;color:#ff5a3c;vertical-align:-.06em;font-variant-numeric:tabular-nums}
+.fc-sub{grid-column:1;margin:0;font-size:12px;line-height:1.55;color:#d8d3c8;word-break:keep-all}
+.fc-picks{grid-column:2;grid-row:2/4;list-style:none;margin:9px 0 0;padding:0;border-top:1px solid #3a3833}
+.fc-picks li{display:flex;align-items:baseline;gap:6px;padding:4px 0;border-bottom:1px solid #3a3833;font-size:12px;line-height:1.35}
+.fc-m{flex:none;min-width:126px;color:#b9b4a8}
+.fc-a{color:#ff7a5c}
+.fc-picks strong{font-weight:700;color:var(--paper);word-break:keep-all}
+.fc-link{grid-column:1/-1;margin:8px 0 0;font-size:11.5px;font-weight:600}
+.fc-link a{color:var(--paper)}
+.fc-link a:hover{color:#ff7a5c}
+@media(max-width:560px){.fc-m{min-width:112px;font-size:11.5px}.fc-picks li{font-size:11.5px}}
+
+.hero-context{margin-top:22px;padding-top:16px;border-top:1.5px solid var(--ink)}
+.hero-context .hero-lede{margin:0 0 14px;max-width:72ch;font-size:14.5px;line-height:1.62}
+.hero-context-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:18px}
+@media(min-width:900px){.hero-context-grid{grid-template-columns:320px 1fr;gap:36px;align-items:start}}
+.hero-context .hero-bib{max-width:320px;transform:none}
+.hero-context .hero-bib .bib-num{font-size:clamp(64px,9vw,92px)}
+.hero-context .statband{border-top:1.5px solid var(--ink)}
+.hero-context .hero-jump .btn{cursor:pointer}
+
+.tool-rerank{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.ctrl-sum{justify-content:center;gap:8px}
+.rr-cur{margin:0;font-size:clamp(17px,2.3vw,22px);font-weight:800;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums;word-break:keep-all}
+@media(max-width:959px){.tool-rerank{grid-template-columns:1fr}}
+
+.snapstatus{min-height:0}
+.snap-loading{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:7px 10px;border:1.5px solid var(--hair2);background:var(--paper2);font-size:12px;color:var(--muted)}
+.snap-loading-t{margin-left:2px}
+.skeleton{display:inline-block;height:10px;background:linear-gradient(90deg,#e4dfd2 25%,#f4f1e8 50%,#e4dfd2 75%);background-size:200% 100%;animation:skl 1.1s linear infinite}
+.sk-a{width:74px}.sk-b{width:40px}.sk-c{width:56px}
+@keyframes skl{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skeleton{animation:none}}
+.snap-slow{margin:8px 0 0;padding:8px 10px;border:2px solid var(--red);background:var(--paper2);color:var(--ink);font-size:12.5px;font-weight:600;line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;word-break:keep-all}
+.snap-slow .btn{margin-left:auto}
+
+@media(max-width:700px){
+  .hero-v3 > .wrap{padding-top:12px;padding-bottom:18px}
+  .ctrl-hero .hint{display:none}
+  .hero-hook{margin-bottom:9px}
+  .hero-tool{margin-top:8px}
+  .hero-context{margin-top:18px;padding-top:14px}
+}

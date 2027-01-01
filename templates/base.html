@@ -53,6 +53,10 @@
 </header>
 
 <main id="main">
+<div class="wrap"><div class="snapstatus" id="snap-status" role="status" aria-live="polite" aria-atomic="true">
+  <div class="snap-loading" id="snap-loading" hidden><span class="skeleton sk-a" aria-hidden="true"></span><span class="skeleton sk-b" aria-hidden="true"></span><span class="skeleton sk-c" aria-hidden="true"></span><span class="snap-loading-t">최신 스냅샷을 불러오는 중…</span></div>
+  <div class="snap-slow" id="snap-slow" hidden><span>데이터를 불러오는 데 시간이 걸리고 있어요 · 기본 스냅샷으로 먼저 계산합니다</span><button type="button" class="btn btn-ghost btn-xs" id="snap-retry">다시 시도</button></div>
+</div></div>
 <div class="wrap"><div class="errbanner" id="data-banner" role="status" aria-live="polite" hidden></div></div>
 <div class="wrap"><div class="errbanner" id="data-error" role="alert" hidden>계산 데이터를 불러오지 못했습니다. 새로고침(F5)하거나, 아래 정적 순위표·설명을 그대로 확인해 주세요.</div></div>
 {% block content %}{% endblock %}

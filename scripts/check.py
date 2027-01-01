@@ -547,6 +547,72 @@ def main() -> int:
     else:
         notes.append("Node 실행 파일을 찾지 못해 JS 코어 테스트 생략 (LASTLINE_NODE 지정 시 실행)")
 
+    # ================= v3 검증 =================
+    # 18) 첫 화면(히어로) 입력 → 실시간 판정 → 반전 요약 카드 → 배경 설명 순서
+    idx_rerank = home.find('<section class="sec" id="rerank"')
+    hero = home[:idx_rerank] if idx_rerank > 0 else ""
+    for must in ('id="rr-goal"', 'id="rr-weekly"', 'id="rr-budget"', 'id="rr-presets"', 'id="hero-flip"', 'id="hero-mini"', 'id="hero-verdict"', 'id="flipcard"'):
+        if must not in hero:
+            fails.append(f"v3 첫 화면(히어로)에 {must} 없음")
+    order = [hero.find('id="rr-goal"'), hero.find('id="hero-flip"'), hero.find('id="flipcard"'), hero.find('class="hero-context"')]
+    if not (order[0] < order[1] < order[2] < order[3]):
+        fails.append(f"v3 첫 화면 순서(입력→판정→반전카드→배경설명) 어긋남: {order}")
+    chips = hero[hero.find('id="rr-presets"'):hero.find('id="rr-presets"') + 1400]
+    if 'data-min="285"' not in chips or '>4:45<' not in chips or 'data-min="310"' not in chips or '>5:10<' not in chips:
+        fails.append("v3 목표 기록 프리셋 4:45·5:10 누락")
+    v3_must = [
+        "실시간 판정", 'role="status"', 'aria-live="polite"', 'aria-atomic="true"',
+        "6개 AI가 1위로 부른 러닝화는", "개의 서로 다른 1위", "Naver AI Tab", "밸롭 썬더R2", "아식스 노바블라스트 시리즈",
+        "THE REVERSAL", "GenRank 러닝화 순위 원본",
+        'id="snap-loading"', 'id="snap-slow"', 'id="snap-retry"', "skeleton",
+        "데이터를 불러오는 데 시간이 걸리고 있어요 · 기본 스냅샷으로 먼저 계산합니다", "다시 시도",
+        "첫 화면에서 바꾸면 즉시 반영", 'id="rr-current"',
+    ]
+    for must in v3_must:
+        if must not in home:
+            fails.append(f"v3 홈 정적 HTML에 '{must}' 없음")
+    appjs = (APP / "static" / "app.js").read_text(encoding="utf-8")
+    for must in ("SLOW_MS = 2000", "snap-retry", "data-retry", "aria-busy", "hero-flip", "hero-mini", "rr-current"):
+        if must not in appjs:
+            fails.append(f"v3 app.js에 '{must}' 없음")
+    css = (APP / "static" / "styles.css").read_text(encoding="utf-8")
+    for must in (".snap-loading", ".skeleton", "@keyframes skl", ".flip-card", ".hero-tool"):
+        if must not in css:
+            fails.append(f"v3 styles.css에 '{must}' 없음")
+    notes.append("v3 첫 화면 입력(목표·4:45/5:10 프리셋·주간·예산)→실시간 판정→반전 요약 카드(6개 AI 5개 1위)→배경 설명 순서 · 스켈레톤/느린 응답 배너/재시도 요소 확인")
+
+    # 19) v3 README 최상단(100줄 이내) API 경로·측정 주·방법론·산출 로직 + docs 스크린샷
+    readme_p = APP / "README.md"
+    if not readme_p.exists():
+        fails.append("README.md 없음")
+    else:
+        rl = readme_p.read_text(encoding="utf-8").splitlines()
+        head = "\n".join(rl[:100])
+        if head.count("/api/v2") < 10:
+            fails.append(f"README 첫 100줄에 /api/v2 경로가 10개 미만({head.count('/api/v2')}) — 최상단 배치 필요")
+        for must in ("2026-12-27", "v7.3", "GET /api/v2", "핵심 산출 로직", "docs/desktop-v3.png", "docs/mobile-v3.png"):
+            if must not in head:
+                fails.append(f"README 첫 100줄에 '{must}' 없음")
+        for bw in banned_names:
+            if bw in "\n".join(rl):
+                fails.append(f"README에 금지 표기 '{bw}' 발견")
+        if KEY_RE.search("\n".join(rl)):
+            fails.append("README에 API 키 형식 문자열 발견")
+        notes.append(f"README 첫 100줄에 GenRank API v2 경로 {head.count('/api/v2')}건·측정 주 2026-12-27·방법론 v7.3·산출 로직 요약표·v3 스크린샷 임베드 확인")
+    for fn, wmin in (("desktop-v3.png", 1280), ("mobile-v3.png", 390)):
+        fp = APP / "docs" / fn
+        if not fp.exists():
+            fails.append(f"docs/{fn} 없음 (브라우저 검수 스크린샷)")
+        else:
+            raw = fp.read_bytes()[:24]
+            if raw[:8] != b"\x89PNG\r\n\x1a\n":
+                fails.append(f"docs/{fn}: PNG 아님")
+            else:
+                w = int.from_bytes(raw[16:20], "big"); h = int.from_bytes(raw[20:24], "big")
+                if w < wmin or h <= 0:
+                    fails.append(f"docs/{fn}: 크기 {w}×{h}")
+    notes.append("docs/desktop-v3.png(1280×720)·docs/mobile-v3.png 존재 · README 임베드")
+
     # 17) 선택: 브라우저 검수(Playwright)
     if os.environ.get("LASTLINE_BROWSER_QA") == "1":
         qa = APP / "scripts" / "qa_browser.py"

@@ -18,8 +18,10 @@ from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent
 DIST = APP / "dist"
-OUT = APP.parent / "v2-shots"
+OUT = APP.parent / "v3-shots"
+DOCS = APP / "docs"
 OUT.mkdir(parents=True, exist_ok=True)
+DOCS.mkdir(parents=True, exist_ok=True)
 PORT = 8791
 BASE = f"http://127.0.0.1:{PORT}/"
 
@@ -62,7 +64,7 @@ def main() -> int:
     srv = start_server()
     with sync_playwright() as p:
         b = p.chromium.launch(headless=True, args=["--no-sandbox"])
-        ctx = b.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True)
+        ctx = b.new_context(viewport={"width": 1280, "height": 720}, accept_downloads=True)
         ctx.set_default_timeout(6000)
         ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=f"http://127.0.0.1:{PORT}")
         errs: list[str] = []
@@ -77,6 +79,7 @@ def main() -> int:
         pn = ctx_nojs.new_page()
         pn.goto(BASE, wait_until="load")
         for sel in ["#rr-flip", "#rr-top", "#rr-top-sub", "#rr-ai-top", "#rr-ai-top-sub", "#rr-flips", "#rr-flip-sub",
+                    "#hero-flip", "#hero-mini", "#hero-stamp", "#rr-current",
                     "#sc-big", "#sc-sub", "#sc-goal", "#sc-weekly", "#sc-budget", "#sc-moved", "#sc-shoe",
                     "#rr-race-tbody", "#rr-shoe-tbody", "#rr-shoe-out", "#cut-tbody", "#cost-tbody"]:
             a, c = norm(pn.inner_text(sel)), norm(pg.inner_text(sel))
@@ -89,6 +92,36 @@ def main() -> int:
         check("도쿄 마라톤" in pg.inner_text("#rr-top"), "기본 내 조건 1위 = 도쿄 마라톤")
         check(pg.evaluate("document.getElementById('data-banner').hidden") is True, "스냅샷 정상 로드 시 배지 숨김")
         check(pg.evaluate("location.hash").startswith("#goal=5:10") or "%3A" in pg.evaluate("location.hash"), "주소 해시에 재정렬 조건 기록 " + pg.evaluate("location.hash"))
+
+        # ---- 1b) v3: 첫 화면(above the fold) 입력·실시간 판정 + 반전 요약 카드 ----
+        def in_view(page, sel, vh, vw):
+            r = page.evaluate("(s)=>{const e=document.querySelector(s); if(!e) return null; const r=e.getBoundingClientRect(); return [r.left,r.top,r.right,r.bottom,r.width,r.height];}", sel)
+            if not r:
+                return False, None
+            ok = (r[4] > 0 and r[5] > 0 and r[0] >= -1 and r[1] >= -1 and r[2] <= vw + 1 and r[3] <= vh + 1)
+            return ok, [round(x) for x in r]
+
+        for sel in ["#rr-goal", '#rr-presets [data-min="285"]', '#rr-presets [data-min="310"]', "#rr-weekly", "#rr-budget", "#hero-flip"]:
+            ok, r = in_view(pg, sel, 720, 1280)
+            check(ok, f"PC 1280×720 첫 뷰포트 안에 {sel}" + ("" if ok else f" rect={r}"))
+        check(pg.inner_text('#rr-presets [data-min="285"]').strip() == "4:45" and pg.inner_text('#rr-presets [data-min="310"]').strip() == "5:10", "목표 기록 프리셋 4:45·5:10 표시")
+        check(pg.inner_text("#hero-flip") == pg.inner_text("#rr-flip"), "히어로 실시간 판정 문장 = 재정렬 결과 문장")
+        hv_b = pg.evaluate("(s)=>{const r=document.querySelector(s).getBoundingClientRect(); return [r.top,r.bottom];}", "#hero-verdict")
+        fc_t = pg.evaluate("(s)=>{const r=document.querySelector(s).getBoundingClientRect(); return [r.top,r.bottom];}", "#flipcard")
+        check(fc_t[0] >= hv_b[1] - 1 and (fc_t[0] - hv_b[1]) <= 30, f"반전 요약 카드가 첫 화면 결과 바로 아래 (결과 하단 {round(hv_b[1])} → 카드 상단 {round(fc_t[0])})")
+        fc_txt = pg.inner_text("#flipcard")
+        check("5개의 서로 다른 1위" in fc_txt and "Naver AI Tab" in fc_txt and "밸롭 썬더R2" in fc_txt and "아식스 노바블라스트 시리즈" in fc_txt, "반전 카드: 6개 AI가 낸 5개의 다른 1위·모델별 1위")
+        check(pg.get_attribute("#hero-verdict", "role") == "status" and pg.get_attribute("#hero-verdict", "aria-live") == "polite", "히어로 판정 role=status · aria-live=polite")
+        pg.screenshot(path=str(DOCS / "desktop-v3.png"), full_page=False)
+        # 첫 화면 프리셋 클릭 → 실시간 재계산
+        pg.click('#rr-presets [data-min="285"]'); pg.wait_for_timeout(150)
+        hf445 = pg.inner_text("#hero-flip")
+        check(pg.input_value("#rr-goal") == "4:45" and "+15분 여유(주의)" in hf445 and "도쿄 마라톤" in hf445 and hf445 == pg.inner_text("#rr-flip"), "4:45 프리셋 클릭 → 첫 화면 판정 즉시 갱신(+15분 주의 → 안전 등급 1위 도쿄)")
+        check(pg.get_attribute('#rr-presets [data-min="285"]', "aria-pressed") == "true" and pg.get_attribute('#rr-presets [data-min="310"]', "aria-pressed") == "false", "선택 프리셋 aria-pressed 동기화")
+        pg.click('#rr-presets [data-min="240"]'); pg.wait_for_timeout(150)
+        check(pg.input_value("#rr-goal") == "4:00" and "내 조건에서도 1위" in pg.inner_text("#hero-flip"), "4:00 프리셋 클릭 → 순위 유지 판정")
+        pg.click('#rr-presets [data-min="310"]'); pg.wait_for_timeout(150)
+        check(pg.input_value("#rr-goal") == "5:10" and "서울마라톤" in pg.inner_text("#hero-flip") and "-10분 탈락" in pg.inner_text("#hero-flip"), "5:10 프리셋 클릭 → 반전 판정 복귀")
 
         # ---- 2) PC 레이아웃: 가로 넘침 0 ----
         ov = pg.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
@@ -261,13 +294,36 @@ def main() -> int:
         pg.click("#arch-hist-clear"); pg.wait_for_timeout(220)
         check("아직 저장한 목표 기록이 없습니다" in pg.inner_text("#arch-history"), "기록 전체 삭제 → 빈 상태")
 
-        # ---- 9) 데이터 배너: 스냅샷 로드 실패 ----
+        # ---- 9) 데이터 배너: 스냅샷 로드 실패 + 다시 시도 · 2초 이상 느린 응답 ----
         pg3 = ctx.new_page(); attach_err(pg3, errs)
         pg3.route("**/data/genrank-snapshot.json", lambda route: route.abort())
         pg3.goto(BASE, wait_until="load"); pg3.wait_for_timeout(700)
         check(pg3.is_visible("#data-banner") and "불러오지 못했습니다" in pg3.inner_text("#data-banner"), "스냅샷 로드 실패 → 안내 배지 표시")
         check("서울마라톤" in pg3.inner_text("#rr-flip"), "스냅샷 실패에도 재정렬은 내장 데이터로 동작")
+        check(pg3.is_visible("#data-retry"), "스냅샷 실패 배지에 [다시 시도] 버튼")
+        pg3.unroute("**/data/genrank-snapshot.json")
+        pg3.click("#data-retry"); pg3.wait_for_timeout(700)
+        check(pg3.is_hidden("#data-banner") and pg3.is_hidden("#snap-loading"), "다시 시도 성공 → 오류 배지 닫힘")
         pg3.close()
+
+        # 2초 이상 지연: 스켈레톤 → 느린 응답 안내 배너 + 재시도 버튼 → 도착하면 사라짐
+        pg6 = ctx.new_page(); attach_err(pg6, errs)
+        held = []
+        pg6.route("**/data/genrank-snapshot.json", lambda route: held.append(route))
+        pg6.goto(BASE, wait_until="domcontentloaded"); pg6.wait_for_timeout(600)
+        check(pg6.is_visible("#snap-loading") and pg6.locator("#snap-loading .skeleton").count() >= 3, "스냅샷 로딩 중 스켈레톤·로딩 문구 표시")
+        check(pg6.is_hidden("#snap-slow"), "로딩 2초 미만에는 느린 응답 배너 숨김")
+        check(pg6.get_attribute("#snap-status", "role") == "status" and pg6.get_attribute("#snap-status", "aria-live") == "polite", "로딩 상태 영역 role=status · aria-live=polite")
+        pg6.wait_for_timeout(1700)
+        check(pg6.is_visible("#snap-slow") and "시간이 걸리고 있어요" in pg6.inner_text("#snap-slow") and "기본 스냅샷으로 먼저 계산합니다" in pg6.inner_text("#snap-slow"), "2초 이상 지연 → 친절한 느린 응답 안내 배너")
+        check(pg6.is_visible("#snap-retry"), "느린 응답 배너에 [다시 시도] 버튼")
+        check("서울마라톤" in pg6.inner_text("#hero-flip") and pg6.input_value("#rr-goal") == "5:10", "지연 중에도 기본 스냅샷으로 먼저 계산")
+        snap_txt = (DIST / "data" / "genrank-snapshot.json").read_text(encoding="utf-8")
+        if held:
+            held[0].fulfill(status=200, content_type="application/json; charset=utf-8", body=snap_txt)
+        pg6.wait_for_timeout(500)
+        check(pg6.is_hidden("#snap-slow") and pg6.is_hidden("#snap-loading"), "스냅샷 도착 → 느린 응답 배너·스켈레톤 사라짐")
+        pg6.close()
 
         # ---- 10) localStorage 차단 환경 ----
         ctx_block = b.new_context(viewport={"width": 1280, "height": 900})
@@ -288,10 +344,15 @@ def main() -> int:
         pm.goto(BASE, wait_until="load"); pm.wait_for_timeout(700)
         ovm = pm.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
         check(ovm[0] <= ovm[1] + 1, f"모바일 390 가로 넘침 없음 ({ovm[0]} ≤ {ovm[1]})")
+        for sel in ["#rr-goal", '#rr-presets [data-min="285"]', '#rr-presets [data-min="310"]', "#rr-weekly", "#rr-budget", "#hero-flip"]:
+            ok, r = in_view(pm, sel, 844, 390)
+            check(ok, f"모바일 390×844 첫 뷰포트 안에 {sel}" + ("" if ok else f" rect={r}"))
+        check(pm.inner_text("#hero-flip") == pm.inner_text("#rr-flip"), "모바일 히어로 판정 = 재정렬 결과 문장")
+        pm.screenshot(path=str(DOCS / "mobile-v3.png"), full_page=False)
         # 요소가 화면 밖으로 잘리지 않았는지: 주요 버튼·입력의 오른쪽 경계 ≤ 뷰포트
         clipped = pm.evaluate("""() => {
           const bad = [];
-          document.querySelectorAll('#rerank button, #rerank input, #rerank a.btn, #cutoff button, #cutoff input, #cutoff a.btn, #archive button, .share-row button, .filterbar input').forEach(el => {
+          document.querySelectorAll('#rerank button, #rerank input, #rerank a.btn, #cutoff button, #cutoff input, #cutoff a.btn, #archive button, .share-row button, .filterbar input, .hero-v3 button, .hero-v3 input, .hero-v3 a.btn').forEach(el => {
             if (el.closest('.scroll-x')) return;
             const r = el.getBoundingClientRect();
             if (r.width > 0 && (r.right > window.innerWidth + 1 || r.left < -1)) bad.push((el.id || el.textContent || el.tagName).slice(0, 30) + ':' + Math.round(r.left) + '-' + Math.round(r.right));
@@ -300,7 +361,7 @@ def main() -> int:
         }""")
         check(len(clipped) == 0, "모바일 주요 버튼·입력 뷰포트 밖 잘림 0건" + ("" if not clipped else " " + str(clipped[:5])))
         overlap = pm.evaluate("""() => {
-          const sels = ['#rr-result', '#rr-sharecard', '#rr-race-table', '#rr-shoe-table', '#cut-result', '#cost-table', '.filterbar', '#archive'];
+          const sels = ['#hero-verdict', '#flipcard', '#rr-result', '#rr-sharecard', '#rr-race-table', '#rr-shoe-table', '#cut-result', '#cost-table', '.filterbar', '#archive'];
           const rects = sels.map(s => { const e = document.querySelector(s); return e ? [s, e.getBoundingClientRect()] : null; }).filter(Boolean).filter(x => x[1].width > 0);
           const bad = [];
           for (let i = 0; i < rects.length; i++) for (let j = i + 1; j < rects.length; j++) {
@@ -367,7 +428,12 @@ def main() -> int:
         check(pl.locator("table tbody tr").count() == 10, "/shoes/ 목록 10종 러닝화")
         pl.close()
 
-        # ---- 14) JS 오류 0 ----
+        # ---- 14) v3 문서 스크린샷·JS 오류 0 ----
+        for fn, wmin in [("desktop-v3.png", 1280), ("mobile-v3.png", 390)]:
+            fp = DOCS / fn
+            raw = fp.read_bytes() if fp.exists() else b""
+            pw_ok = raw[:8] == b"\x89PNG\r\n\x1a\n" and int.from_bytes(raw[16:20], "big") >= wmin and int.from_bytes(raw[20:24], "big") > 0
+            check(pw_ok, f"docs/{fn} 저장 (PNG {int.from_bytes(raw[16:20], 'big') if raw else 0}×{int.from_bytes(raw[20:24], 'big') if raw else 0})")
         real_errs = [e for e in errs if "cdn.jsdelivr" not in e]
         check(len(real_errs) == 0, "브라우저 JS 오류 0건" + ("" if not real_errs else " " + str(real_errs[:5])))
 

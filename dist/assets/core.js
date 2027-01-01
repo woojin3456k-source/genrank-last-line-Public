@@ -204,8 +204,16 @@
       flipSentence = goalText + '로는 ' + (GROUP_LABEL[group] || group) + ' ' + rows.length + '개 대회 모두 컷을 넘습니다. 가장 늦은 컷은 ' + fastest.name + ' ' + fastest.cutoff_text + ' — 목표를 그보다 빠르게 잡거나 다른 종목을 골라 보세요.';
       scBig = goalText + '로는 ' + rows.length + '개 대회 모두 탈락';
     } else if (flip) {
-      flipSentence = 'AI 1위 ' + aiTop.name + ', 내 ' + goalText + '에는 ' + sgn(aiTop.margin) + '분 탈락. 내 조건 1위는 GenRank ' + top.ai_rank + '위 ' + top.name + ' (여유 ' + sgn(top.margin) + '분).';
-      scBig = 'AI 1위 ' + aiTop.name + '는 내 ' + goalText + '에서 탈락. 내 조건 1위는 ' + top.name + '.';
+      if (aiTop.reason === 'gate') {
+        flipSentence = 'AI 1위 ' + aiTop.name + ', 내 ' + goalText + '에는 ' + (aiTop.worst_place || '구간') + ' 관문에서 ' + sgn(aiTop.worst_margin || 0) + '분 탈락. 내 조건 1위는 GenRank ' + top.ai_rank + '위 ' + top.name + ' (여유 ' + sgn(top.margin) + '분).';
+        scBig = 'AI 1위 ' + aiTop.name + '는 내 ' + goalText + '에서 관문 탈락. 내 조건 1위는 ' + top.name + '.';
+      } else if (aiTop.reason) {
+        flipSentence = 'AI 1위 ' + aiTop.name + ', 내 ' + goalText + '에는 ' + sgn(aiTop.margin) + '분 탈락. 내 조건 1위는 GenRank ' + top.ai_rank + '위 ' + top.name + ' (여유 ' + sgn(top.margin) + '분).';
+        scBig = 'AI 1위 ' + aiTop.name + '는 내 ' + goalText + '에서 탈락. 내 조건 1위는 ' + top.name + '.';
+      } else {
+        flipSentence = 'AI 1위 ' + aiTop.name + '는 내 ' + goalText + '에 ' + sgn(aiTop.margin) + '분 여유(' + aiTop.verdict_label + ')지만, 안전 등급이 더 높은 GenRank ' + top.ai_rank + '위 ' + top.name + ' (여유 ' + sgn(top.margin) + '분)이 내 조건 1위.';
+        scBig = 'AI 1위 ' + aiTop.name + '는 ' + sgn(aiTop.margin) + '분 여유(' + aiTop.verdict_label + '). 안전 등급이 더 높은 ' + top.name + '가 내 조건 1위.';
+      }
     } else {
       flipSentence = 'AI 1위 ' + top.name + ', 내 조건에서도 1위 (여유 ' + sgn(top.margin) + '분).';
       scBig = 'AI 1위 ' + top.name + '가 내 조건에서도 1위.';

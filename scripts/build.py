@@ -408,8 +408,8 @@ def build():
 
     t_home = env.get_template("index.html")
     home_html = t_home.render(
-        **common, base="./", page_title="완주 전 마지막 한 줄 — 마라톤 컷오프 계산기 · 러닝화 1km 원가 · AI 추천 편차",
-        page_desc="GenRank.com 2026-12-27 에디션(v7.3). AI가 1위로 뽑은 마라톤 대회 16개의 공식 컷오프와 러닝화 상위 10개의 1km당 원가를 내 목표 기록·주간 거리로 계산하고, 6개 AI의 추천 편차를 원답변으로 보여준다.",
+        **common, base="./", page_title="완주 전 마지막 한 줄 — 첫 화면에서 내 목표 기록으로 AI 1위 마라톤·러닝화 다시 계산",
+        page_desc="GenRank.com 2026-12-27 에디션(v7.3). 첫 화면에 목표 기록·주간 거리·예산을 넣으면 AI 1위 마라톤 대회 16개 컷오프와 러닝화 10종 1km당 원가가 즉시 다시 계산되고, 6개 AI가 낸 5개의 다른 1위까지 바로 보인다.",
         canonical=f"{SITE_URL}/", og_image=f"{SITE_URL}{og_file['home']}", og_type="website",
         seoul=seoul, shoe_no1=shoes_view[0],
         races=races_view, unverified=unverified, shoes=shoes_view, shoes_by_cost=shoes_by_cost,

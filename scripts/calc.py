@@ -223,9 +223,18 @@ def rerank(races, shoes, goal_min, weekly, budget, only_upcoming=True, today_iso
         sc_big = f"{goal_text}로는 {len(rows)}개 대회 모두 탈락"
     elif flip:
         at = ai_top
-        flip_sentence = (f"AI 1위 {at['name']}, 내 {goal_text}에는 {r0(at['margin']):+d}분 탈락. "
-                         f"내 조건 1위는 GenRank {top['ai_rank']}위 {top['name']} (여유 {r0(top['margin']):+d}분).")
-        sc_big = f"AI 1위 {at['name']}는 내 {goal_text}에서 탈락. 내 조건 1위는 {top['name']}."
+        if at.get("reason") == "gate":
+            flip_sentence = (f"AI 1위 {at['name']}, 내 {goal_text}에는 {at.get('worst_place') or '구간'} 관문에서 {r0(at.get('worst_margin') or 0):+d}분 탈락. "
+                             f"내 조건 1위는 GenRank {top['ai_rank']}위 {top['name']} (여유 {r0(top['margin']):+d}분).")
+            sc_big = f"AI 1위 {at['name']}는 내 {goal_text}에서 관문 탈락. 내 조건 1위는 {top['name']}."
+        elif at.get("reason"):
+            flip_sentence = (f"AI 1위 {at['name']}, 내 {goal_text}에는 {r0(at['margin']):+d}분 탈락. "
+                             f"내 조건 1위는 GenRank {top['ai_rank']}위 {top['name']} (여유 {r0(top['margin']):+d}분).")
+            sc_big = f"AI 1위 {at['name']}는 내 {goal_text}에서 탈락. 내 조건 1위는 {top['name']}."
+        else:
+            flip_sentence = (f"AI 1위 {at['name']}는 내 {goal_text}에 {r0(at['margin']):+d}분 여유({at['verdict_label']})지만, "
+                             f"안전 등급이 더 높은 GenRank {top['ai_rank']}위 {top['name']} (여유 {r0(top['margin']):+d}분)이 내 조건 1위.")
+            sc_big = f"AI 1위 {at['name']}는 {r0(at['margin']):+d}분 여유({at['verdict_label']}). 안전 등급이 더 높은 {top['name']}가 내 조건 1위."
     else:
         flip_sentence = f"AI 1위 {top['name']}, 내 조건에서도 1위 (여유 {r0(top['margin']):+d}분)."
         sc_big = f"AI 1위 {top['name']}가 내 조건에서도 1위."

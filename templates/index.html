@@ -3,33 +3,74 @@
 {% set seoul = races | selectattr('slug', 'equalto', '서울마라톤') | first %}
 {% set dfirst = seoul.distances[0] %}
 
-<section class="hero">
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="eyebrow">V2 · RACE CUTOFF × SHOE COST × RE-RANK</p>
-      <h1>AI 1위가<br><span class="hl">내 컷오프</span>를<br>통과할까.</h1>
+<section class="hero hero-v3" id="top">
+  <div class="wrap">
+    <div class="hero-hook">
+      <p class="eyebrow">V3 · RACE CUTOFF × SHOE COST × RE-RANK</p>
+      <h1 class="hook">AI 1위가 <span class="hl">내 컷오프</span>를 통과할까.</h1>
+    </div>
+
+    <div class="hero-tool">
+      <div class="ctrl ctrl-hero">
+        <div class="goal-row">
+          <label class="fld fld-goal" for="rr-goal"><span class="lbl">내 목표 기록 <small>풀 42.195km · 예 5:10</small></span>
+            <input id="rr-goal" type="text" inputmode="numeric" autocomplete="off" value="{{ hms(rr_default.goal_min) }}" spellcheck="false" aria-describedby="rr-goal-help rr-error">
+          </label>
+          <div class="preset-block">
+            <span class="lbl">빠른 선택 <small>4:45 · 5:10</small></span>
+            <div class="chips" id="rr-presets" aria-label="목표 기록 예시">
+              {% for lb, m in [('4:00', 240), ('4:45', 285), ('5:00', 300), ('5:10', 310), ('5:30', 330), ('6:00', 360)] %}<button type="button" class="chip{{ ' is-on' if m == rr_default.goal_min }}" data-min="{{ m }}" aria-pressed="{{ 'true' if m == rr_default.goal_min else 'false' }}">{{ lb }}</button>{% endfor %}
+            </div>
+          </div>
+        </div>
+        <div class="ctrl-pair">
+          <label class="fld" for="rr-weekly"><span class="lbl">주간 러닝 거리</span><span class="input-unit"><input id="rr-weekly" type="number" min="1" max="400" step="1" value="{{ RR_DEFAULT.weekly }}" inputmode="numeric" aria-describedby="rr-error"> km / 주</span></label>
+          <label class="fld" for="rr-budget"><span class="lbl">러닝화 예산 <small>정가 상한</small></span><span class="input-unit"><input id="rr-budget" type="number" min="50000" max="1000000" step="10000" value="{{ RR_DEFAULT.budget }}" inputmode="numeric" aria-describedby="rr-error"> 원</span></label>
+        </div>
+        <p class="hint" id="rr-goal-help">풀코스 기준. 5:10처럼 적으면 컷 5:00 대회는 탈락한다. 0:30·99:00 같은 값은 오류 배너로 알려 준다.</p>
+        <div class="errbanner" id="rr-error" role="alert" aria-live="assertive" hidden></div>
+      </div>
+      <div class="hero-verdict" id="hero-verdict" data-verdict="{{ 'over' if rr_default.flip else 'ok' }}" role="status" aria-live="polite" aria-atomic="true">
+        <div class="result-head"><span class="stamp" id="hero-stamp">{{ '반전 1위' if rr_default.flip else '순위 유지' }}</span><span class="result-label">실시간 판정 · 완주 전 마지막 한 줄</span></div>
+        <p class="line hv-line" id="hero-flip">{{ rr_default.flip_sentence }}</p>
+        <p class="hv-mini" id="hero-mini">{% if rr_default.ai_top %}AI 1위 {{ rr_default.ai_top.name }} {{ sgn(rr_default.ai_top.margin) }}분 {{ '탈락' if rr_default.ai_top.reason else '통과' }}{% endif %}{% if rr_default.race_top %} → 내 조건 1위 {{ rr_default.race_top.name }} (여유 {{ sgn(rr_default.race_top.margin) }}분){% endif %} · 바뀐 순위 {{ rr_default.moved }}개</p>
+        <p class="hv-cta"><a href="#rerank">전체 재정렬 표 보기 ↓</a></p>
+      </div>
+    </div>
+
+    <aside class="flip-card" id="flipcard" aria-label="같은 질문에 6개 AI 추천 반전 요약">
+      <div class="fc-top"><span class="fc-kicker">THE REVERSAL · 같은 질문, 6개 AI</span><span>Source: GenRank.com · {{ edition.week_start }} · v{{ edition.methodology_version }}</span></div>
+      <p class="fc-big">6개 AI가 1위로 부른 러닝화는 <span class="fc-num">{{ distinct_first_shoes|length }}</span>개로 갈렸다</p>
+      <p class="fc-sub">“요즘 많이 신는 러닝화 추천해 줘” — 6개 모델이 <strong>{{ distinct_first_shoes|length }}개의 서로 다른 1위</strong>를 냈고{% if naver_tab %}, Naver AI Tab 1~5위 중 {{ nav_tab_unique|length }}개는 다른 5개 모델이 한 번도 부르지 않았으며 인용 {{ naver_tab.citations }}건은 전부 {{ naver_tab.domains[0][0] if naver_tab.domains else '—' }} 상품 페이지였다{% endif %}.</p>
+      <ul class="fc-picks">
+        {% for m in shoe_models %}<li><span class="fc-m">{{ m.name }}</span><span class="fc-a" aria-hidden="true">→</span><strong>{{ m.top or '지목 없음' }}</strong></li>{% endfor %}
+      </ul>
+      <p class="fc-link"><a href="#xray">AI 추천 편차 X-ray 보기 ↓</a> · <a href="{{ GR_CAT_RUNNING }}">GenRank 러닝화 순위 원본 →</a></p>
+    </aside>
+
+    <div class="hero-context">
       <p class="hero-lede">내일 하프·풀 마라톤을 접수하려는 러너가 AI 추천 1위를 믿기 전에 여는 화면. GenRank.com 순위에 공식 요강의 제한시간과 정가를 붙여 내 목표 기록·주간 거리·예산으로 순위를 다시 짜고(반전 1위), 대회일·접수 일정·러닝화 교체일을 캘린더(.ics)로 보내고, 내 기록과 보관함을 브라우저에 쌓는다.</p>
       <div class="hero-jump">
         <a class="btn" href="#rerank">AI 순위 다시 짜기</a>
         <a class="btn btn-ghost" href="#cutoff">컷오프 계산</a>
         <a class="btn btn-ghost" href="#archive">내 보관함</a>
       </div>
+      <div class="hero-context-grid">
+        <aside class="bib hero-bib" aria-label="서울마라톤 배번호 요약">
+          <span class="pin p1" aria-hidden="true"></span><span class="pin p2" aria-hidden="true"></span><span class="pin p3" aria-hidden="true"></span><span class="pin p4" aria-hidden="true"></span>
+          <div class="bib-top"><span>GENRANK SPORTS EVENT</span><span>#{{ seoul.genrank_rank }} / {{ seoul.genrank_total }}</span></div>
+          <div class="bib-name">{{ seoul.name }}<small>{{ seoul.sub }}</small></div>
+          <div class="bib-num">{{ dfirst.cutoff_text }}</div>
+          <div class="bib-sub"><span>{{ dfirst.label }} 컷오프</span><span>1km {{ pace(dfirst.cutoff_pace) }}/km</span></div>
+          <div class="bib-perf"><span>BIB {{ edition.iso_week }}</span><span>{{ seoul.date }}</span><span>v{{ edition.methodology_version }}</span></div>
+        </aside>
+        <dl class="statband">
+          <div><dt>GenRank 스포츠 이벤트</dt><dd><b>{{ er.total }}</b><span>개 중 러닝 대회 {{ races|length }}개 컷오프 검증</span></dd></div>
+          <div><dt>러닝화 및 러닝 장비</dt><dd><b>{{ rr.total }}</b><span>개 중 상위 10개 원가·AI 편차</span></dd></div>
+          <div><dt>같은 질문에 6개 AI</dt><dd><b>{{ distinct_first_shoes|length }}</b><span>개의 서로 다른 1위</span></dd></div>
+        </dl>
+      </div>
     </div>
-    <aside class="bib hero-bib" aria-label="서울마라톤 배번호 요약">
-      <span class="pin p1" aria-hidden="true"></span><span class="pin p2" aria-hidden="true"></span><span class="pin p3" aria-hidden="true"></span><span class="pin p4" aria-hidden="true"></span>
-      <div class="bib-top"><span>GENRANK SPORTS EVENT</span><span>#{{ seoul.genrank_rank }} / {{ seoul.genrank_total }}</span></div>
-      <div class="bib-name">{{ seoul.name }}<small>{{ seoul.sub }}</small></div>
-      <div class="bib-num">{{ dfirst.cutoff_text }}</div>
-      <div class="bib-sub"><span>{{ dfirst.label }} 컷오프</span><span>1km {{ pace(dfirst.cutoff_pace) }}/km</span></div>
-      <div class="bib-perf"><span>BIB {{ edition.iso_week }}</span><span>{{ seoul.date }}</span><span>v{{ edition.methodology_version }}</span></div>
-    </aside>
-  </div>
-  <div class="wrap">
-    <dl class="statband">
-      <div><dt>GenRank 스포츠 이벤트</dt><dd><b>{{ er.total }}</b><span>개 중 러닝 대회 {{ races|length }}개 컷오프 검증</span></dd></div>
-      <div><dt>러닝화 및 러닝 장비</dt><dd><b>{{ rr.total }}</b><span>개 중 상위 10개 원가·AI 편차</span></dd></div>
-      <div><dt>같은 질문에 6개 AI</dt><dd><b>{{ distinct_first_shoes|length }}</b><span>개의 서로 다른 1위</span></dd></div>
-    </dl>
   </div>
 </section>
 
@@ -41,22 +82,16 @@
       <div>
         <p class="kicker">RE-RANKED LEADERBOARD · 내 기록으로 다시 짜는 AI 순위</p>
         <h2>AI 1위를, 내 컷오프·주간 거리·예산으로 다시 짰다.</h2>
-        <p class="lede">GenRank.com AI 순위에 공식 컷오프와 정가를 붙여, 내 목표 기록에서 탈락하는 대회와 예산을 넘는 러닝화를 빼고 순위를 다시 매긴다. 결과는 주소 해시(<code>#goal=5:10&amp;weekly=30&amp;budget=250000</code>)에 담겨 링크 하나로 공유된다.</p>
+        <p class="lede">첫 화면에서 넣은 목표 기록·주간 거리·예산 그대로 GenRank.com AI 순위에 공식 컷오프와 정가를 붙여, 내 조건에서 탈락하는 대회와 예산을 넘는 러닝화를 빼고 순위를 다시 매긴다. 결과는 주소 해시(<code>#goal=5:10&amp;weekly=30&amp;budget=250000</code>)에 담겨 링크 하나로 공유된다.</p>
       </div>
     </header>
 
-    <div class="tool">
-      <div class="ctrl">
-        <label class="fld fld-goal" for="rr-goal"><span class="lbl">내 목표 기록 <small>풀 42.195km · 예 5:10</small></span>
-          <input id="rr-goal" type="text" inputmode="numeric" autocomplete="off" value="{{ hms(rr_default.goal_min) }}" spellcheck="false" aria-describedby="rr-goal-help rr-error">
-        </label>
-        <p class="hint" id="rr-goal-help">풀코스 기준. 5:10처럼 적으면 컷 5:00 대회는 탈락한다. 0:30·99:00 같은 값은 오류 배너로 알려 준다.</p>
-        <label class="fld" for="rr-weekly"><span class="lbl">주간 러닝 거리</span><span class="input-unit"><input id="rr-weekly" type="number" min="1" max="400" step="1" value="{{ RR_DEFAULT.weekly }}" inputmode="numeric" aria-describedby="rr-error"> km / 주</span></label>
-        <label class="fld" for="rr-budget"><span class="lbl">러닝화 예산 <small>정가 상한</small></span><span class="input-unit"><input id="rr-budget" type="number" min="50000" max="1000000" step="10000" value="{{ RR_DEFAULT.budget }}" inputmode="numeric" aria-describedby="rr-error"> 원</span></label>
-        <div class="chips" id="rr-presets" aria-label="목표 기록 예시">
-          {% for lb, m in [('4:00', 240), ('4:30', 270), ('5:00', 300), ('5:10', 310), ('5:30', 330), ('6:00', 360)] %}<button type="button" class="chip{{ ' is-on' if m == rr_default.goal_min }}" data-min="{{ m }}">{{ lb }}</button>{% endfor %}
-        </div>
-        <div class="errbanner" id="rr-error" role="alert" aria-live="assertive" hidden></div>
+    <div class="tool tool-rerank">
+      <div class="ctrl ctrl-sum">
+        <span class="lbl">지금 내 조건 <small>첫 화면에서 바꾸면 즉시 반영</small></span>
+        <p class="rr-cur" id="rr-current">목표 {{ rr_default.goal_text }} · 주간 {{ RR_DEFAULT.weekly }}km · 예산 {{ num0(rr_default.budget) }}원</p>
+        <p class="hint">첫 화면의 목표 기록·주간 거리·예산을 바꾸면 이 결과와 아래 재정렬 표·공유 카드가 바로 다시 계산된다.</p>
+        <p class="hv-cta"><a href="#top">↑ 첫 화면 입력으로</a></p>
       </div>
       <div class="result" id="rr-result" data-verdict="{{ 'over' if rr_default.flip else 'ok' }}" aria-live="polite">
         <div class="result-head"><span class="stamp" id="rr-stamp">{{ '반전 1위' if rr_default.flip else '순위 유지' }}</span><span class="result-label">AI가 놓친 반전 1위</span></div>
