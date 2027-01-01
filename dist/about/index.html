@@ -36,9 +36,11 @@
       <span class="brand-name">완주 전 마지막 한 줄</span>
     </a>
     <nav class="nav" aria-label="주요 섹션">
+      <a href="../#rerank">재정렬</a>
       <a href="../#cutoff">컷오프</a>
       <a href="../#cost">1km 원가</a>
       <a href="../#xray">AI 편차</a>
+      <a href="../#archive">보관함</a>
       <a href="../about/">방법론</a>
     </nav>
   </div>
@@ -51,6 +53,8 @@
 </header>
 
 <main id="main">
+<div class="wrap"><div class="errbanner" id="data-banner" role="status" aria-live="polite" hidden></div></div>
+<div class="wrap"><div class="errbanner" id="data-error" role="alert" hidden>계산 데이터를 불러오지 못했습니다. 새로고침(F5)하거나, 아래 정적 순위표·설명을 그대로 확인해 주세요.</div></div>
 
 <section class="pagehead">
   <div class="wrap">
@@ -225,12 +229,13 @@
     </div>
     <div class="foot-bottom">
       <span>에디션 2026-12-27 (2026-53주) · 방법론 v7.3 · 완료 문항 2,939개</span>
-      <span><a href="../about/">데이터와 방법론</a></span>
+      <span><a href="../races/">대회 16개</a> · <a href="../shoes/">러닝화 10종</a> · <a href="../about/">데이터와 방법론</a></span>
     </div>
   </div>
 </footer>
 
-<script id="page-data" type="application/json">{"page": "about"}</script>
+<script id="page-data" type="application/json">{"page": "about", "base": "../", "edition": {"week_start": "2026-12-27", "iso_week": "2026-53", "methodology_version": "7.3"}, "today": "2027-01-01"}</script>
+<script src="../assets/core.js" defer></script>
 <script src="../assets/app.js" defer></script>
 </body>
 </html>

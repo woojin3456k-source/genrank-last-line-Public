@@ -37,6 +37,7 @@ GR_METHOD = "https://www.genrank.com/methodology?hl=ko"
 GR_TERMS = "https://www.genrank.com/terms#data-license"
 
 WEEKLY_DEFAULT = 30
+RR_DEFAULT = {"goal": 310, "weekly": 30, "budget": 250000}
 GROUP_ORDER = ["full", "half", "10k", "5k", "ultra", "trail20", "trail10"]
 GROUP_LABEL = {
     "full": "풀 42.195km", "half": "하프 21.0975km", "10k": "10km", "5k": "5km",
@@ -205,9 +206,18 @@ def build():
         if h_ent:
             for w in sorted(hist_weeks, key=lambda x: x["week_start"]):
                 hist_series.append({"week_start": w["week_start"], "mv": w["methodology_version"], "rank": hist_ranks[h_ent["id"]].get(w["week_start"])})
+        date_iso = C.parse_date_iso(race.get("date", ""))
+        srcs = race.get("sources") or []
+        official_src = next((s for s in srcs if "공식" in s["label"]), srcs[0] if srcs else None)
         races_view.append({
             **race,
             "distances": dists,
+            "date_iso": date_iso, "date_text": race.get("date"),
+            "official_url": official_src["url"] if official_src else None,
+            "official_label": official_src["label"] if official_src else None,
+            "official_is_official": bool(official_src and "공식" in official_src["label"]),
+            "registration": race.get("registration"),
+            "ics": f"calendar/race-{rk['rank']:02d}.ics",
             "genrank_rank": rk["rank"], "genrank_score": rk["score"], "genrank_prev": rk["previous_rank"],
             "genrank_slug": rk["slug"], "genrank_url": e_url(rk["slug"]),
             "genrank_delta": delta(rk["rank"], rk["previous_rank"]),
@@ -259,6 +269,7 @@ def build():
         shoes_view.append({
             **shoe,
             "lifespan": lcl,
+            "ics": f"calendar/shoe-{rk['rank']:02d}.ics",
             "cost_per_km": cost,
             "weeks": weeks,
             "replace_date": rep_date,
@@ -281,9 +292,11 @@ def build():
     (dist_dir / "data").mkdir(parents=True)
 
     env = Environment(loader=FileSystemLoader(str(APP_DIR / "templates")), autoescape=select_autoescape(["html", "xml"]))
-    env.filters.update({"won": won, "score1": score1, "pct": pct, "hms": C.fmt_hms, "pace": lambda s: C.fmt_pace(s, floor=True), "km": C.fmt_km})
+    env.filters.update({"won": won, "score1": score1, "pct": pct, "hms": C.fmt_hms, "pace": lambda s: C.fmt_pace(s, floor=True), "km": C.fmt_km,
+                        "sgn": lambda x: f"{C.r0(x):+d}", "num0": lambda x: f"{C.r0(x):,}"})
     env.globals.update({"SITE_URL": SITE_URL, "BASE_PATH": BASE_PATH, "GENRANK": GENRANK, "GR_CAT_EVENTS": GR_CAT_EVENTS, "GR_CAT_RUNNING": GR_CAT_RUNNING, "GR_METHOD": GR_METHOD, "GR_TERMS": GR_TERMS, "q_url": q_url, "e_url": e_url,
-        "pace": lambda v: C.fmt_pace(v, floor=True), "hms": C.fmt_hms, "km": C.fmt_km, "won": won, "score1": score1, "pct": pct})
+        "pace": lambda v: C.fmt_pace(v, floor=True), "hms": C.fmt_hms, "km": C.fmt_km, "won": won, "score1": score1, "pct": pct,
+        "sgn": lambda x: f"{C.r0(x):+d}", "num0": lambda x: f"{C.r0(x):,}"})
 
     common = {
         "edition": edition, "synced_short": synced_short, "synced_at": synced_at, "today": today,
@@ -372,17 +385,26 @@ def build():
         "default_group": "full",
         "default_goal": home_default_goal,
         "groups": [{"key": g, "label": GROUP_LABEL[g], "presets": [{"label": lb, "min": m} for lb, m in GROUP_PRESETS[g]]} for g in GROUP_ORDER],
+        "base": "./",
+        "edition": {"week_start": edition["week_start"], "iso_week": edition["iso_week"], "methodology_version": edition["methodology_version"]},
+        "rerank_default": {"goal": RR_DEFAULT["goal"], "weekly": RR_DEFAULT["weekly"], "budget": RR_DEFAULT["budget"]},
         "races": [
-            {"slug": r["slug"], "name": r["name"], "rank": r["genrank_rank"],
+            {"slug": r["slug"], "name": r["name"], "rank": r["genrank_rank"], "score": r["genrank_score"],
+             "date_iso": r["date_iso"], "date_text": r["date_text"], "date_note": r.get("date_note"), "place": r.get("place"),
+             "genrank_url": r["genrank_url"], "ics": r["ics"],
+             "official_url": r["official_url"], "official_label": r["official_label"], "official_is_official": r["official_is_official"],
+             "registration": r.get("registration"), "status_label": r["status_label"],
              "distances": [{"key": d["key"], "group": d["group"], "label": d["label"], "km": d["km"], "cutoff_min": d["cutoff_min"], "cutoff_text": d["cutoff_text"], "default_goal_min": d["default_goal_min"], "splits": d.get("splits", [])} for d in r["distances"]]}
             for r in races_view
         ],
         "shoes": [
-            {"slug": s["slug"], "name": s["name"], "rank": s["genrank_rank"], "price": s["price_krw"], "role": s["role"],
+            {"slug": s["slug"], "name": s["name"], "rank": s["genrank_rank"], "score": s["genrank_score"], "price": s["price_krw"], "role": s["role"],
+             "genrank_url": s["genrank_url"], "ics": s["ics"], "weeks": s["weeks"], "replace_date": s["replace_date"],
              "lifespan_default": s["lifespan"]["default"], "lifespan_lo": s["lifespan"]["lo"], "lifespan_hi": s["lifespan"]["hi"], "lifespan_label": s["lifespan"]["label"]}
             for s in shoes_view
         ],
     }
+    rr_default = C.rerank(home_data["races"], home_data["shoes"], RR_DEFAULT["goal"], RR_DEFAULT["weekly"], RR_DEFAULT["budget"], True, today, "full")
 
     t_home = env.get_template("index.html")
     home_html = t_home.render(
@@ -400,6 +422,7 @@ def build():
         q_mar=q_mar, q_shoe=q_shoe, models_by_id=models_by_id,
         routes=snapshot["sync"]["routes"], weekly_default=WEEKLY_DEFAULT,
         page_data_json=safe_json(home_data), page_data=home_data,
+        rr_default=rr_default, RR_DEFAULT=RR_DEFAULT,
     )
     (dist_dir / "index.html").write_text(home_html, encoding="utf-8")
 
@@ -416,8 +439,18 @@ def build():
                 f"목표 기록을 넣으면 컷오프 여유·가장 먼저 걸리는 구간·허용 페이스를 계산한다. "
                 f"GenRank 스포츠 이벤트 {r['genrank_rank']}위/{r['genrank_total']} (에디션 {edition['week_start']}, v{edition['methodology_version']}).")
         others = [x for x in races_view if x["slug"] != r["slug"] and any(dd["group"] == d0["group"] for dd in x["distances"])][:5]
+        alt_races = [
+            {"slug": x["slug"], "name": x["name"], "rank": x["genrank_rank"], "score": x["genrank_score"], "genrank_url": x["genrank_url"],
+             "distances": [{"group": dd["group"], "label": dd["label"], "km": dd["km"], "cutoff_min": dd["cutoff_min"], "cutoff_text": dd["cutoff_text"], "default_goal_min": dd["default_goal_min"], "splits": dd.get("splits", [])} for dd in x["distances"]]}
+            for x in races_view if x["slug"] != r["slug"]
+        ]
         data = {
-            "page": "race", "slug": r["slug"], "name": r["name"], "rank": r["genrank_rank"],
+            "page": "race", "base": "../../", "slug": r["slug"], "name": r["name"], "rank": r["genrank_rank"],
+            "score": r["genrank_score"], "genrank_url": r["genrank_url"], "ics": r["ics"],
+            "official_url": r["official_url"], "official_label": r["official_label"], "official_is_official": r["official_is_official"],
+            "registration": r.get("registration"), "date_iso": r["date_iso"], "date_text": r["date_text"],
+            "edition": {"week_start": edition["week_start"], "iso_week": edition["iso_week"], "methodology_version": edition["methodology_version"]},
+            "today": today, "weekly_default": WEEKLY_DEFAULT, "alt_races": alt_races,
             "distances": [{"key": d["key"], "group": d["group"], "label": d["label"], "km": d["km"], "cutoff_min": d["cutoff_min"], "cutoff_text": d["cutoff_text"], "default_goal_min": d["default_goal_min"], "splits": d.get("splits", []), "basis_text": d["basis"], "eligibility": d.get("eligibility"), "splits_note": d.get("splits_note", "")} for d in r["distances"]],
         }
         og_race = og_file[f"race-{r['genrank_rank']:02d}"]
@@ -445,9 +478,11 @@ def build():
                 f"주 {WEEKLY_DEFAULT}km 러너는 약 {s['weeks']:.0f}주 뒤 교체. 6개 AI 서비스 4주 멘션 {s['mentions_max']}회 ↔ {s['mentions_min']}회. "
                 f"GenRank 러닝화 {s['genrank_rank']}위/{s['genrank_total']} (에디션 {edition['week_start']}, v{edition['methodology_version']}).")
         data = {
-            "page": "shoe", "slug": s["slug"], "name": s["name"], "rank": s["genrank_rank"],
+            "page": "shoe", "base": "../../", "slug": s["slug"], "name": s["name"], "rank": s["genrank_rank"],
+            "score": s["genrank_score"], "genrank_url": s["genrank_url"], "ics": s["ics"], "replace_date": s["replace_date"],
             "price": s["price_krw"], "lifespan_default": s["lifespan"]["default"], "lifespan_lo": s["lifespan"]["lo"], "lifespan_hi": s["lifespan"]["hi"],
             "lifespan_label": s["lifespan"]["label"], "weekly_default": WEEKLY_DEFAULT, "today": today,
+            "edition": {"week_start": edition["week_start"], "iso_week": edition["iso_week"], "methodology_version": edition["methodology_version"]},
             "compare": compare_base,
         }
         og_shoe = og_file[f"shoe-{s['genrank_rank']:02d}"]
@@ -473,7 +508,7 @@ def build():
         categories=snapshot["categories"],
         editions=snapshot["editions"], model_list=models, domains_events=events["citations"]["domains"],
         question_rank_formula=snapshot["methodology"].get("question_rank_formula"),
-        page_data_json=safe_json({"page": "about"}), page_data={"page": "about"},
+        page_data_json=safe_json({"page": "about", "base": "../", "edition": {"week_start": edition["week_start"], "iso_week": edition["iso_week"], "methodology_version": edition["methodology_version"]}, "today": today}), page_data={"page": "about"},
     )
     (dist_dir / "about").mkdir(parents=True, exist_ok=True)
     (dist_dir / "about" / "index.html").write_text(about_html, encoding="utf-8")
@@ -483,13 +518,98 @@ def build():
     html_404 = t_404.render(**common, base=f"{BASE_PATH}/", page_title="페이지를 찾지 못했습니다 — 완주 전 마지막 한 줄",
                             page_desc="주소가 바뀌었거나 없는 페이지입니다. 전체 대회·러닝화 목록으로 돌아가세요.",
                             canonical=f"{SITE_URL}/404.html", og_image=f"{SITE_URL}{og_file['home']}", og_type="website",
-                            races=races_view, shoes=shoes_view, page_data_json=safe_json({"page": "404"}))
+                            races=races_view, shoes=shoes_view, page_data_json=safe_json({"page": "404", "base": f"{BASE_PATH}/", "edition": {"week_start": edition["week_start"], "iso_week": edition["iso_week"], "methodology_version": edition["methodology_version"]}, "today": today}))
     (dist_dir / "404.html").write_text(html_404, encoding="utf-8")
+
+    # ---------- 캘린더(.ics) ----------
+    cal_dir = dist_dir / "calendar"
+    cal_dir.mkdir(parents=True, exist_ok=True)
+    dtstamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    ics_count = 0
+    for r in races_view:
+        events = []
+        iso = r["date_iso"]
+        d0 = r["distances"][0]
+        if iso:
+            reg = r.get("registration") or {}
+            desc_lines = [
+                f"{r['name']} ({r['date']}) · {r['place']}",
+                "종목: " + ", ".join(f"{d['label']} 컷 {d['cutoff_text']}" for d in r["distances"]),
+                f"제한시간 출처: {r['status_label']} (대회 공식 요강 별도 정리 · 기준일 {dom_checked})",
+            ]
+            if reg.get("text"):
+                desc_lines.append("접수: " + reg["text"])
+            desc_lines.append(f"출처: GenRank.com · {edition['week_start']} · 방법론 v{edition['methodology_version']}")
+            desc_lines.append("접수 전 해당 연도 공식 요강·접수 일정을 다시 확인하세요.")
+            race_url = f"{SITE_URL}/race/{urllib.parse.quote(r['slug'])}/"
+            events.append({
+                "uid": f"race-{r['genrank_rank']:02d}-day@lastline-before-finish",
+                "date": iso, "summary": f"대회일 — {r['name']} ({d0['label']} 컷 {d0['cutoff_text']})",
+                "description": "\n".join(desc_lines), "location": r.get("place"), "url": race_url,
+            })
+            train_iso = (dt.date.fromisoformat(iso) - dt.timedelta(weeks=12)).isoformat()
+            events.append({
+                "uid": f"race-{r['genrank_rank']:02d}-train@lastline-before-finish",
+                "date": train_iso, "summary": f"훈련 시작 D-12주 — {r['name']}",
+                "description": f"{r['name']} 대회일({r['date']}) 12주 전. 사이트에서 내 목표 기록으로 컷오프·관문표를 계산하세요.\n출처: GenRank.com · {edition['week_start']} · 방법론 v{edition['methodology_version']}",
+                "url": f"{SITE_URL}/#cutoff",
+            })
+            deadline = reg.get("deadline")
+            if deadline and deadline >= today:
+                events.append({
+                    "uid": f"race-{r['genrank_rank']:02d}-regdeadline@lastline-before-finish",
+                    "date": deadline, "summary": f"접수 마감 — {r['name']}",
+                    "description": (reg.get("text", "") + (f"\n출처: {reg.get('source')}" if reg.get("source") else "") + "\n접수 전 공식 페이지에서 확인하세요."),
+                    "url": r.get("official_url") or race_url,
+                })
+            open_dates = [x for x in (reg.get("open_dates") or []) if x >= today]
+            if open_dates:
+                events.append({
+                    "uid": f"race-{r['genrank_rank']:02d}-regopen@lastline-before-finish",
+                    "date": open_dates[0], "summary": f"접수 시작 — {r['name']}",
+                    "description": (reg.get("text", "") + (f"\n출처: {reg.get('source')}" if reg.get("source") else "") + "\n접수 전 공식 페이지에서 확인하세요."),
+                    "url": r.get("official_url") or race_url,
+                })
+        if events:
+            (cal_dir / f"race-{r['genrank_rank']:02d}.ics").write_bytes(C.make_ics(events, dtstamp).encode("utf-8"))
+            ics_count += 1
+    for s in shoes_view:
+        ev = [{
+            "uid": f"shoe-{s['genrank_rank']:02d}-replace@lastline-before-finish",
+            "date": s["replace_date"],
+            "summary": f"러닝화 교체 검토 — {s['name']} ({s['lifespan']['default']}km 기준)",
+            "description": (f"{s['name']} 정가 {won(s['price_krw'])} ÷ {s['lifespan']['default']}km = {s['cost_per_km']:.0f}원/km. "
+                            f"주 {WEEKLY_DEFAULT}km 기준 교체 예정일. 내 누적 주행거리에 맞춘 교체일은 사이트 보관함에서 계산한다.\n"
+                            f"출처: GenRank.com · {edition['week_start']} · 방법론 v{edition['methodology_version']}"),
+            "url": f"{SITE_URL}/shoe/{urllib.parse.quote(s['slug'])}/",
+        }]
+        (cal_dir / f"shoe-{s['genrank_rank']:02d}.ics").write_bytes(C.make_ics(ev, dtstamp).encode("utf-8"))
+        ics_count += 1
+
+    # ---------- 전체 목록 페이지 (/races/, /shoes/) ----------
+    t_races = env.get_template("races.html")
+    races_html = t_races.render(
+        **common, base="../", page_title="마라톤 대회 16개 전체 목록 — 컷오프·GenRank 순위 | 완주 전 마지막 한 줄",
+        page_desc="GenRank 스포츠 이벤트 순위에서 뽑은 러닝 대회 16개의 공식 컷오프, 대회일, GenRank 순위, 개별 대회 페이지 링크, 캘린더(.ics)를 한 번에 본다.",
+        canonical=f"{SITE_URL}/races/", og_image=f"{SITE_URL}{og_file['home']}", og_type="website",
+        races=races_view, unverified=unverified, page_data_json=safe_json({"page": "list", "base": "../", "edition": {"week_start": edition["week_start"], "iso_week": edition["iso_week"], "methodology_version": edition["methodology_version"]}, "today": today}),
+    )
+    (dist_dir / "races").mkdir(parents=True, exist_ok=True)
+    (dist_dir / "races" / "index.html").write_text(races_html, encoding="utf-8")
+    t_shoes = env.get_template("shoes.html")
+    shoes_html = t_shoes.render(
+        **common, base="../", page_title="러닝화 10종 전체 목록 — 1km당 원가·GenRank 순위 | 완주 전 마지막 한 줄",
+        page_desc="GenRank 러닝화 및 러닝 장비 상위 10종의 국내 정가, 수명 가정, 1km당 원가, GenRank 순위, 개별 러닝화 페이지 링크를 한 번에 본다.",
+        canonical=f"{SITE_URL}/shoes/", og_image=f"{SITE_URL}{og_file['home']}", og_type="website",
+        shoes=shoes_view, weekly_default=WEEKLY_DEFAULT, page_data_json=safe_json({"page": "list", "base": "../", "edition": {"week_start": edition["week_start"], "iso_week": edition["iso_week"], "methodology_version": edition["methodology_version"]}, "today": today}),
+    )
+    (dist_dir / "shoes").mkdir(parents=True, exist_ok=True)
+    (dist_dir / "shoes" / "index.html").write_text(shoes_html, encoding="utf-8")
 
     # ---------- robots / sitemap ----------
     (dist_dir / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\nSitemap: " + SITE_URL + "/sitemap.xml\n", encoding="utf-8")
-    urls = ["/", "/about/"] + race_urls + shoe_urls
+    urls = ["/", "/races/", "/shoes/", "/about/"] + race_urls + shoe_urls
     today_iso = today
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
@@ -502,12 +622,12 @@ def build():
     (dist_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     # ---------- 자산 복사 ----------
-    for name in ("styles.css", "app.js", "favicon.svg"):
+    for name in ("styles.css", "core.js", "app.js", "favicon.svg"):
         shutil.copy2(APP_DIR / "static" / name, dist_dir / "assets" / name)
     shutil.copy2(APP_DIR / "data" / "genrank-snapshot.json", dist_dir / "data" / "genrank-snapshot.json")
 
     print(f"build 완료: {dist_dir}")
-    print(f"  홈 1 · 대회 {len(races_view)} · 러닝화 {len(shoes_view)} · about 1 · 404 · sitemap {len(urls)} URL · OG {len(og_items)}장")
+    print(f"  홈 1 · 대회 {len(races_view)} · 러닝화 {len(shoes_view)} · 목록 2 · about 1 · 404 · sitemap {len(urls)} URL · OG {len(og_items)}장 · 캘린더 .ics {ics_count}개")
     print(f"  에디션 {edition['week_start']} (ISO {edition['iso_week']}) · v{edition['methodology_version']} · 오늘 {today}")
     return 0
 

@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//완주 전 마지막 한 줄//Last Line v2//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:완주 전 마지막 한 줄
+BEGIN:VEVENT
+UID:race-45-day@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:대회일 — 상하이 마라톤 (풀 42.195km 컷 6:30)
+DESCRIPTION:상하이 마라톤 (2026-12-06 (일) 07:00) · 중산동1로 
+ 외탄 → 서가회 스포츠공원\n종목: 풀 42.195km 컷 6:30\n제
+ 한시간 출처: 공식 요강 확인 (대회 공식 요강 별도 정리
+  · 기준일 2027-01-01)\n접수: 2027 대회는 2027-12-05 개최 발표
+  · 접수 일정 미발표\n출처: GenRank.com · 2026-12-27 · 방법
+ 론 v7.3\n접수 전 해당 연도 공식 요강·접수 일정을 다시 
+ 확인하세요.
+LOCATION:중산동1로 외탄 → 서가회 스포츠공원
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/race/%EC%
+ 83%81%ED%95%98%EC%9D%B4-%EB%A7%88%EB%9D%BC%ED%86%A4/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-45-train@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20260913
+DTEND;VALUE=DATE:20260914
+SUMMARY:훈련 시작 D-12주 — 상하이 마라톤
+DESCRIPTION:상하이 마라톤 대회일(2026-12-06 (일) 07:00) 12주 전
+ . 사이트에서 내 목표 기록으로 컷오프·관문표를 계산
+ 하세요.\n출처: GenRank.com · 2026-12-27 · 방법론 v7.3
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/#cutoff
+END:VEVENT
+END:VCALENDAR

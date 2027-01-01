@@ -56,10 +56,23 @@
         "뒤 그룹일수록 출발선을 늦게 지나므로 실질 여유가 줄어든다."
       ],
       "sources": [
-        {"label": "서울마라톤 공식 홈페이지 유의사항(2027)", "url": "https://www.seoul-marathon.com/95", "checked": "2026-12-18"},
-        {"label": "Seoul Marathon — Time Limit Guidance (영문)", "url": "https://en.seoul-marathon.com/65", "checked": "2027-01-01"},
-        {"label": "레이스메이트 — 마라톤 컷오프 정리(2026-12-18)", "url": "https://racemate.kr/marathon-cutoff-time/", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "서울마라톤 공식 홈페이지 유의사항(2027)",
+          "url": "https://www.seoul-marathon.com/95",
+          "checked": "2026-12-18"
+        },
+        {
+          "label": "Seoul Marathon — Time Limit Guidance (영문)",
+          "url": "https://en.seoul-marathon.com/65",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "레이스메이트 — 마라톤 컷오프 정리(2026-12-18)",
+          "url": "https://racemate.kr/marathon-cutoff-time/",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": null
     },
     {
       "slug": "jtbc-서울마라톤-마라톤-대회",
@@ -107,9 +120,18 @@
         "통제가 해제된 구간에서는 경기를 계속할 수 없고 회송 버스를 타야 한다(2026 책자)."
       ],
       "sources": [
-        {"label": "JTBC 서울마라톤 공식 홈페이지 — 대회 안내", "url": "http://marathon.jtbc.com/67", "checked": "2027-01-01"},
-        {"label": "ABK 러닝노트 — 마라톤 제한 시간 비교(2026-11-14)", "url": "https://abkruns.com/marathon-time-limit-cutoff/", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "JTBC 서울마라톤 공식 홈페이지 — 대회 안내",
+          "url": "http://marathon.jtbc.com/67",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "ABK 러닝노트 — 마라톤 제한 시간 비교(2026-11-14)",
+          "url": "https://abkruns.com/marathon-time-limit-cutoff/",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": null
     },
     {
       "slug": "춘천마라톤",
@@ -157,9 +179,18 @@
         "마지막 출발 행렬이 출발지를 벗어나고 5분 뒤 출발선을 닫는다."
       ],
       "sources": [
-        {"label": "춘천마라톤 공식 홈페이지 — 대회요강", "url": "https://www.chuncheonmarathon.com/rally/info.html", "checked": "2027-01-01"},
-        {"label": "춘천마라톤 공식 홈페이지 — 유의사항", "url": "https://www.chuncheonmarathon.com/rally/notes.html", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "춘천마라톤 공식 홈페이지 — 대회요강",
+          "url": "https://www.chuncheonmarathon.com/rally/info.html",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "춘천마라톤 공식 홈페이지 — 유의사항",
+          "url": "https://www.chuncheonmarathon.com/rally/notes.html",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": null
     },
     {
       "slug": "경주국제마라톤",
@@ -220,9 +251,18 @@
         "출발 그룹은 제출 기록의 평균 페이스로 나눈다."
       ],
       "sources": [
-        {"label": "경주마라톤 공식 홈페이지 — 대회 약관", "url": "https://www.gyeongjumarathon.com/terms", "checked": "2026-12-18"},
-        {"label": "레이스메이트 — 마라톤 컷오프 정리(2026-12-18)", "url": "https://racemate.kr/marathon-cutoff-time/", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "경주마라톤 공식 홈페이지 — 대회 약관",
+          "url": "https://www.gyeongjumarathon.com/terms",
+          "checked": "2026-12-18"
+        },
+        {
+          "label": "레이스메이트 — 마라톤 컷오프 정리(2026-12-18)",
+          "url": "https://racemate.kr/marathon-cutoff-time/",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": null
     },
     {
       "slug": "대구마라톤",
@@ -249,11 +289,36 @@
           "eligibility": null,
           "default_goal_min": 330,
           "splits": [
-            {"km": 10, "label": "10km", "min": 95, "note": "09:35 통제 해제"},
-            {"km": 20, "label": "20km", "min": 181, "note": "11:01 통제 해제"},
-            {"km": 30, "label": "30km", "min": 266, "note": "12:26 통제 해제"},
-            {"km": 40, "label": "40km", "min": 351, "note": "13:51 통제 해제"},
-            {"km": 42.195, "label": "결승", "min": 370, "note": "14:10 통제 해제"}
+            {
+              "km": 10,
+              "label": "10km",
+              "min": 95,
+              "note": "09:35 통제 해제"
+            },
+            {
+              "km": 20,
+              "label": "20km",
+              "min": 181,
+              "note": "11:01 통제 해제"
+            },
+            {
+              "km": 30,
+              "label": "30km",
+              "min": 266,
+              "note": "12:26 통제 해제"
+            },
+            {
+              "km": 40,
+              "label": "40km",
+              "min": 351,
+              "note": "13:51 통제 해제"
+            },
+            {
+              "km": 42.195,
+              "label": "결승",
+              "min": 370,
+              "note": "14:10 통제 해제"
+            }
           ],
           "splits_note": "공식 명칭은 '컷오프'가 아니라 교통 통제 해제 시각이다. 해제 뒤에는 그 구간 도로에 차가 다니기 시작하므로 사실상의 중간 관문으로 본다."
         },
@@ -289,9 +354,18 @@
         "2027년 구간별 교통 통제 해제 시각은 공식 코스 안내 화면 기준."
       ],
       "sources": [
-        {"label": "대구마라톤 공식 홈페이지 — 코스 안내(2027)", "url": "https://daegumarathon.daegu.go.kr/kor/index.do?menu_id=00001809", "checked": "2026-12-18"},
-        {"label": "레이스메이트 — 마라톤 컷오프 정리(2026-12-18)", "url": "https://racemate.kr/marathon-cutoff-time/", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "대구마라톤 공식 홈페이지 — 코스 안내(2027)",
+          "url": "https://daegumarathon.daegu.go.kr/kor/index.do?menu_id=00001809",
+          "checked": "2026-12-18"
+        },
+        {
+          "label": "레이스메이트 — 마라톤 컷오프 정리(2026-12-18)",
+          "url": "https://racemate.kr/marathon-cutoff-time/",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": null
     },
     {
       "slug": "서울하프마라톤",
@@ -338,8 +412,13 @@
         "마지막 출발 행렬이 출발지를 벗어나고 5분 뒤 출발선을 닫는다."
       ],
       "sources": [
-        {"label": "서울하프마라톤 공식 홈페이지 — 대회요강", "url": "https://www.seoulhalfmarathon.com/rally/info.html", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "서울하프마라톤 공식 홈페이지 — 대회요강",
+          "url": "https://www.seoulhalfmarathon.com/rally/info.html",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": null
     },
     {
       "slug": "경주-벚꽃마라톤",
@@ -366,12 +445,42 @@
           "eligibility": null,
           "default_goal_min": 135,
           "splits": [
-            {"km": 5, "label": "5km", "min": 50, "note": "2026 · 08:50 해제"},
-            {"km": 9, "label": "9km", "min": 73, "note": "2026 · 09:13 해제"},
-            {"km": 12.2, "label": "12.2km", "min": 95, "note": "2026 · 09:35 해제"},
-            {"km": 15, "label": "15km", "min": 115, "note": "2026 · 09:55 해제"},
-            {"km": 20, "label": "20km", "min": 150, "note": "2026 · 10:30 해제"},
-            {"km": 20.7, "label": "20.7km", "min": 154, "note": "2026 · 10:34 해제"}
+            {
+              "km": 5,
+              "label": "5km",
+              "min": 50,
+              "note": "2026 · 08:50 해제"
+            },
+            {
+              "km": 9,
+              "label": "9km",
+              "min": 73,
+              "note": "2026 · 09:13 해제"
+            },
+            {
+              "km": 12.2,
+              "label": "12.2km",
+              "min": 95,
+              "note": "2026 · 09:35 해제"
+            },
+            {
+              "km": 15,
+              "label": "15km",
+              "min": 115,
+              "note": "2026 · 09:55 해제"
+            },
+            {
+              "km": 20,
+              "label": "20km",
+              "min": 150,
+              "note": "2026 · 10:30 해제"
+            },
+            {
+              "km": 20.7,
+              "label": "20.7km",
+              "min": 154,
+              "note": "2026 · 10:34 해제"
+            }
           ],
           "splits_note": "구간 관문은 2026년 대회 교통 통제 해제 시각을 출발(08:00) 뒤 경과 분으로 바꾼 값이다. 시각표에 '추후 변경될 수 있음'이 적혀 있었고 2027년 표는 공개되지 않았다."
         },
@@ -407,9 +516,28 @@
         "하프 참가비 5만 원, 10km 5만 원, 5km 3만 원(2027)."
       ],
       "sources": [
-        {"label": "CrewHub — 제34회 경주벚꽃마라톤 (공식 홈페이지 12-30 확인)", "url": "https://crewhub.kr/races/2027-gyeongju-cherry-blossom-marathon", "checked": "2027-01-01"},
-        {"label": "ABK 러닝노트 — 마라톤 제한 시간 비교(2026-11-14)", "url": "https://abkruns.com/marathon-time-limit-cutoff/", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "CrewHub — 제34회 경주벚꽃마라톤 (공식 홈페이지 12-30 확인)",
+          "url": "https://crewhub.kr/races/2027-gyeongju-cherry-blossom-marathon",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "ABK 러닝노트 — 마라톤 제한 시간 비교(2026-11-14)",
+          "url": "https://abkruns.com/marathon-time-limit-cutoff/",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": {
+        "status": "open_schedule",
+        "text": "2027년 접수는 종목별로 1월 6일(하프)·7일(10km)·8일(5km) 오전 10시 선착순 시작 (마감일 미공개)",
+        "deadline": null,
+        "open_dates": [
+          "2027-01-06",
+          "2027-01-07",
+          "2027-01-08"
+        ],
+        "source": "CrewHub 제34회 경주벚꽃마라톤 (공식 홈페이지 12-30 확인)"
+      }
     },
     {
       "slug": "코리아-50k",
@@ -470,9 +598,24 @@
         "정원 3,000명 추첨. 2027 접수 2026-12-17~12-20 마감."
       ],
       "sources": [
-        {"label": "런톡 — 2027 KOREA 50K 동두천(DDC) (공식 대회안내 정리)", "url": "https://runtalk.kr/race/232274/", "checked": "2027-01-01"},
-        {"label": "KOREA50K 공식 홈페이지", "url": "https://korea50k.com/racescheduleinfo", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "런톡 — 2027 KOREA 50K 동두천(DDC) (공식 대회안내 정리)",
+          "url": "https://runtalk.kr/race/232274/",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "KOREA50K 공식 홈페이지",
+          "url": "https://korea50k.com/racescheduleinfo",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": {
+        "status": "closed",
+        "text": "2027 접수 2026-12-17~12-20 마감 (정원 3,000명 추첨)",
+        "deadline": "2026-12-20",
+        "open_dates": [],
+        "source": "런톡 — 2027 KOREA 50K 동두천(DDC) 대회안내 정리"
+      }
     },
     {
       "slug": "장수-트레일-레이스-jangsu-trail-race",
@@ -499,14 +642,54 @@
           "eligibility": "최근 2년 내 ITRA 2 이상 또는 UTMB Index 50K 이상 완주 기록",
           "default_goal_min": 960,
           "splits": [
-            {"km": 10.8, "label": "S1 와룡자연휴양림", "min": 120, "note": "09:15"},
-            {"km": 21.1, "label": "WP 자고개", "min": 320, "note": "12:35"},
-            {"km": 26.1, "label": "S2 수분마을", "min": 395, "note": "13:50"},
-            {"km": 35, "label": "S3 신덕산마을", "min": 510, "note": "15:45"},
-            {"km": 49.4, "label": "S4 산악관광안내센터", "min": 760, "note": "19:55"},
-            {"km": 56.4, "label": "S5 지실가지마을", "min": 880, "note": "21:55"},
-            {"km": 64.4, "label": "S6 신덕산마을", "min": 1020, "note": "다음 날 00:15"},
-            {"km": 69.8, "label": "FINISH", "min": 1140, "note": "다음 날 02:15"}
+            {
+              "km": 10.8,
+              "label": "S1 와룡자연휴양림",
+              "min": 120,
+              "note": "09:15"
+            },
+            {
+              "km": 21.1,
+              "label": "WP 자고개",
+              "min": 320,
+              "note": "12:35"
+            },
+            {
+              "km": 26.1,
+              "label": "S2 수분마을",
+              "min": 395,
+              "note": "13:50"
+            },
+            {
+              "km": 35,
+              "label": "S3 신덕산마을",
+              "min": 510,
+              "note": "15:45"
+            },
+            {
+              "km": 49.4,
+              "label": "S4 산악관광안내센터",
+              "min": 760,
+              "note": "19:55"
+            },
+            {
+              "km": 56.4,
+              "label": "S5 지실가지마을",
+              "min": 880,
+              "note": "21:55"
+            },
+            {
+              "km": 64.4,
+              "label": "S6 신덕산마을",
+              "min": 1020,
+              "note": "다음 날 00:15"
+            },
+            {
+              "km": 69.8,
+              "label": "FINISH",
+              "min": 1140,
+              "note": "다음 날 02:15"
+            }
           ],
           "splits_note": "공식 코스 페이지의 CP 표를 2027-04-03 07:15 출발 기준 경과 분으로 옮긴 값. CP 컷오프는 다음 구간 출발 시각이다."
         }
@@ -516,9 +699,18 @@
         "JTR 38P·20·5 종목이 함께 열린다. JTR 70은 ITRA 3점 · UTMB Index 100K."
       ],
       "sources": [
-        {"label": "장수트레일레이스 — JTR 70 코스·CP 컷오프", "url": "https://rocknrun.kr/JTR_70", "checked": "2027-01-01"},
-        {"label": "장수트레일레이스 — 2027 대회규정", "url": "https://rocknrun.kr/JTR_rules", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "장수트레일레이스 — JTR 70 코스·CP 컷오프",
+          "url": "https://rocknrun.kr/JTR_70",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "장수트레일레이스 — 2027 대회규정",
+          "url": "https://rocknrun.kr/JTR_rules",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": null
     },
     {
       "slug": "도쿄-마라톤",
@@ -545,15 +737,60 @@
           "eligibility": "일반 참가자는 6시간 30분 이내 완주 가능자",
           "default_goal_min": 360,
           "splits": [
-            {"km": 4.9, "label": "4.9km", "min": 75, "note": "10:25"},
-            {"km": 9.2, "label": "9.2km", "min": 110, "note": "11:00"},
-            {"km": 15.4, "label": "15.4km", "min": 165, "note": "11:55"},
-            {"km": 20.9, "label": "20.9km", "min": 215, "note": "12:45"},
-            {"km": 24.7, "label": "24.7km", "min": 250, "note": "13:20"},
-            {"km": 29.2, "label": "29.2km", "min": 290, "note": "14:00"},
-            {"km": 33.5, "label": "33.5km", "min": 325, "note": "14:35"},
-            {"km": 38.5, "label": "38.5km", "min": 370, "note": "15:20"},
-            {"km": 42.195, "label": "결승", "min": 420, "note": "16:10"}
+            {
+              "km": 4.9,
+              "label": "4.9km",
+              "min": 75,
+              "note": "10:25"
+            },
+            {
+              "km": 9.2,
+              "label": "9.2km",
+              "min": 110,
+              "note": "11:00"
+            },
+            {
+              "km": 15.4,
+              "label": "15.4km",
+              "min": 165,
+              "note": "11:55"
+            },
+            {
+              "km": 20.9,
+              "label": "20.9km",
+              "min": 215,
+              "note": "12:45"
+            },
+            {
+              "km": 24.7,
+              "label": "24.7km",
+              "min": 250,
+              "note": "13:20"
+            },
+            {
+              "km": 29.2,
+              "label": "29.2km",
+              "min": 290,
+              "note": "14:00"
+            },
+            {
+              "km": 33.5,
+              "label": "33.5km",
+              "min": 325,
+              "note": "14:35"
+            },
+            {
+              "km": 38.5,
+              "label": "38.5km",
+              "min": 370,
+              "note": "15:20"
+            },
+            {
+              "km": 42.195,
+              "label": "결승",
+              "min": 420,
+              "note": "16:10"
+            }
           ],
           "splits_note": "2027년 예정(잠정) 관문 9곳을 09:10 출발 기준 경과 분으로 바꾼 값."
         }
@@ -563,10 +800,23 @@
         "GenRank 스포츠 이벤트에는 '도쿄 (마라톤 대회)'라는 별도 엔티티도 50위로 따로 잡혀 있다."
       ],
       "sources": [
-        {"label": "Tokyo Marathon 2027 — Participant Guideline / Outline (sundaymarathon 정리)", "url": "https://www.marathon.tokyo/en/participants/guideline/", "checked": "2027-01-01"},
-        {"label": "Sunday Marathon — Marathon Time Limits and Cut-offs (2026-11-29)", "url": "https://sundaymarathon.com/blog/marathon-time-limits-and-cutoffs", "checked": "2027-01-01"},
-        {"label": "페이서트립 — 도쿄 마라톤 2027 (2026-07-27 공식 확인)", "url": "https://pacertrip.com/race/tokyo-marathon", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "Tokyo Marathon 2027 — Participant Guideline / Outline (sundaymarathon 정리)",
+          "url": "https://www.marathon.tokyo/en/participants/guideline/",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "Sunday Marathon — Marathon Time Limits and Cut-offs (2026-11-29)",
+          "url": "https://sundaymarathon.com/blog/marathon-time-limits-and-cutoffs",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "페이서트립 — 도쿄 마라톤 2027 (2026-07-27 공식 확인)",
+          "url": "https://pacertrip.com/race/tokyo-marathon",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": null
     },
     {
       "slug": "오사카-마라톤",
@@ -601,9 +851,18 @@
         "마라톤 31,970명 + 나니와 마라톤 2,030명, 정원 34,000명."
       ],
       "sources": [
-        {"label": "오사카 마라톤 2027 공식 모집요강 (everyrunning 정리, 2026-08)", "url": "https://everyrunning.com/entry/2027-%EC%98%A4%EC%82%AC%EC%B9%B4-%EB%A7%88%EB%9D%BC%ED%86%A4-%EC%A0%91%EC%88%98-%EC%8B%9C%EC%9E%91-%EC%9D%BC%EC%A0%95%C2%B7%EC%B6%94%EC%B2%A8%C2%B7%EC%B0%B8%EA%B0%80%EB%B9%84-%EC%B4%9D%EC%A0%95%EB%A6%AC", "checked": "2027-01-01"},
-        {"label": "MARATHON TRIP — Osaka Marathon 2027 (2026-12-31 확인)", "url": "https://www.marathontrip.com/races/osaka-marathon/", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "오사카 마라톤 2027 공식 모집요강 (everyrunning 정리, 2026-08)",
+          "url": "https://everyrunning.com/entry/2027-%EC%98%A4%EC%82%AC%EC%B9%B4-%EB%A7%88%EB%9D%BC%ED%86%A4-%EC%A0%91%EC%88%98-%EC%8B%9C%EC%9E%91-%EC%9D%BC%EC%A0%95%C2%B7%EC%B6%94%EC%B2%A8%C2%B7%EC%B0%B8%EA%B0%80%EB%B9%84-%EC%B4%9D%EC%A0%95%EB%A6%AC",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "MARATHON TRIP — Osaka Marathon 2027 (2026-12-31 확인)",
+          "url": "https://www.marathontrip.com/races/osaka-marathon/",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": null
     },
     {
       "slug": "베를린-마라톤",
@@ -638,9 +897,18 @@
         "늦은 러너는 코스에서 나와 셔틀버스를 이용할 수 있다."
       ],
       "sources": [
-        {"label": "Generali Berlin-Marathon 2027 — Race day for participants (sundaymarathon 정리)", "url": "https://www.generali-berlin-marathon.com/en/race-weekend/race-day-for-participants", "checked": "2027-01-01"},
-        {"label": "Sunday Marathon — Marathon Time Limits and Cut-offs (2026-11-29)", "url": "https://sundaymarathon.com/blog/marathon-time-limits-and-cutoffs", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "Generali Berlin-Marathon 2027 — Race day for participants (sundaymarathon 정리)",
+          "url": "https://www.generali-berlin-marathon.com/en/race-weekend/race-day-for-participants",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "Sunday Marathon — Marathon Time Limits and Cut-offs (2026-11-29)",
+          "url": "https://sundaymarathon.com/blog/marathon-time-limits-and-cutoffs",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": null
     },
     {
       "slug": "시카고-마라톤",
@@ -674,9 +942,18 @@
         "2027 대회 2027-10-10, 해외 일반 참가비 US$260."
       ],
       "sources": [
-        {"label": "Sunday Marathon — Marathon Time Limits and Cut-offs (2026-11-29)", "url": "https://sundaymarathon.com/blog/marathon-time-limits-and-cutoffs", "checked": "2027-01-01"},
-        {"label": "RaceRove — World Marathon Majors (2026-09-25 확인)", "url": "https://www.racerove.com/world-marathon-majors", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "Sunday Marathon — Marathon Time Limits and Cut-offs (2026-11-29)",
+          "url": "https://sundaymarathon.com/blog/marathon-time-limits-and-cutoffs",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "RaceRove — World Marathon Majors (2026-09-25 확인)",
+          "url": "https://www.racerove.com/world-marathon-majors",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": null
     },
     {
       "slug": "시드니-마라톤",
@@ -708,9 +985,18 @@
       ],
       "notes": [],
       "sources": [
-        {"label": "Sunday Marathon — Marathon Time Limits and Cut-offs (2026-11-29)", "url": "https://sundaymarathon.com/blog/marathon-time-limits-and-cutoffs", "checked": "2027-01-01"},
-        {"label": "RaceRove — World Marathon Majors (2026-09-25 확인)", "url": "https://www.racerove.com/world-marathon-majors", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "Sunday Marathon — Marathon Time Limits and Cut-offs (2026-11-29)",
+          "url": "https://sundaymarathon.com/blog/marathon-time-limits-and-cutoffs",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "RaceRove — World Marathon Majors (2026-09-25 확인)",
+          "url": "https://www.racerove.com/world-marathon-majors",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": null
     },
     {
       "slug": "상하이-마라톤",
@@ -737,14 +1023,54 @@
           "eligibility": null,
           "default_goal_min": 360,
           "splits": [
-            {"km": 10, "label": "10km", "min": 110, "note": "08:50"},
-            {"km": 15, "label": "15km", "min": 155, "note": "09:35"},
-            {"km": 20, "label": "20km", "min": 200, "note": "10:20"},
-            {"km": 25, "label": "25km", "min": 240, "note": "11:00"},
-            {"km": 30, "label": "30km", "min": 285, "note": "11:45"},
-            {"km": 35, "label": "35km", "min": 330, "note": "12:30"},
-            {"km": 40, "label": "40km", "min": 375, "note": "13:15"},
-            {"km": 42.195, "label": "결승", "min": 390, "note": "13:30"}
+            {
+              "km": 10,
+              "label": "10km",
+              "min": 110,
+              "note": "08:50"
+            },
+            {
+              "km": 15,
+              "label": "15km",
+              "min": 155,
+              "note": "09:35"
+            },
+            {
+              "km": 20,
+              "label": "20km",
+              "min": 200,
+              "note": "10:20"
+            },
+            {
+              "km": 25,
+              "label": "25km",
+              "min": 240,
+              "note": "11:00"
+            },
+            {
+              "km": 30,
+              "label": "30km",
+              "min": 285,
+              "note": "11:45"
+            },
+            {
+              "km": 35,
+              "label": "35km",
+              "min": 330,
+              "note": "12:30"
+            },
+            {
+              "km": 40,
+              "label": "40km",
+              "min": 375,
+              "note": "13:15"
+            },
+            {
+              "km": 42.195,
+              "label": "결승",
+              "min": 390,
+              "note": "13:30"
+            }
           ],
           "splits_note": "공식 竞赛规程의 关门时间 표를 07:00 기준 경과 분으로 옮긴 값. '关门时间按自然时间计算'이라 분할 출발 기준 경과 시간과 다를 수 있다."
         }
@@ -754,9 +1080,24 @@
         "정원 30,000명."
       ],
       "sources": [
-        {"label": "상하이 마라톤 공식 — 2026 竞赛规程", "url": "https://apih5.shang-ma.com/app/web/newsPosts/eventsNews/232", "checked": "2027-01-01"},
-        {"label": "raceweather.run — 상하이 마라톤", "url": "https://raceweather.run/majors", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "상하이 마라톤 공식 — 2026 竞赛规程",
+          "url": "https://apih5.shang-ma.com/app/web/newsPosts/eventsNews/232",
+          "checked": "2027-01-01"
+        },
+        {
+          "label": "raceweather.run — 상하이 마라톤",
+          "url": "https://raceweather.run/majors",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": {
+        "status": "unknown",
+        "text": "2027 대회는 2027-12-05 개최 발표 · 접수 일정 미발표",
+        "deadline": null,
+        "open_dates": [],
+        "source": "상하이 마라톤 공식 2026 竞赛规程 · raceweather.run"
+      }
     },
     {
       "slug": "골드코스트-마라톤",
@@ -790,19 +1131,66 @@
         "참가비 AUD 275, 추첨. 2차 매체 정리 기준이라 접수 전 공식 사이트 확인이 필요하다."
       ],
       "sources": [
-        {"label": "raceweather.run — 골드코스트 마라톤", "url": "https://raceweather.run/majors", "checked": "2027-01-01"}
-      ]
+        {
+          "label": "raceweather.run — 골드코스트 마라톤",
+          "url": "https://raceweather.run/majors",
+          "checked": "2027-01-01"
+        }
+      ],
+      "registration": {
+        "status": "deadline",
+        "text": "2027 접수 1월 8일 마감 · 추첨 결과 1월 19~28일 안내 (2차 매체 기준 — 공식 확인 필요)",
+        "deadline": "2027-01-08",
+        "open_dates": [],
+        "source": "raceweather.run — 골드코스트 마라톤 (2차 정리)"
+      }
     }
   ],
   "unverified_running_events": [
-    {"genrank_slug": "2027-초코런", "name": "2027 초코런", "reason": "제한시간 요강 미확인"},
-    {"genrank_slug": "울주-트레일-나인-피크-utnp-ulju-trail-nine-peaks", "name": "울주 트레일 나인 피크 (UTNP)", "reason": "CP·제한시간 요강 미확인"},
-    {"genrank_slug": "부천국제10km로드레이스", "name": "부천국제10km로드레이스", "reason": "제한시간 요강 미확인"},
-    {"genrank_slug": "스노우-트레일-런-태백-2027", "name": "스노우 트레일 런 태백 2027", "reason": "제한시간 요강 미확인"},
-    {"genrank_slug": "울릉도-국제-트레일러닝-uiit", "name": "울릉도 국제 트레일러닝 UiiT", "reason": "제한시간 요강 미확인"},
-    {"genrank_slug": "장수트레일레이스-spring-jtr-5", "name": "장수트레일레이스 Spring – JTR 5", "reason": "제한시간 요강 미확인"},
-    {"genrank_slug": "장수트레일레이스-spring-jtr-20", "name": "장수트레일레이스 Spring – JTR 20", "reason": "제한시간 요강 미확인"},
-    {"genrank_slug": "2027-서울-관악산-트레일대회", "name": "2027 서울 관악산 트레일대회", "reason": "제한시간 요강 미확인"},
-    {"genrank_slug": "트랜스-제주-trans-jeju", "name": "트랜스 제주 (Trans Jeju)", "reason": "제한시간 요강 미확인"}
+    {
+      "genrank_slug": "2027-초코런",
+      "name": "2027 초코런",
+      "reason": "제한시간 요강 미확인"
+    },
+    {
+      "genrank_slug": "울주-트레일-나인-피크-utnp-ulju-trail-nine-peaks",
+      "name": "울주 트레일 나인 피크 (UTNP)",
+      "reason": "CP·제한시간 요강 미확인"
+    },
+    {
+      "genrank_slug": "부천국제10km로드레이스",
+      "name": "부천국제10km로드레이스",
+      "reason": "제한시간 요강 미확인"
+    },
+    {
+      "genrank_slug": "스노우-트레일-런-태백-2027",
+      "name": "스노우 트레일 런 태백 2027",
+      "reason": "제한시간 요강 미확인"
+    },
+    {
+      "genrank_slug": "울릉도-국제-트레일러닝-uiit",
+      "name": "울릉도 국제 트레일러닝 UiiT",
+      "reason": "제한시간 요강 미확인"
+    },
+    {
+      "genrank_slug": "장수트레일레이스-spring-jtr-5",
+      "name": "장수트레일레이스 Spring – JTR 5",
+      "reason": "제한시간 요강 미확인"
+    },
+    {
+      "genrank_slug": "장수트레일레이스-spring-jtr-20",
+      "name": "장수트레일레이스 Spring – JTR 20",
+      "reason": "제한시간 요강 미확인"
+    },
+    {
+      "genrank_slug": "2027-서울-관악산-트레일대회",
+      "name": "2027 서울 관악산 트레일대회",
+      "reason": "제한시간 요강 미확인"
+    },
+    {
+      "genrank_slug": "트랜스-제주-trans-jeju",
+      "name": "트랜스 제주 (Trans Jeju)",
+      "reason": "제한시간 요강 미확인"
+    }
   ]
 }

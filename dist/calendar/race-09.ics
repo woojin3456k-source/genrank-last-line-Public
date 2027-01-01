@@ -1,0 +1,34 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//완주 전 마지막 한 줄//Last Line v2//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:완주 전 마지막 한 줄
+BEGIN:VEVENT
+UID:race-09-day@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:대회일 — 대구마라톤 (풀 42.195km 컷 6:00)
+DESCRIPTION:대구마라톤 (2027-02-28 (일) 08:00) · 대구\n종목: 풀
+  42.195km 컷 6:00\, 10km 컷 1:30\, 건강달리기 5km 컷 1:00\n제한
+ 시간 출처: 공식 요강 확인 (대회 공식 요강 별도 정리 ·
+  기준일 2027-01-01)\n출처: GenRank.com · 2026-12-27 · 방법론 v7.
+ 3\n접수 전 해당 연도 공식 요강·접수 일정을 다시 확인
+ 하세요.
+LOCATION:대구
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/race/%EB%
+ 8C%80%EA%B5%AC%EB%A7%88%EB%9D%BC%ED%86%A4/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-09-train@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:훈련 시작 D-12주 — 대구마라톤
+DESCRIPTION:대구마라톤 대회일(2027-02-28 (일) 08:00) 12주 전. 
+ 사이트에서 내 목표 기록으로 컷오프·관문표를 계산하
+ 세요.\n출처: GenRank.com · 2026-12-27 · 방법론 v7.3
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/#cutoff
+END:VEVENT
+END:VCALENDAR

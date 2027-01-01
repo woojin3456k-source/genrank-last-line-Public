@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//완주 전 마지막 한 줄//Last Line v2//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:완주 전 마지막 한 줄
+BEGIN:VEVENT
+UID:shoe-02-replace@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270603
+SUMMARY:러닝화 교체 검토 — 아식스 노바블라스트5 (650km 
+ 기준)
+DESCRIPTION:아식스 노바블라스트5 정가 169\,000원 ÷ 650km = 260
+ 원/km. 주 30km 기준 교체 예정일. 내 누적 주행거리에 맞
+ 춘 교체일은 사이트 보관함에서 계산한다.\n출처: GenRank.
+ com · 2026-12-27 · 방법론 v7.3
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/shoe/%EC%
+ 95%84%EC%8B%9D%EC%8A%A4-%EB%85%B8%EB%B0%94%EB%B8%94%EB%9D%BC%EC%8A%A4%ED%8
+ A%B85/
+END:VEVENT
+END:VCALENDAR

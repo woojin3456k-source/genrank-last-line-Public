@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="pagehead">
+  <div class="wrap">
+    <nav class="crumb" aria-label="경로">
+      <a href="../">← 홈</a><span>/</span><span aria-current="page">러닝화 전체 목록</span>
+    </nav>
+    <p class="eyebrow">ALL RUNNING SHOES · GENRANK {{ edition.week_start }}</p>
+    <h1>러닝화<br>{{ shoes|length }}종 전체 목록</h1>
+    <p class="lede">GenRank.com 러닝화 및 러닝 장비 순위 상위 {{ shoes|length }}종. 러닝화마다 따로 열리는 페이지에 1km당 원가 계산기·6개 AI 멘션 편차·가격 출처를 두었고, 여기서는 전체를 1km당 원가 순으로 훑는다. 정가·수명은 편집자가 정리한 별도 데이터(기준일 {{ domain_checked }})이며 GenRank.com 결과가 아니다.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="scroll-x">
+      <table class="tbl tbl-cost">
+        <thead><tr><th class="num">GenRank</th><th>러닝화</th><th class="num">정가</th><th class="num">수명 가정</th><th class="num">1km당</th><th>연결</th></tr></thead>
+        <tbody>
+          {% for s in shoes|sort(attribute='cost_per_km') %}
+          <tr>
+            <td class="num"><strong>{{ '%02d'|format(s.genrank_rank) }}</strong><small class="sub">점수 {{ score1(s.genrank_score) }}</small></td>
+            <td><a href="../shoe/{{ s.slug }}/">{{ s.name }}</a><small class="role">{{ s.brand }} · {{ s.role }}</small></td>
+            <td class="num">{{ won(s.price_krw) }}</td>
+            <td class="num">{{ s.lifespan.default }}km</td>
+            <td class="num strong">{{ num0(s.cost_per_km) }}원<small>/km</small></td>
+            <td class="nowrap"><a class="gref" href="{{ s.genrank_url }}" target="_blank" rel="noopener">GenRank</a> <a href="{{ base }}{{ s.ics }}" download>.ics</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">1km당 원가 = 국내 정가 ÷ 용도별 수명 가정(데일리·쿠션 650km, 템포·하이브리드 550km, 레이싱 350km). 주 {{ weekly_default }}km 기준 교체 예정일은 각 러닝화 페이지와 홈 표에서 주간 거리를 바꿔 계산할 수 있다.</p>
+    <p class="note"><a href="../#rerank">← 내 예산으로 AI 순위 다시 짜기</a> · <a href="../races/">마라톤 대회 16개 전체 목록 →</a></p>
+  </div>
+</section>
+{% endblock %}

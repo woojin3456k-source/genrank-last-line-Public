@@ -36,9 +36,11 @@
       <span class="brand-name">완주 전 마지막 한 줄</span>
     </a>
     <nav class="nav" aria-label="주요 섹션">
+      <a href="{{ base }}#rerank">재정렬</a>
       <a href="{{ base }}#cutoff">컷오프</a>
       <a href="{{ base }}#cost">1km 원가</a>
       <a href="{{ base }}#xray">AI 편차</a>
+      <a href="{{ base }}#archive">보관함</a>
       <a href="{{ base }}about/">방법론</a>
     </nav>
   </div>
@@ -51,6 +53,8 @@
 </header>
 
 <main id="main">
+<div class="wrap"><div class="errbanner" id="data-banner" role="status" aria-live="polite" hidden></div></div>
+<div class="wrap"><div class="errbanner" id="data-error" role="alert" hidden>계산 데이터를 불러오지 못했습니다. 새로고침(F5)하거나, 아래 정적 순위표·설명을 그대로 확인해 주세요.</div></div>
 {% block content %}{% endblock %}
 </main>
 
@@ -66,12 +70,13 @@
     </div>
     <div class="foot-bottom">
       <span>에디션 {{ edition.week_start }} ({{ edition.iso_week }}주) · 방법론 v{{ edition.methodology_version }} · 완료 문항 {{ "{:,}".format(edition.questions_completed or 0) }}개</span>
-      <span><a href="{{ base }}about/">데이터와 방법론</a></span>
+      <span><a href="{{ base }}races/">대회 16개</a> · <a href="{{ base }}shoes/">러닝화 10종</a> · <a href="{{ base }}about/">데이터와 방법론</a></span>
     </div>
   </div>
 </footer>
 
 <script id="page-data" type="application/json">{{ page_data_json|safe }}</script>
+<script src="{{ base }}assets/core.js" defer></script>
 <script src="{{ base }}assets/app.js" defer></script>
 </body>
 </html>

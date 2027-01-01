@@ -26,6 +26,14 @@
       <div><dt>제한시간 출처</dt><dd><span class="status status-{{ race.status }}">{{ race.status_label }}</span><small>공식 요강 정리 · GenRank 데이터와 별도</small></dd></div>
       <div><dt>GenRank 연결</dt><dd><a href="{{ race.genrank_url }}">GenRank에서 이 대회 보기 →</a><small><a href="{{ q_url('sports-best-general-5') }}">질문 원답변 페이지</a></small></dd></div>
     </dl>
+    <div class="action-bar" id="race-actions">
+      <a class="btn btn-sm" id="race-official" href="{{ race.official_url }}" target="_blank" rel="noopener">{{ '대회 공식 페이지에서 접수·요강 확인 →' if race.official_is_official else '대회 정보·접수 확인 링크 → (2차 정리)' }}</a>
+      <a class="btn btn-ghost btn-sm" id="race-ics" href="{{ base }}{{ race.ics }}" download>캘린더에 추가 (.ics)</a>
+      <button type="button" class="btn btn-ghost btn-sm bkm-btn" id="race-book" data-book-race="{{ race.slug }}" aria-pressed="false">☆ 보관함에 넣기</button>
+      <button type="button" class="btn btn-sm btn-plan" id="race-plan-btn" hidden>목표 달성 플랜 보기</button>
+    </div>
+    <p class="hint" id="race-action-note">{% if race.registration %}접수: {{ race.registration.text }}{% else %}접수 일정은 대회 공식 페이지에서 확인해야 한다.{% endif %} · .ics에는 대회일·훈련 시작 D-12주·확인된 접수 일정이 들어간다.</p>
+    <div class="plan-box" id="race-plan" aria-live="polite" hidden></div>
   </div>
 </section>
 
@@ -47,10 +55,11 @@
         </div>
         {% endif %}
         <label class="fld fld-goal" for="goal"><span class="lbl">내 목표 기록 <small>시:분(:초)</small></span>
-          <input id="goal" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="{{ c0.goal_text }}" aria-describedby="basis">
+          <input id="goal" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="{{ c0.goal_text }}" aria-describedby="basis race-error">
         </label>
         <div class="chips" id="goal-presets" aria-label="목표 기록 예시"></div>
         <p class="hint" id="basis">기준: {{ d0.basis }}{% if d0.eligibility %} · {{ d0.eligibility }}{% endif %}</p>
+        <div class="errbanner" id="race-error" role="alert" aria-live="assertive" hidden></div>
       </div>
 
       <div class="result" id="calc-result" data-verdict="{{ c0.verdict.key }}" aria-live="polite">

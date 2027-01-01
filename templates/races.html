@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="pagehead">
+  <div class="wrap">
+    <nav class="crumb" aria-label="경로">
+      <a href="../">← 홈</a><span>/</span><span aria-current="page">대회 전체 목록</span>
+    </nav>
+    <p class="eyebrow">ALL RACES · GENRANK SPORTS EVENT {{ edition.week_start }}</p>
+    <h1>마라톤 대회<br>{{ races|length }}개 전체 목록</h1>
+    <p class="lede">GenRank.com 스포츠 이벤트 순위에서 뽑은 러닝 대회 {{ races|length }}개. 대회마다 따로 열리는 페이지에 공식 컷오프·구간 관문·AI 추천 순위·목표 페이스 계산기를 두었고, 여기서는 전체를 한 표로 훑는다. 컷오프는 공식 요강을 편집자가 정리한 별도 데이터(기준일 {{ domain_checked }})이며 GenRank.com 결과가 아니다.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="scroll-x">
+      <table class="tbl">
+        <thead><tr><th class="num">GenRank</th><th>대회</th><th class="num">종목 · 컷오프</th><th>제한시간 출처</th><th>연결</th></tr></thead>
+        <tbody>
+          {% for r in races %}
+          <tr>
+            <td class="num"><strong>{{ '%02d'|format(r.genrank_rank) }}</strong><small class="sub">점수 {{ score1(r.genrank_score) }}</small></td>
+            <td><a href="../race/{{ r.slug }}/">{{ r.name }}</a><small class="role">{{ r.date }} · {{ r.place }}</small></td>
+            <td class="num">{% for d in r.distances %}{{ d.label }} {{ d.cutoff_text }}{% if not loop.last %} · {% endif %}{% endfor %}</td>
+            <td><span class="status status-{{ r.status }}">{{ r.status_label }}</span></td>
+            <td class="nowrap"><a class="gref" href="{{ r.genrank_url }}" target="_blank" rel="noopener">GenRank</a> <a href="{{ base }}{{ r.ics }}" download>.ics</a></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <details class="unverified">
+      <summary>제한시간을 확인하지 못한 러닝 대회 {{ unverified|length }}개 (순위만 표시)</summary>
+      <ul class="uv-list">
+        {% for u in unverified %}
+        <li><span class="rno">{{ '%02d'|format(u.rank) }}</span><a href="{{ u.genrank_url }}">{{ u.name }}</a> <span class="mut">점수 {{ score1(u.score) }} · {{ u.reason }}</span></li>
+        {% endfor %}
+      </ul>
+      <p class="note">공식 요강에서 제한시간을 확인하기 전에는 컷오프를 계산하지 않는다. 지어낸 숫자를 넣지 않기 위해서다.</p>
+    </details>
+    <p class="note"><a href="../#rerank">← 내 목표 기록으로 AI 순위 다시 짜기</a> · <a href="../shoes/">러닝화 10종 전체 목록 →</a></p>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//완주 전 마지막 한 줄//Last Line v2//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:완주 전 마지막 한 줄
+BEGIN:VEVENT
+UID:race-30-day@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20260426
+DTEND;VALUE=DATE:20260427
+SUMMARY:대회일 — 서울하프마라톤 (하프 21.0975km 컷 2:30)
+DESCRIPTION:서울하프마라톤 (2026-04-26 (일) 07:30) · 광화문광
+ 장 → 상암 월드컵공원 평화광장\n종목: 하프 21.0975km 컷 
+ 2:30\, 10km 컷 1:30\n제한시간 출처: 공식 요강 확인 (대회 
+ 공식 요강 별도 정리 · 기준일 2027-01-01)\n출처: GenRank.com 
+ · 2026-12-27 · 방법론 v7.3\n접수 전 해당 연도 공식 요강·
+ 접수 일정을 다시 확인하세요.
+LOCATION:광화문광장 → 상암 월드컵공원 평화광장
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/race/%EC%
+ 84%9C%EC%9A%B8%ED%95%98%ED%94%84%EB%A7%88%EB%9D%BC%ED%86%A4/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-30-train@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20260201
+DTEND;VALUE=DATE:20260202
+SUMMARY:훈련 시작 D-12주 — 서울하프마라톤
+DESCRIPTION:서울하프마라톤 대회일(2026-04-26 (일) 07:30) 12주 
+ 전. 사이트에서 내 목표 기록으로 컷오프·관문표를 계
+ 산하세요.\n출처: GenRank.com · 2026-12-27 · 방법론 v7.3
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/#cutoff
+END:VEVENT
+END:VCALENDAR

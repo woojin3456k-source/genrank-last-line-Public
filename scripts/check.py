@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
 import urllib.parse
 from html.parser import HTMLParser
@@ -56,6 +59,87 @@ class Tags(HTMLParser):
         if self._in_title:
             self.title += data
         self.text.append(data)
+
+
+
+
+def validate_ics_text(text: str):
+    """RFC 5545 최소 문법 검사: CRLF, 75옥텟 접기, VCALENDAR/VEVENT 필수 속성."""
+    errs = []
+    if "\n" in text.replace("\r\n", ""):
+        errs.append("CRLF가 아닌 줄바꿈")
+    if not text.endswith("\r\n"):
+        errs.append("끝 CRLF 없음")
+    lines = text.split("\r\n")[:-1]
+    for i, l in enumerate(lines):
+        if len(l.encode("utf-8")) > 75:
+            errs.append(f"{i+1}행 75옥텟 초과 ({len(l.encode('utf-8'))})")
+    # unfold
+    unfolded = []
+    for l in lines:
+        if l.startswith(" "):
+            if not unfolded:
+                errs.append("첫 줄이 접힌 줄")
+                continue
+            unfolded[-1] += l[1:]
+        else:
+            unfolded.append(l)
+    if not unfolded or unfolded[0] != "BEGIN:VCALENDAR":
+        errs.append("BEGIN:VCALENDAR 없음")
+    if not unfolded or unfolded[-1] != "END:VCALENDAR":
+        errs.append("END:VCALENDAR 없음")
+    top = [x for x in unfolded if not x.startswith("BEGIN:VEVENT")]
+    for need in ("VERSION:2.0", "PRODID:"):
+        if not any(x == need or x.startswith(need) for x in top):
+            errs.append(f"{need} 없음")
+    events, cur = [], None
+    for l in unfolded:
+        if l == "BEGIN:VEVENT":
+            cur = []
+        elif l == "END:VEVENT":
+            if cur is None:
+                errs.append("END:VEVENT 짝 없음")
+            else:
+                events.append(cur); cur = None
+        elif cur is not None:
+            cur.append(l)
+    if cur is not None:
+        errs.append("VEVENT 닫히지 않음")
+    for i, ev in enumerate(events):
+        kv = {}
+        for l in ev:
+            if ":" in l:
+                k, v = l.split(":", 1); kv[k] = v
+        for need in ("UID", "DTSTAMP", "DTSTART;VALUE=DATE", "DTEND;VALUE=DATE", "SUMMARY"):
+            if not kv.get(need):
+                errs.append(f"VEVENT#{i+1} {need} 없음")
+        st, en = kv.get("DTSTART;VALUE=DATE", ""), kv.get("DTEND;VALUE=DATE", "")
+        if not re.fullmatch(r"\d{8}", st or ""):
+            errs.append(f"VEVENT#{i+1} DTSTART 형식")
+        if not re.fullmatch(r"\d{8}", en or ""):
+            errs.append(f"VEVENT#{i+1} DTEND 형식")
+        if re.fullmatch(r"\d{8}", st or "") and re.fullmatch(r"\d{8}", en or "") and en <= st:
+            errs.append(f"VEVENT#{i+1} DTEND ≤ DTSTART")
+        if not re.fullmatch(r"\d{8}T\d{6}Z", kv.get("DTSTAMP", "") or ""):
+            errs.append(f"VEVENT#{i+1} DTSTAMP 형식")
+    return errs, events
+
+
+def find_node():
+    envn = os.environ.get("LASTLINE_NODE")
+    if envn and Path(envn).exists():
+        return envn
+    w = shutil.which("node")
+    if w:
+        return w
+    try:
+        import playwright  # type: ignore
+        n = Path(playwright.__file__).resolve().parent / "driver" / "node"
+        if n.exists():
+            return str(n)
+    except Exception:
+        pass
+    return None
 
 
 def parse(p: Path) -> Tags:
@@ -272,6 +356,206 @@ def main() -> int:
         for p in pages:
             if b in p.read_text(encoding="utf-8") and b != "보라":
                 fails.append(f"금지 문구 '{b}' in {p.relative_to(DIST)}")
+
+
+    # ================= v2 검증 =================
+    # 10) 금지 표기 0건: 기관명·실명
+    banned_names = ["심" + "평원", "정" + "우진"]
+    name_hits = []
+    for base in (APP / "templates", APP / "static", APP / "scripts", APP / "data", DIST):
+        for p in base.rglob("*"):
+            if p.is_dir() or "__pycache__" in p.parts:
+                continue
+            try:
+                txt = p.read_text(encoding="utf-8", errors="ignore")
+            except Exception:
+                continue
+            for bw in banned_names:
+                if bw in txt and p.name not in ("check.py",):
+                    name_hits.append(f"{p.relative_to(APP)}:{bw}")
+    if name_hits:
+        fails.append(f"금지 표기 발견: {name_hits[:5]}")
+    else:
+        notes.append("금지 표기(기관명·실명) 0건 — 템플릿·스타일·스크립트·데이터·dist")
+
+    # 11) v2 정적 콘텐츠 (JS 없이도 핵심 기능이 보인다)
+    v2_must = [
+        "AI가 놓친 반전 1위", "공유 링크 복사", "요약 문구 복사", "현재 목표 기록 보관함에 저장",
+        "러닝화 재정렬", "예산 초과 제외", "목표 기록 변화 추이", "보관한 대회", "보관한 러닝화",
+        "lastline_v2_vault", "목표 달성 플랜 보기", "필터 초기화", "aria-live", 'role="alert"',
+        "내 조건 1위는 GenRank 5위 도쿄 마라톤", "서울마라톤, 내 5:10에는 -10분 탈락",
+        "예산 초과로 제외: 아디다스 아디오스 프로 4(299,000원)·Nike Alphafly 3(359,000원)",
+        "훈련 시작 D-12주", "goal=5:10", "localStorage",
+    ]
+    for must in v2_must:
+        if must not in home:
+            fails.append(f"v2 홈 정적 HTML에 '{must}' 없음")
+    if "aria-invalid" not in (APP / "static" / "app.js").read_text(encoding="utf-8"):
+        fails.append("입력 오류 aria-invalid 처리 없음")
+    notes.append(f"v2 정적 콘텐츠 {len(v2_must)}개 키워드 홈 HTML 확인 · 공유 카드·재정렬·보관함·플랜·빈 상태·검증 문구")
+
+    # 12) page-data 확인 + SSR 재정렬이 Python 재계산과 일치
+    md = re.search(r'<script id="page-data" type="application/json">(.*?)</script>', home, re.S)
+    if not md:
+        fails.append("홈 page-data JSON 없음")
+        pdata = None
+    else:
+        pdata = json.loads(md.group(1).replace("<\\/", "</"))
+    if pdata:
+        if pdata.get("rerank_default") != {"goal": 310, "weekly": 30, "budget": 250000}:
+            fails.append("rerank_default 불일치")
+        if pdata.get("base") != "./" or not pdata.get("edition"):
+            fails.append("page-data base/edition 누락")
+        rr = C.rerank(pdata["races"], pdata["shoes"], 310, 30, 250000, True, pdata["today"], "full")
+        assert rr["race_top"]["slug"] == "도쿄-마라톤" and rr["race_top"]["my_rank"] == 1, rr["race_top"]
+        assert [x["name"] for x in rr["race_eliminated"]] == ["서울마라톤"], rr["race_eliminated"]
+        assert rr["moved"] == 8 and rr["flip"] is True, (rr["moved"], rr["flip"])
+        assert rr["flip_sentence"] in home, rr["flip_sentence"]
+        assert rr["sc_sub"] in home, rr["sc_sub"]
+        assert rr["shoes_out"][0]["name"] == "아디다스 아디오스 프로 4" and rr["shoes_out"][1]["name"] == "Nike Alphafly 3"
+        assert rr["shoe_top"]["name"] == "나이키 페가수스 41" and rr["shoe_fall"]["name"] == "나이키 하이브리드 RN"
+        for s in pdata["shoes"]:
+            if not s.get("genrank_url") or not s.get("ics"):
+                fails.append(f"러닝화 page-data 누락: {s.get('slug')}")
+        for r in pdata["races"]:
+            if not r.get("genrank_url") or not r.get("ics") or not r.get("official_url"):
+                fails.append(f"대회 page-data 누락: {r.get('slug')}")
+        notes.append("page-data 재정렬 기본값(5:10/30km/25만원) Python 재계산과 SSR 일치 · 반전 1위 도쿄·탈락 서울·이동 8개")
+
+    # 13) 캘린더 .ics 26개 문법·내용 검사
+    cal_dir = DIST / "calendar"
+    race_cal = sorted(cal_dir.glob("race-*.ics")) if cal_dir.exists() else []
+    shoe_cal = sorted(cal_dir.glob("shoe-*.ics")) if cal_dir.exists() else []
+    if len(race_cal) != 16:
+        fails.append(f"대회 .ics 16개 기대, {len(race_cal)}")
+    if len(shoe_cal) != 10:
+        fails.append(f"러닝화 .ics 10개 기대, {len(shoe_cal)}")
+    ics_total_events = 0
+    for f in race_cal + shoe_cal:
+        raw = f.read_bytes()
+        try:
+            text = raw.decode("utf-8")
+        except Exception:
+            fails.append(f"{f.name}: UTF-8 아님"); continue
+        errs, events = validate_ics_text(text)
+        ics_total_events += len(events)
+        if errs:
+            fails.append(f"{f.name}: {errs[:3]}")
+        if f.name.startswith("race-") and len(events) < 2:
+            fails.append(f"{f.name}: 대회일·훈련 시작 이벤트가 2개 미만")
+        if f.name.startswith("shoe-") and len(events) != 1:
+            fails.append(f"{f.name}: 러닝화 교체 이벤트 1개 기대")
+    # 서울마라톤(1위) .ics: 대회일 2027-03-21, D-12주 2026-12-27
+    seoul_ics = (cal_dir / "race-01.ics").read_text(encoding="utf-8") if (cal_dir / "race-01.ics").exists() else ""
+    if "DTSTART;VALUE=DATE:20270321" not in seoul_ics or "DTSTART;VALUE=DATE:20261227" not in seoul_ics:
+        fails.append("서울마라톤 .ics 대회일·D-12주 날짜 불일치")
+    if "훈련 시작 D-12주" not in seoul_ics or "출처: GenRank.com" not in seoul_ics:
+        fails.append("서울마라톤 .ics 문구 누락")
+    gc_ics = (cal_dir / "race-47.ics").read_text(encoding="utf-8") if (cal_dir / "race-47.ics").exists() else ""
+    if "DTSTART;VALUE=DATE:20270108" not in gc_ics or "접수 마감" not in gc_ics:
+        fails.append("골드코스트 .ics 접수 마감 일정 누락")
+    notes.append(f".ics {len(race_cal)+len(shoe_cal)}개 문법 통과(CRLF·75옥텟 접기·UID/DTSTAMP/DTSTART/DTEND/SUMMARY) · 총 VEVENT {ics_total_events}개 · 서울 D-12주·골드코스트 접수 마감 확인")
+
+    # 14) 목록 페이지·sitemap
+    races_idx = (DIST / "races" / "index.html").read_text(encoding="utf-8")
+    shoes_idx = (DIST / "shoes" / "index.html").read_text(encoding="utf-8")
+    if len(re.findall(r'href="\.\./race/', races_idx)) != 16:
+        fails.append("races/ 목록 대회 링크 16개 아님")
+    if len(re.findall(r'href="\.\./shoe/', shoes_idx)) != 10:
+        fails.append("shoes/ 목록 러닝화 링크 10개 아님")
+    if "/races/" not in sm or "/shoes/" not in sm:
+        fails.append("sitemap에 /races/·/shoes/ 누락")
+    notes.append("목록 페이지 /races/(16) · /shoes/(10) · sitemap 포함")
+
+    # 15) v2 계산 단위 테스트 (Python)
+    d_full = {"label": "풀 42.195km", "km": 42.195, "cutoff_min": 300, "cutoff_text": "5:00", "splits": []}
+    pl = C.plan({"name": "서울마라톤"}, d_full, 310, 30)
+    assert pl["needed"] and pl["need_pace_sec"] == 14 and pl["total_pace_sec"] == 28 and pl["weekly_target"] == 51, pl
+    assert "km당 14초" in pl["summary"] and "주간 30km → 51km" in pl["summary"], pl["summary"]
+    assert C.plan({"name": "서울마라톤"}, d_full, 285, 30) == {"needed": False}
+    jtr = {"name": "장수 트레일 레이스"}
+    d_jtr = {"label": "JTR 70 · 70km", "km": 69.8, "cutoff_min": 1140, "cutoff_text": "19:00", "splits": [
+        {"km": 10.8, "label": "S1 와룡자연휴양림", "min": 120}, {"km": 69.8, "label": "FINISH", "min": 1140}]}
+    pg_ = C.plan(jtr, d_jtr, 960, 50)
+    assert pg_["needed"] and pg_["gate"] and pg_["need_pace_sec"] == 159 and pg_["weekly_target"] == 84, pg_
+    long_line = "DESCRIPTION:" + "가나다라마바사아자차카타파하" * 8
+    folded = C.ics_fold(long_line)
+    flines = folded.split("\r\n")
+    assert all(len(x.encode("utf-8")) <= 75 for x in flines) and flines[1].startswith(" ") and flines[0] + "".join(x[1:] for x in flines[1:]) == long_line
+    notes.append("v2 Python 단위 테스트 통과 (목표 달성 플랜 14초/28초/주 51km, JTR 관문 159초, .ics 줄 접기 75옥텟)")
+
+    # 16) JS 코어(Node) ↔ Python 일치 · 검증 · .ics · localStorage 저장/복원
+    node = find_node()
+    if node:
+        js_path = APP / "scripts" / "js_core_test.js"
+        proc = subprocess.run([node, str(js_path), str(DIST / "index.html")], capture_output=True, text=True, timeout=60)
+        if proc.returncode != 0:
+            fails.append(f"JS 코어 테스트 실행 실패: {proc.stderr[:300]}")
+        else:
+            js = json.loads(proc.stdout)
+            cases = [
+                dict(goal_min=310, weekly=30, budget=250000, only_upcoming=True),
+                dict(goal_min=285, weekly=50, budget=150000, only_upcoming=True),
+                dict(goal_min=360, weekly=20, budget=400000, only_upcoming=False),
+                dict(goal_min=480, weekly=30, budget=250000, only_upcoming=True),
+                dict(goal_min=310, weekly=30, budget=50000, only_upcoming=True),
+            ]
+            parity = True
+            for i, c in enumerate(cases):
+                py = json.loads(json.dumps(C.rerank(pdata["races"], pdata["shoes"], c["goal_min"], c["weekly"], c["budget"], c["only_upcoming"], pdata["today"], "full"), ensure_ascii=False))
+                if py != js["rerank"][i]:
+                    parity = False
+                    diff = [k for k in py if py[k] != js["rerank"][i].get(k)]
+                    fails.append(f"JS↔Python rerank 케이스 {i} 불일치: {diff[:4]}")
+            if parity:
+                notes.append("JS↔Python 재정렬 5케이스 완전 일치 (SSR↔JS 일치)")
+            # calc
+            s_calc = C.calc({"name": "서울마라톤"}, d_full, 285)["sentence"]
+            s_calc2 = C.calc({"name": "서울마라톤"}, d_full, 310)["sentence"]
+            if js["calc"][0] != s_calc or js["calc"][1] != s_calc2:
+                fails.append("JS↔Python calc 문장 불일치")
+            else:
+                notes.append("JS↔Python 컷오프 계산·문장 일치")
+            if js["plan"][0] != pl or js["plan"][1] != {"needed": False}:
+                fails.append("JS↔Python plan 불일치")
+            # validation
+            gcodes = [g["code"] for g in js["goals"]]
+            if gcodes != ["range", "range", "format", "empty", None, "format"]:
+                fails.append(f"JS 목표 검증 코드 불일치: {gcodes}")
+            ncodes = [n["code"] for n in js["nums"]]
+            if ncodes != ["range", "range", "format", None, "range", None]:
+                fails.append(f"JS 숫자 검증 코드 불일치: {ncodes}")
+            if "2:00~10:00" not in js["goals"][0]["msg"] or "1~400" not in js["nums"][0]["msg"]:
+                fails.append("JS 검증 메시지 문구 불일치")
+            notes.append("JS 검증 케이스: 목표 0:30·99:00·4:75·빈 값·문자, 주간 0·-5·문자, 예산 40,000 — 오류 코드·문구 확인")
+            # ics
+            ierrs, iev = validate_ics_text(js["ics"])
+            if ierrs or len(iev) != 1:
+                fails.append(f"JS .ics 문법 오류: {ierrs[:3]}")
+            else:
+                notes.append(".ics JS 생성 문법 통과 (CRLF·75옥텟 접기·이스케이프)")
+            # vault
+            v = js["vault"]
+            if v["parsed"].get("races") != ["서울마라톤", "대구마라톤"] or len(v["parsed"].get("history", [])) != 2:
+                fails.append("localStorage 보관함 직렬화·복원 불일치")
+            elif not (v["parsed"]["shoes"] and v["parsed"]["shoes"][0]["usedKm"] == 120) or v["bad"] != {"v": 1, "history": [], "races": [], "shoes": []}:
+                fails.append("localStorage 러닝화·손상 JSON 복원 불일치")
+            elif v["toggled"] != {"added": False, "races": ["대구마라톤"]} or v["shoeCalc"]["left"] != 530 or v["shoeCalc"]["replace_date"] != "2027-05-05":
+                fails.append("localStorage 토글·수명 계산 불일치")
+            else:
+                notes.append("localStorage 저장/복원(목표 추이·대회·러닝화 누적 120km→잔여 530km·2027-05-05) 및 손상 JSON 초기화 통과")
+    else:
+        notes.append("Node 실행 파일을 찾지 못해 JS 코어 테스트 생략 (LASTLINE_NODE 지정 시 실행)")
+
+    # 17) 선택: 브라우저 검수(Playwright)
+    if os.environ.get("LASTLINE_BROWSER_QA") == "1":
+        qa = APP / "scripts" / "qa_browser.py"
+        r = subprocess.run([sys.executable, str(qa)], capture_output=True, text=True, timeout=900)
+        if r.returncode != 0:
+            fails.append("브라우저 검수 실패: " + (r.stdout or r.stderr)[-1800:])
+        else:
+            last = [x for x in (r.stdout or "").strip().splitlines() if x.strip()][-1] if (r.stdout or "").strip() else "OK"
+            notes.append("브라우저 검수(Playwright, PC 1280·모바일 390) 통과: " + last)
 
     for n in notes:
         print("✓", n)

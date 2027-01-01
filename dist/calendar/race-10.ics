@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//완주 전 마지막 한 줄//Last Line v2//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:완주 전 마지막 한 줄
+BEGIN:VEVENT
+UID:race-10-day@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:대회일 — 코리아 50K (DDC50 · 52.4km 컷 13:00)
+DESCRIPTION:코리아 50K (2027-04-24 (토) 06:00 / 06:20 (DDC50)) · 동
+ 두천 보산역 한미우호의광장\n종목: DDC50 · 52.4km 컷 13:00\
+ , DDC20 · 23.5km 컷 7:00\, DDC10 · 11.6km 컷 4:00\n제한시간 출처
+ : 공식 요강 확인 (대회 공식 요강 별도 정리 · 기준일 20
+ 27-01-01)\n접수: 2027 접수 2026-12-17~12-20 마감 (정원 3\,000명 
+ 추첨)\n출처: GenRank.com · 2026-12-27 · 방법론 v7.3\n접수 전 
+ 해당 연도 공식 요강·접수 일정을 다시 확인하세요.
+LOCATION:동두천 보산역 한미우호의광장
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/race/%EC%
+ BD%94%EB%A6%AC%EC%95%84-50k/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-10-train@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:훈련 시작 D-12주 — 코리아 50K
+DESCRIPTION:코리아 50K 대회일(2027-04-24 (토) 06:00 / 06:20 (DDC50))
+  12주 전. 사이트에서 내 목표 기록으로 컷오프·관문표
+ 를 계산하세요.\n출처: GenRank.com · 2026-12-27 · 방법론 v7.3
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/#cutoff
+END:VEVENT
+END:VCALENDAR

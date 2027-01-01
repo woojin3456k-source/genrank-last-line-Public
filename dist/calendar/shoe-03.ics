@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//완주 전 마지막 한 줄//Last Line v2//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:완주 전 마지막 한 줄
+BEGIN:VEVENT
+UID:shoe-03-replace@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:러닝화 교체 검토 — 나이키 하이브리드 RN (550km 기
+ 준)
+DESCRIPTION:나이키 하이브리드 RN 정가 189\,000원 ÷ 550km = 344
+ 원/km. 주 30km 기준 교체 예정일. 내 누적 주행거리에 맞
+ 춘 교체일은 사이트 보관함에서 계산한다.\n출처: GenRank.
+ com · 2026-12-27 · 방법론 v7.3
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/shoe/%EB%
+ 82%98%EC%9D%B4%ED%82%A4-%ED%95%98%EC%9D%B4%EB%B8%8C%EB%A6%AC%EB%93%9C-rn/
+END:VEVENT
+END:VCALENDAR
