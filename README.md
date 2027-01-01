@@ -146,16 +146,16 @@ app/
 - 첫 HTML에 모든 핵심 콘텐츠가 들어 있는 **정적 HTML 29개**(홈 1 · 대회 16 · 러닝화 10 · about 1 · 404 1). JS는 계산기 상호작용만 담당하며, JS 없이도 기본 목표 기록 기준 결과·표·문장이 그대로 보입니다.
 - 페이지마다 고유 `<title>`, `<meta name="description">`, `canonical`, `og:title/description/image/url`, `twitter:card`, 1200×630 `og:image`(직접 작성한 SVG → PNG, `public/og/`).
 - `robots.txt`: `User-agent: * / Allow: /` + Sitemap. `noindex` 없음. `sitemap.xml` 28 URL.
-- `SITE_URL` 환경변수로 canonical·og:url·sitemap 절대 URL을 배포 주소에 맞춥니다. `BASE_PATH`(예: `/genrank-last-line`)는 404 페이지의 절대 링크 프리픽스로만 쓰이며, 나머지 페이지의 CSS·JS·링크는 모두 상대 경로라 하위 경로 배포에서도 그대로 동작합니다.
+- `SITE_URL` 환경변수로 canonical·og:url·sitemap 절대 URL을 배포 주소에 맞춥니다. `BASE_PATH`(예: `/genrank-last-line-Public`)는 404 페이지의 절대 링크 프리픽스로만 쓰이며, 나머지 페이지의 CSS·JS·링크는 모두 상대 경로라 하위 경로 배포에서도 그대로 동작합니다.
 
 ### 배포 (Zero-secret)
 
-- **GitHub Pages (현재 배포)**: <https://woojin3456k-source.github.io/genrank-last-line/>
-  - 공개 저장소 `woojin3456k-source/genrank-last-line` — `main`에 소스·`dist/`, `gh-pages` 브랜치 루트에 `dist/` 내용을 올려 Pages 소스로 지정.
-  - 하위 경로(`/genrank-last-line/`) 배포이므로 `SITE_URL`과 `BASE_PATH`를 함께 지정해 빌드한다(내부 링크는 상대 경로, 404 페이지만 절대 경로에 `BASE_PATH` 프리픽스).
+- **GitHub Pages (현재 배포)**: <https://woojin3456k-source.github.io/genrank-last-line-Public/>
+  - 공개 저장소 `woojin3456k-source/genrank-last-line-Public` — `main`에 소스·`dist/`, `gh-pages` 브랜치 루트에 `dist/` 내용을 올려 Pages 소스로 지정.
+  - 하위 경로(`/genrank-last-line-Public/`) 배포이므로 `SITE_URL`과 `BASE_PATH`를 함께 지정해 빌드한다(내부 링크는 상대 경로, 404 페이지만 절대 경로에 `BASE_PATH` 프리픽스).
     ```bash
-    SITE_URL=https://woojin3456k-source.github.io/genrank-last-line \
-    BASE_PATH=/genrank-last-line \
+    SITE_URL=https://woojin3456k-source.github.io/genrank-last-line-Public \
+    BASE_PATH=/genrank-last-line-Public \
     python3 scripts/build.py && python3 scripts/check.py
     ```
   - `dist/.nojekyll`이 Jekyll 처리를 막는다. 갱신 시: 위 빌드 → `dist/`를 `gh-pages` 브랜치에 반영.
@@ -197,8 +197,8 @@ app/
 
 ## 9. 다음 단계 체크리스트
 
-- [x] `SITE_URL=https://woojin3456k-source.github.io/genrank-last-line`·`BASE_PATH=/genrank-last-line`로 `scripts/build.py` 재실행 → `check.py` 전 항목 PASS
-- [x] GitHub 공개 저장소 `woojin3456k-source/genrank-last-line` 생성 → `app/` push (`.env` 제외 — `.gitignore` 확인)
+- [x] `SITE_URL=https://woojin3456k-source.github.io/genrank-last-line-Public`·`BASE_PATH=/genrank-last-line-Public`로 `scripts/build.py` 재실행 → `check.py` 전 항목 PASS
+- [x] GitHub 공개 저장소 `woojin3456k-source/genrank-last-line-Public` 생성 → `app/` push (`.env` 제외 — `.gitignore` 확인)
 - [x] GitHub Pages(`gh-pages` 브랜치) 배포 → 배포 URL에서 `/`, `/race/서울마라톤/`, `/shoe/나이키-페가수스-41/`, `/og/home.png`, `/sitemap.xml`, `/robots.txt` 200 확인
 - [ ] `2027-01-03`(v7.4/7.5)·`2027-01-10`(v8.0) 주간 런 후 `sync → build → check → push` 재실행
 - [ ] 공모전 제출물: ① 배포 주소 ② GitHub 커밋 주소 ③ YouTube 시연 영상(목표 기록 입력 → 컷오프 여유·구간 위험 → 러닝화 1km 원가 → AI 편차 X-ray → GenRank 직결 링크) ④ 작품 이름·설명
