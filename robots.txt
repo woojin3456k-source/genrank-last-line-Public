@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://woojin3456k-source.github.io/genrank-last-line/sitemap.xml
