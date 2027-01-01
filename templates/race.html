@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="pagehead">
+  <div class="wrap">
+    <nav class="crumb" aria-label="경로">
+      <a href="../../">← 전체</a><span>/</span><a href="../../#cutoff">컷오프 검증기</a><span>/</span><span aria-current="page">{{ race.name }}</span>
+    </nav>
+    <div class="race-head">
+      <aside class="bib bib-rank" aria-label="GenRank 순위">
+        <span class="pin p1" aria-hidden="true"></span><span class="pin p2" aria-hidden="true"></span><span class="pin p3" aria-hidden="true"></span><span class="pin p4" aria-hidden="true"></span>
+        <div class="bib-top"><span>GENRANK SPORTS EVENT</span><span>{{ edition.week_start }}</span></div>
+        <div class="bib-num">#{{ '%02d'|format(race.genrank_rank) }}</div>
+        <div class="bib-sub"><span>점수 {{ score1(race.genrank_score) }}</span><span>{{ race.genrank_delta.text }} · {{ race.genrank_total }}개 중</span></div>
+        <div class="bib-perf"><span>BIB {{ edition.iso_week }}</span><span>v{{ edition.methodology_version }}</span></div>
+      </aside>
+      <div class="race-title">
+        <p class="eyebrow">{{ race.season }} · {{ race.country }} · {{ race.status_label }}</p>
+        <h1>{{ race.name }}</h1>
+        <p class="race-sub">{{ race.sub }}</p>
+        <p class="lede">{{ race.summary }}</p>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>대회일</dt><dd>{{ race.date }}<small>{{ race.date_note }}</small></dd></div>
+      <div><dt>장소 · 코스</dt><dd>{{ race.place }}<small>{{ race.course_type }} · {{ race.profile }}</small></dd></div>
+      <div><dt>제한시간 출처</dt><dd><span class="status status-{{ race.status }}">{{ race.status_label }}</span><small>공식 요강 정리 · GenRank 데이터와 별도</small></dd></div>
+      <div><dt>GenRank 연결</dt><dd><a href="{{ race.genrank_url }}">GenRank에서 이 대회 보기 →</a><small><a href="{{ q_url('sports-best-general-5') }}">질문 원답변 페이지</a></small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="calc">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">01</span>
+      <div>
+        <p class="kicker">CUTOFF CHECK</p>
+        <h2>이 대회, 내 목표 기록으로 컷 안에 들까.</h2>
+      </div>
+    </header>
+
+    <div class="tool">
+      <div class="ctrl">
+        {% if race.distances|length > 1 %}
+        <div class="dist-tabs" role="group" aria-label="종목 선택">
+          {% for d in race.distances %}<button type="button" class="dist-btn{{ ' is-on' if loop.first }}" data-idx="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ d.label }}</button>{% endfor %}
+        </div>
+        {% endif %}
+        <label class="fld fld-goal" for="goal"><span class="lbl">내 목표 기록 <small>시:분(:초)</small></span>
+          <input id="goal" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="{{ c0.goal_text }}" aria-describedby="basis">
+        </label>
+        <div class="chips" id="goal-presets" aria-label="목표 기록 예시"></div>
+        <p class="hint" id="basis">기준: {{ d0.basis }}{% if d0.eligibility %} · {{ d0.eligibility }}{% endif %}</p>
+      </div>
+
+      <div class="result" id="calc-result" data-verdict="{{ c0.verdict.key }}" aria-live="polite">
+        <div class="result-head">
+          <span class="stamp" id="r-stamp">{{ c0.verdict.label }}</span>
+          <span class="result-label">완주 전 마지막 한 줄</span>
+        </div>
+        <p class="line" id="r-line">{{ c0.sentence }}</p>
+        <div class="stats">
+          <div><span class="sk">컷오프</span><span class="sv" id="r-cutoff">{{ d0.cutoff_text }}</span><span class="su" id="r-cpace">1km {{ pace(c0.cutoff_pace) }}</span></div>
+          <div><span class="sk">내 목표</span><span class="sv" id="r-goal">{{ c0.goal_text }}</span><span class="su" id="r-gpace">1km {{ pace(c0.goal_pace) }}</span></div>
+          <div><span class="sk">여유</span><span class="sv" id="r-margin">{{ '%+.0f'|format(c0.margin_min) }}분</span><span class="su" id="r-rem">{% if c0.allowed_remaining_pace %}30km 뒤 {{ km(c0.remaining_km) }}km는 {{ pace(c0.allowed_remaining_pace) }}/km까지{% elif c0.worst %}{{ c0.worst.label }} {{ km(c0.worst.km) }}km 여유 {{ '%+.0f'|format(c0.worst.margin_min) }}분{% else %}1km {{ pace(c0.goal_pace) }} · 컷보다 {{ '%.0f'|format(c0.pace_gap) }}초/ km{% endif %}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="tbl-title">구간 관문 <span class="tbl-sub" id="split-title">{{ d0.label }} · {{ d0.label }} 기준</span></h3>
+    <div class="scroll-x" id="split-wrap">
+      {% if c0.splits %}
+      <table class="tbl tbl-splits" id="split-table">
+        <thead><tr><th>지점</th><th class="num">거리</th><th class="num">관문(누적)</th><th class="num">목표 페이스 도착</th><th class="num">여유</th><th class="num hide-sm">필요 평균</th><th>판정</th></tr></thead>
+        <tbody id="split-tbody">
+          {% for s in c0.splits %}
+          <tr data-risk="{{ s.risk }}">
+            <td>{{ s.label }}{% if s.note %}<small class="role">{{ s.note }}</small>{% endif %}</td>
+            <td class="num">{{ km(s.km) }}km</td>
+            <td class="num">{{ hms(s.cutoff_min) }}</td>
+            <td class="num">{{ hms(s.arrive_min) }}</td>
+            <td class="num{{ ' neg' if s.margin_min < 0 else '' }}">{{ '%+.0f'|format(s.margin_min) }}분</td>
+            <td class="num hide-sm">{{ pace(s.required_pace) }}/km</td>
+            <td><span class="vtag v-{{ 'over' if s.risk == 'high' else ('tight' if s.risk == 'mid' else 'ok') }}">{{ '위험' if s.risk == 'high' else ('주의' if s.risk == 'mid' else '통과') }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-block" id="split-empty">
+        <p class="empty-k">구간 관문 시각 비공개</p>
+        <p class="empty-b">이 대회는 공식 요강에 지점별 통과 시각표가 글자로 공개돼 있지 않다. 결승 제한시간만으로 판정하고, <span id="split-km-word">30km</span> 지점 이후 허용 페이스를 함께 계산한다.</p>
+      </div>
+      {% endif %}
+    </div>
+    <p class="note" id="split-note">{% if d0.splits_note %}{{ d0.splits_note }}{% else %}구간별 시각표가 공개되면 이 표에 반영한다.{% endif %}</p>
+  </div>
+</section>
+
+<section class="sec" id="ai">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">02</span>
+      <div>
+        <p class="kicker">AI VIEW · {{ q_mar.week_start }} · v{{ q_mar.methodology_version }}</p>
+        <h2><q>{{ q_mar.question.text }}</q> — 6개 AI는 이 대회를 몇 위에 뒀나.</h2>
+        <p class="lede">GenRank가 같은 질문을 6개 AI 서비스에 묻고 답변에 나온 대회 이름에 매긴 순위다. 점수는 이 답변 하나에 멘션·순위·인용을 합산한 값이고, 카테고리 점수({{ score1(race.genrank_score) }})와는 다르다. <a href="{{ q_url('sports-best-general-5') }}">질문 원답변 보기 →</a></p>
+      </div>
+    </header>
+    {% if race.q_ranks %}
+    <div class="ledger" aria-label="모델별 순위">
+      {% for m in mar_models %}
+      <div class="ledger-row">
+        <div class="l-model"><strong>{{ m.name }}</strong><small>가중치 {{ pct(m.weight) }} · 인용 {{ m.citations }}건</small></div>
+        <div class="l-pick">{% set rk = race.q_ranks.get(m.model_id) %}{% if rk %}<span class="l-no">{{ rk }}</span>위<small>이 답변에서 {{ rk }}번째로 지목</small>{% else %}<span class="mut">지목 없음</span><small>이 답변에는 이 대회 이름이 나오지 않았다</small>{% endif %}</div>
+        <div class="l-cit">{{ m.entities|length }}곳 지목<small>{% for d, c in m.domains[:2] %}{{ d }}{% if not loop.last %} · {% endif %}{% endfor %}{% if not m.domains %}인용 없음{% endif %}</small></div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="note">6개 모델 중 <strong>{{ race.q_named }}곳</strong>이 이 대회를 지목했고, 가장 높은 순위는 <strong>{{ race.q_best }}위</strong>였다. 4주 누적 멘션과 함께 언급된 대회는 <a href="{{ race.genrank_url }}">GenRank 엔티티 페이지</a>에서 본다.</p>
+    {% else %}
+    <div class="empty-block">
+      <p class="empty-k">이 질문의 원답변에 지목되지 않았다</p>
+      <p class="empty-b"><q>{{ q_mar.question.text }}</q> 답변에서 6개 모델 어느 곳도 이 대회 이름을 부르지 않았다. GenRank 카테고리 점수({{ score1(race.genrank_score) }})는 다른 질문(예: 해외 마라톤, 10km 대회, 트레일러닝)까지 합산한 값이다.</p>
+    </div>
+    {% endif %}
+
+    {% if race.hist_series %}
+    <h3 class="tbl-title">최근 10주 순위 <span class="tbl-sub">GenRank 스포츠 이벤트 · 주별 방법론 버전</span></h3>
+    <div class="scroll-x">
+      <table class="tbl tbl-mini tbl-hist">
+        <thead><tr><th>주</th>{% for h in race.hist_series %}<th class="num">{{ h.week_start[5:] }}</th>{% endfor %}</tr>
+        <tr class="mvrow"><th>버전</th>{% for h in race.hist_series %}<th class="num">v{{ h.mv }}</th>{% endfor %}</tr></thead>
+        <tbody><tr><td>순위</td>{% for h in race.hist_series %}<td class="num{{ ' is-top' if h.rank == 1 else '' }}">{{ h.rank if h.rank else '–' }}</td>{% endfor %}</tr></tbody>
+      </table>
+    </div>
+    <p class="note">방법론 주 버전이 바뀐 주의 순위는 이전 주와 직접 비교할 수 없다.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="sec" id="src">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">03</span>
+      <div>
+        <p class="kicker">SOURCE &amp; CAVEAT</p>
+        <h2>제한시간은 어디서 왔나.</h2>
+      </div>
+    </header>
+    <div class="split-two">
+      <div>
+        <h4 class="mini-h">공식 요강 근거</h4>
+        <ul class="src-list">
+          {% for s in race.sources %}
+          <li><a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.label }}</a><small>확인 {{ s.checked }}</small></li>
+          {% endfor %}
+        </ul>
+        <p class="note">요강은 해마다 바뀐다. 접수 전 {{ race.date[:4] }}년(또는 다음 회차) 공식 요강에서 제한시간·구간 시각을 다시 확인해야 한다. 이 페이지의 GenRank 데이터는 {{ edition.week_start }} 에디션 v{{ edition.methodology_version }}이며 대회 요강과 출처가 다르다.</p>
+      </div>
+      <div>
+        {% if race.notes %}
+        <h4 class="mini-h">요강에서 눈여겨볼 점</h4>
+        <ul class="notes-list">
+          {% for n in race.notes %}<li>{{ n }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+        {% if race.status == 'entry-condition' %}
+        <p class="warn">이 대회는 '제한시간' 숫자가 따로 공표되지 않아 참가 자격 문구를 기준선으로 썼다. 실제 컷오프는 그해 공지에서 달라질 수 있다.</p>
+        {% elif race.status == 'secondary' %}
+        <p class="warn">2차 매체·전회 기준 정리다. 공식 사이트에서 확인하기 전에는 참고값으로만 쓴다.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <h3 class="tbl-title">같은 종목 다른 대회</h3>
+    <div class="link-list">
+      {% for o in others %}
+      <a href="../{{ o.slug }}/"><span class="rno">{{ '%02d'|format(o.genrank_rank) }}</span><strong>{{ o.name }}</strong><small>{{ o.season }} · {{ o.distances[0].label }} 컷 {{ o.distances[0].cutoff_text }} · {{ o.status_label }}</small></a>
+      {% endfor %}
+    </div>
+    <p class="note"><a href="../../#cutoff">← 컷오프 검증기로 돌아가 내 목표 기록으로 전체 대회 비교하기</a></p>
+  </div>
+</section>
+{% endblock %}

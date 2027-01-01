@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터와 방법론 — 완주 전 마지막 한 줄</title>
+<meta name="description" content="GenRank.com API v2 데이터와 공식 요강·공식몰에서 정리한 컷오프·가격의 출처 구분, 사용한 API 경로 15개, 에디션·방법론 표기 규칙, 갱신 방법, AI 도구 사용 범위.">
+<link rel="canonical" href="https://woojin3456k-source.github.io/genrank-last-line/about/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="완주 전 마지막 한 줄">
+<meta property="og:title" content="데이터와 방법론 — 완주 전 마지막 한 줄">
+<meta property="og:description" content="GenRank.com API v2 데이터와 공식 요강·공식몰에서 정리한 컷오프·가격의 출처 구분, 사용한 API 경로 15개, 에디션·방법론 표기 규칙, 갱신 방법, AI 도구 사용 범위.">
+<meta property="og:image" content="https://woojin3456k-source.github.io/genrank-last-line/og/about.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://woojin3456k-source.github.io/genrank-last-line/about/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="데이터와 방법론 — 완주 전 마지막 한 줄">
+<meta name="twitter:description" content="GenRank.com API v2 데이터와 공식 요강·공식몰에서 정리한 컷오프·가격의 출처 구분, 사용한 API 경로 15개, 에디션·방법론 표기 규칙, 갱신 방법, AI 도구 사용 범위.">
+<meta name="twitter:image" content="https://woojin3456k-source.github.io/genrank-last-line/og/about.png">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">완주 전 마지막 한 줄</span>
+    </a>
+    <nav class="nav" aria-label="주요 섹션">
+      <a href="../#cutoff">컷오프</a>
+      <a href="../#cost">1km 원가</a>
+      <a href="../#xray">AI 편차</a>
+      <a href="../about/">방법론</a>
+    </nav>
+  </div>
+  <div class="datastrip" aria-label="데이터 에디션 정보">
+    <span class="ds-strong">Source: GenRank.com</span>
+    <span>에디션 2026-12-27 · 2026-53주</span>
+    <span>방법론 v7.3</span>
+    <span class="ds-dim">동기화 2027-01-01 14:41 KST</span>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="pagehead">
+  <div class="wrap">
+    <nav class="crumb" aria-label="경로"><a href="../">← 전체</a><span>/</span><span aria-current="page">데이터와 방법론</span></nav>
+    <div class="about-head">
+      <p class="eyebrow">DATA &amp; METHODOLOGY</p>
+      <h1>출처와 계산 규칙.</h1>
+      <p class="lede">완주 전 마지막 한 줄은 GenRank.com 공개 API v2의 주간 순위·AI 원답변과, 공식 요강·공식몰에서 정리한 컷오프·가격이라는 두 종류의 데이터를 나란히 놓되 섞지 않는다. 이 페이지는 어느 숫자가 어디서 왔는지 밝힌다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="us">
+  <div class="wrap">
+    <header class="sec-head"><span class="no">01</span><div><p class="kicker">WHAT IT DOES</p><h2>두 가지 질문에 답한다.</h2></div></header>
+    <div class="split-two">
+      <div>
+        <h4 class="mini-h">① 컷오프 검증기</h4>
+        <p class="body-p">GenRank 스포츠 이벤트 카테고리(412)에서 러닝 대회를 골라, 각 대회 공식 요강의 제한시간(컷오프)과 구간 관문을 붙였다. 목표 기록을 넣으면 컷오프 여유(분), 가장 먼저 걸리는 구간, 30km 이후 허용 페이스, "완주 전 마지막 한 줄"을 계산한다.</p>
+        <p class="body-p">계산식: 1km 페이스 = 기록(분)×60 ÷ 거리(km). 컷 페이스는 소수점 아래를 버려(더하수록 안전). 균등 페이스 가정이며 실측 기록이 아니다. 30km 이후 허용 페이스 = (컷오프 초 − 목표 페이스×30) ÷ (거리−30).</p>
+      </div>
+      <div>
+        <h4 class="mini-h">② 러닝화 1km당 원가 &amp; AI 추천 편차 X-ray</h4>
+        <p class="body-p">GenRank 러닝화 및 러닝 장비 상위 10개의 국내 정가를 용도별 수명 가정으로 나눠 1km당 원가와 교체 예정일을 계산한다. 같은 화면에서 6개 AI 서비스가 실제로 내놓은 원답변의 순위·4주 멘션·인용 도메인을 모델별로 나열해 추천 편차를 드러낸다.</p>
+        <p class="body-p">수명은 제조사 공식이 아니라 업계 통용 범위를 용도별로 묶은 가정치다(데일리·쿠션 650km, 템포·하이브리드 550km, 레이싱 350km). 러닝화 페이지에서 250~900km 사이로 직접 바꿀 수 있다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rules">
+  <div class="wrap">
+    <header class="sec-head"><span class="no">02</span><div><p class="kicker">DISPLAY RULES</p><h2>GenRank 데이터를 쓰는 규칙.</h2></div></header>
+    <ul class="rule-list">
+      <li><strong>에디션</strong> — <code>/runs</code>에서 <code>status=completed</code>이면서 <code>trigger_type=scheduled</code>인 행만 에디션으로 쓴다. 같은 주에 런이 여러 개면 완료 문항이 가장 많은 런을 고른다(2026-12-27 주에는 failed 수동 런과 500문항 런이 함께 있었고, 2,939문항 런을 골랐다).</li>
+      <li><strong>주차 표기</strong> — <code>week_start</code>는 일요일 날짜(KST). 화면의 <code>2026-53주</code>는 GenRank 페이지 표기와 같이 그 일요일부터 토요일까지를 묶은 주 번호다(2026-12-27 → 2026-53).</li>
+      <li><strong>방법론 버전</strong> — 모든 데이터 표시에 그 값을 옮긴다. 주 버전이 다른 주의 점수·순위는 비교하지 않고, 추이표에는 주별 버전을 함께 적는다. 현재 에디션 v7.3.</li>
+      <li><strong>점수</strong> — <code>score</code>는 같은 카테고리·같은 주 안에서만 비교 가능한 비유계 가중합이다. 카테고리 간, 주 간 크기 비교를 하지 않는다.</li>
+      <li><strong>원문 유지</strong> — 순위·점수·멘션 수·순위 변동은 API 값을 수정·재가중하지 않고 그대로 보여준다. 계산기 결과는 그와 별도로 우리가 만든 값임을 표시한다.</li>
+      <li><strong>출처 표기</strong> — 데이터를 보여주는 모든 화면에 <code>Source: GenRank.com</code>과 해당 카테고리·엔티티·질문 페이지 직결 링크를 둔다. GenRank.com의 보증을 암시하지 않는다.</li>
+      <li><strong>공식 수치와 추정의 구분</strong> — 대회 제한시간은 공식 요강 근거와 확인일을 대회 페이지에 적고, 자격 문구만 확인한 값(<code>entry-condition</code>)과 2차 매체·전회 기준(<code>secondary</code>)을 배지로 구분한다. 확인하지 못한 대회는 컷오프를 계산하지 않고 "제한시간 미확인"으로만 표시한다.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="api">
+  <div class="wrap">
+    <header class="sec-head"><span class="no">03</span><div><p class="kicker">GENRANK.COM API v2 · v2</p><h2>사용한 API 경로 15개.</h2><p class="lede">모든 호출은 빌드 전 동기화 스크립트가 서버에서 한 번 실행한다. 브라우저는 API를 직접 부르지 않고, 정적 HTML에 구워진 스냅샷만 읽는다 — API 키가 클라이언트로 나가지 않는다.</p></div></header>
+    <div class="scroll-x">
+      <table class="tbl tbl-api">
+        <thead><tr><th class="num">#</th><th>용도</th><th>경로</th><th>쓰임</th></tr></thead>
+        <tbody>
+          
+          <tr><td class="num">1</td><td><strong>주간 실행 · 에디션</strong></td><td><code>GET /runs?language=ko&amp;weeks=8</code></td><td>status=completed · trigger_type=scheduled 인 행만 골라 최신 에디션(week_start) 확정</td></tr>
+          
+          <tr><td class="num">2</td><td><strong>스포츠 이벤트 랭킹</strong></td><td><code>GET /categories/events-sports/rankings?language=ko&amp;limit=50</code></td><td>마라톤·러닝 대회 순위·점수·전주 순위</td></tr>
+          
+          <tr><td class="num">3</td><td><strong>스포츠 이벤트 10주 추이</strong></td><td><code>GET /categories/events-sports/history?language=ko&amp;weeks=12&amp;top=10</code></td><td>주별 방법론 버전·순위 추이</td></tr>
+          
+          <tr><td class="num">4</td><td><strong>스포츠 이벤트 질문</strong></td><td><code>GET /categories/events-sports/questions?language=ko</code></td><td>질문 목록·측정 주수·상태</td></tr>
+          
+          <tr><td class="num">5</td><td><strong>스포츠 이벤트 인용 출처</strong></td><td><code>GET /categories/events-sports/citations?language=ko&amp;limit=10&amp;urls=1</code></td><td>AI 답변이 인용한 도메인 분포</td></tr>
+          
+          <tr><td class="num">6</td><td><strong>스포츠 이벤트 카테고리</strong></td><td><code>GET /categories/events-sports?language=ko</code></td><td>카테고리 메타·롤업</td></tr>
+          
+          <tr><td class="num">7</td><td><strong>러닝화 랭킹</strong></td><td><code>GET /categories/products-sports-running/rankings?language=ko&amp;limit=50</code></td><td>러닝화 상위 순위</td></tr>
+          
+          <tr><td class="num">8</td><td><strong>러닝화 표면×엔티티 매트릭스</strong></td><td><code>GET /categories/products-sports-running/matrix?language=ko&amp;limit=15</code></td><td>최근 4주 모델별 멘션 수</td></tr>
+          
+          <tr><td class="num">9</td><td><strong>러닝화 질문</strong></td><td><code>GET /categories/products-sports-running/questions?language=ko</code></td><td>질문 목록</td></tr>
+          
+          <tr><td class="num">10</td><td><strong>러닝화 카테고리</strong></td><td><code>GET /categories/products-sports-running?language=ko</code></td><td>카테고리 메타</td></tr>
+          
+          <tr><td class="num">11</td><td><strong>질문 결과 — 국내 마라톤</strong></td><td><code>GET /questions/sports-best-general-5/results?language=ko</code></td><td>6개 AI 서비스의 원답변·엔티티 순위·인용</td></tr>
+          
+          <tr><td class="num">12</td><td><strong>질문 결과 — 러닝화</strong></td><td><code>GET /questions/sports-running-best-general/results?language=ko</code></td><td>6개 AI 서비스의 러닝화 추천 편차</td></tr>
+          
+          <tr><td class="num">13</td><td><strong>측정 패널</strong></td><td><code>GET /models?language=ko</code></td><td>활성 모델·가중치</td></tr>
+          
+          <tr><td class="num">14</td><td><strong>방법론</strong></td><td><code>GET /methodology?language=ko</code></td><td>현재·다음 버전과 예고 changelog</td></tr>
+          
+          <tr><td class="num">15</td><td><strong>엔티티 개요 — 서울마라톤</strong></td><td><code>GET /entities/서울마라톤/overview?language=ko</code></td><td>함께 언급된 대회·인용 출처·질문별 순위</td></tr>
+          
+        </tbody>
+      </table>
+    </div>
+    <p class="note">API 문서: <a href="https://www.genrank.com/data/api">genrank.com/data/api</a> · 평문 <a href="https://www.genrank.com/api/v2/docs.md">docs.md</a> · <a href="https://www.genrank.com/api/v2/openapi.json">openapi.json</a>. 호출은 <code>Authorization: Bearer $GENRANK_API_KEY</code> 헤더로만 하며 키는 환경변수·<code>.env</code>(권한 600, git 제외)에서 읽는다.</p>
+  </div>
+</section>
+
+<section class="sec" id="edition">
+  <div class="wrap">
+    <header class="sec-head"><span class="no">04</span><div><p class="kicker">EDITION &amp; UPDATE</p><h2>주간 갱신과 변동 대응.</h2></div></header>
+    <div class="split-two">
+      <div>
+        <h4 class="mini-h">최근 에디션</h4>
+        <table class="tbl tbl-mini">
+          <thead><tr><th>week_start</th><th class="num">완료 문항</th><th>방법론</th><th>완료</th></tr></thead>
+          <tbody>
+            
+            <tr><td>2026-12-27</td><td class="num">2,939</td><td>v7.3</td><td>2026-12-26T16:29</td></tr>
+            
+            <tr><td>2026-12-20</td><td class="num">2,938</td><td>v7.2</td><td>2026-12-19T16:32</td></tr>
+            
+            <tr><td>2026-12-13</td><td class="num">2,929</td><td>v7.1</td><td>2026-12-12T16:32</td></tr>
+            
+            <tr><td>2026-12-06</td><td class="num">2,929</td><td>v7.0</td><td>2026-12-05T16:36</td></tr>
+            
+            <tr><td>2026-11-29</td><td class="num">2,917</td><td>v4.3</td><td>2026-11-28T17:16</td></tr>
+            
+            <tr><td>2026-11-22</td><td class="num">2,917</td><td>v4.3</td><td>2026-11-21T17:21</td></tr>
+            
+            <tr><td>2026-11-15</td><td class="num">2,917</td><td>v4.3</td><td>2026-11-14T17:31</td></tr>
+            
+            <tr><td>2026-11-08</td><td class="num">2,917</td><td>v4.2</td><td>2026-11-08T11:32</td></tr>
+            
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h4 class="mini-h">예고된 변경</h4>
+        <ol class="upcoming">
+          
+          <li><span class="u-ver">v8.0</span><span class="u-date">2027-01-10</span><p>New editions and three ways of collecting answers, every index. 19 editions are added, each the set of questions asked in one language in one country: the United Kingdom, Germany, France, Spain, Italy, Mexico, Brazil, India (English and Hindi), Australia, the Netherlands, Poland, Türkiye, Indonesia, Vietnam, Thailand, …</p></li>
+          
+          <li><span class="u-ver">v7.5</span><span class="u-date">2027-01-03</span><p>More questions, and places to buy are not answers, every index. Categories with fewer than 5 questions gain 353: 132 in 102 categories of the Korean index, 106 in 74 of the North American index and 115 in 72 of the Japanese index; Water Damage Restoration opens in the Korean index for the first time. Categories were ta…</p></li>
+          
+          <li><span class="u-ver">v7.4</span><span class="u-date">2027-01-03</span><p>More categories and questions, every index. 35 categories are added, each split off from a broader one: beauty and personal care (12), fashion (14), legal services (5) and music artists (4). All 35 open in the Korean index with 223 questions, 23 in the North American index with 140 and 23 in the Japanese index with 138…</p></li>
+          
+        </ol>
+        <p class="note">방법론이 바뀐 주가 지나면 <code>python3 scripts/sync_genrank.py</code>만 다시 돌리고 <code>python3 scripts/build.py</code>로 정적 페이지를 다시 굽는다. 새 에디션의 <code>week_start</code>·<code>methodology_version</code>이 상단 띠와 모든 OG 이미지에 자동 반영된다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tools">
+  <div class="wrap">
+    <header class="sec-head"><span class="no">05</span><div><p class="kicker">AI TOOLS · PRIVACY · LICENSE</p><h2>만드는 데 쓴 도구와 지키는 선.</h2></div></header>
+    <div class="split-two">
+      <div>
+        <h4 class="mini-h">AI 도구 사용 범위</h4>
+        <ul class="notes-list">
+          <li><strong>데이터</strong>: GenRank.com 공개 API v2(6개 AI 서비스 답변·순위)와 공식 요강·공식몰 공개 정보. 앱이 화면을 만들 때 생성형 AI를 호출하지 않는다 — 정적 HTML과 사전 계산 결과만 쓴다.</li>
+          <li><strong>제작</strong>: 코드 작성·정리·디자인 문구 다듬기에 AI 코딩 도구를 사용했다. 데이터 해석·계산 결과는 스크립트로 재현 가능하며, 지어낸 수치나 후기는 넣지 않았다.</li>
+          <li><strong>런타임</strong>: 서버·DB·계정·결제 없음. 입력값(목표 기록, 주간 거리, 가격)은 브라우저 안에서만 계산되고 어디에도 전송·저장되지 않는다.</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="mini-h">라이선스·면책</h4>
+        <ul class="notes-list">
+          <li>GenRank 데이터 이용은 <a href="https://www.genrank.com/terms#data-license">GenRank 약관</a>을 따른다: 출처 표기, 수정·재가중 금지, 순위 재판매 금지. 이 사이트는 GenRank 순위에 공식 요강·가격을 별도 데이터로 덧붙인 참고 계산기다.</li>
+          <li>대회 제한시간·구간 시각은 해마다 바뀔 수 있다. 이 화면의 계산은 참고용이며, 접수·출전 결정은 해당 연도 공식 요강을 기준으로 한다.</li>
+          <li>개인정보: 이름·연락처·위치·쿠키·분석 도구를 수집하지 않는다. 정적 파일만 배포한다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-mark">완주 전<br>마지막 한 줄</div>
+      <div class="foot-cols">
+        <p><strong>Source: GenRank.com</strong> — GenRank 공개 API v2로 받은 순위·점수·AI 답변 데이터. <a href="https://www.genrank.com/ko-kr/c/events-sports">스포츠 이벤트</a> · <a href="https://www.genrank.com/ko-kr/c/products-sports-running">러닝화 및 러닝 장비</a> · <a href="https://www.genrank.com/methodology?hl=ko">방법론</a> · <a href="https://www.genrank.com/terms#data-license">데이터 이용 약관</a></p>
+        <p>대회 제한시간·구간 관문과 러닝화 정가·수명 가정은 공식 요강·공식몰을 편집자가 정리한 <strong>별도 데이터</strong>(기준일 2027-01-01)이며 GenRank.com 결과가 아니다. 계산 결과는 참고용이고, 접수 전 해당 연도 공식 요강을 다시 확인해야 한다.</p>
+        <p>GenRank 점수는 같은 카테고리·같은 주·같은 방법론 버전 안에서만 비교할 수 있다. 이 사이트는 GenRank.com이 운영하거나 보증하지 않는다. 개인정보 수집·추적·쿠키 없음.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>에디션 2026-12-27 (2026-53주) · 방법론 v7.3 · 완료 문항 2,939개</span>
+      <span><a href="../about/">데이터와 방법론</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="page-data" type="application/json">{"page": "about"}</script>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

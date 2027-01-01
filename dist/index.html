@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>완주 전 마지막 한 줄 — 마라톤 컷오프 계산기 · 러닝화 1km 원가 · AI 추천 편차</title>
+<meta name="description" content="GenRank.com 2026-12-27 에디션(v7.3). AI가 1위로 뽑은 마라톤 대회 16개의 공식 컷오프와 러닝화 상위 10개의 1km당 원가를 내 목표 기록·주간 거리로 계산하고, 6개 AI의 추천 편차를 원답변으로 보여준다.">
+<link rel="canonical" href="https://woojin3456k-source.github.io/genrank-last-line/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="완주 전 마지막 한 줄">
+<meta property="og:title" content="완주 전 마지막 한 줄 — 마라톤 컷오프 계산기 · 러닝화 1km 원가 · AI 추천 편차">
+<meta property="og:description" content="GenRank.com 2026-12-27 에디션(v7.3). AI가 1위로 뽑은 마라톤 대회 16개의 공식 컷오프와 러닝화 상위 10개의 1km당 원가를 내 목표 기록·주간 거리로 계산하고, 6개 AI의 추천 편차를 원답변으로 보여준다.">
+<meta property="og:image" content="https://woojin3456k-source.github.io/genrank-last-line/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://woojin3456k-source.github.io/genrank-last-line/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="완주 전 마지막 한 줄 — 마라톤 컷오프 계산기 · 러닝화 1km 원가 · AI 추천 편차">
+<meta name="twitter:description" content="GenRank.com 2026-12-27 에디션(v7.3). AI가 1위로 뽑은 마라톤 대회 16개의 공식 컷오프와 러닝화 상위 10개의 1km당 원가를 내 목표 기록·주간 거리로 계산하고, 6개 AI의 추천 편차를 원답변으로 보여준다.">
+<meta name="twitter:image" content="https://woojin3456k-source.github.io/genrank-last-line/og/home.png">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">완주 전 마지막 한 줄</span>
+    </a>
+    <nav class="nav" aria-label="주요 섹션">
+      <a href="./#cutoff">컷오프</a>
+      <a href="./#cost">1km 원가</a>
+      <a href="./#xray">AI 편차</a>
+      <a href="./about/">방법론</a>
+    </nav>
+  </div>
+  <div class="datastrip" aria-label="데이터 에디션 정보">
+    <span class="ds-strong">Source: GenRank.com</span>
+    <span>에디션 2026-12-27 · 2026-53주</span>
+    <span>방법론 v7.3</span>
+    <span class="ds-dim">동기화 2027-01-01 14:41 KST</span>
+  </div>
+</header>
+
+<main id="main">
+
+
+
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">RACE CUTOFF × SHOE COST VERIFIER</p>
+      <h1>AI 1위가<br><span class="hl">내 컷오프</span>를<br>통과할까.</h1>
+      <p class="hero-lede">내일 하프·풀 마라톤을 접수하려는 러너가 AI 추천 1위를 믿기 전에 여는 화면. GenRank.com이 공개한 마라톤 대회·러닝화 순위에 공식 요강의 제한시간과 정가를 붙여, 내 목표 기록과 주간 거리로 다시 계산한다.</p>
+      <div class="hero-jump">
+        <a class="btn" href="#cutoff">컷오프 계산하기</a>
+        <a class="btn btn-ghost" href="#cost">러닝화 1km 원가</a>
+      </div>
+    </div>
+    <aside class="bib hero-bib" aria-label="서울마라톤 배번호 요약">
+      <span class="pin p1" aria-hidden="true"></span><span class="pin p2" aria-hidden="true"></span><span class="pin p3" aria-hidden="true"></span><span class="pin p4" aria-hidden="true"></span>
+      <div class="bib-top"><span>GENRANK SPORTS EVENT</span><span>#1 / 412</span></div>
+      <div class="bib-name">서울마라톤<small>제97회 동아마라톤</small></div>
+      <div class="bib-num">5:00</div>
+      <div class="bib-sub"><span>풀 42.195km 컷오프</span><span>1km 7:06/km</span></div>
+      <div class="bib-perf"><span>BIB 2026-53</span><span>2027-03-21 (일)</span><span>v7.3</span></div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <dl class="statband">
+      <div><dt>GenRank 스포츠 이벤트</dt><dd><b>412</b><span>개 중 러닝 대회 16개 컷오프 검증</span></dd></div>
+      <div><dt>러닝화 및 러닝 장비</dt><dd><b>350</b><span>개 중 상위 10개 원가·AI 편차</span></dd></div>
+      <div><dt>같은 질문에 6개 AI</dt><dd><b>5</b><span>개의 서로 다른 1위</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="cutoff">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">01</span>
+      <div>
+        <p class="kicker">CUTOFF VERIFIER</p>
+        <h2>목표 기록을 넣으면, 어느 대회에서 걸리는지 나온다.</h2>
+        <p class="lede">GenRank 스포츠 이벤트 순위에서 뽑은 러닝 대회 16개의 공식 제한시간(컷오프)에 내 목표 기록을 대본다. 종목이 다르면 비교가 안 되니 같은 종목끼리만 나란히 놓는다.</p>
+      </div>
+    </header>
+
+    <div class="tool">
+      <div class="ctrl">
+        <label class="fld" for="cut-group"><span class="lbl">종목</span>
+          <select id="cut-group">
+            <option value="full" selected>풀 42.195km</option><option value="half">하프 21.0975km</option><option value="10k">10km</option><option value="5k">5km</option><option value="ultra">울트라·트레일 50km+</option><option value="trail20">트레일 20km급</option><option value="trail10">트레일 10km급</option>
+          </select>
+        </label>
+        <label class="fld fld-goal" for="cut-goal"><span class="lbl">내 목표 기록 <small>시:분(:초)</small></span>
+          <input id="cut-goal" type="text" inputmode="numeric" autocomplete="off" value="4:45" spellcheck="false" aria-describedby="cut-goal-help">
+        </label>
+        <p class="hint" id="cut-goal-help">10km 55분은 <code>0:55</code>처럼 적는다. 최고 기록이 아니라 '컷 안에 들고 싶은 시간'이어도 된다.</p>
+        <div class="chips" id="cut-presets" aria-label="목표 기록 예시"></div>
+      </div>
+
+      <div class="result" id="cut-result" data-verdict="caution" aria-live="polite">
+        <div class="result-head">
+          <span class="stamp" id="cut-stamp">주의</span>
+          <span class="result-label">완주 전 마지막 한 줄</span>
+        </div>
+        <p class="line" id="cut-line">서울마라톤 풀 42.195km 컷 5:00 · 목표 4:45 → 15분 여유. 30km를 6:45/km로 지나면 남은 12.2km는 7:59/km까지 늘려도 안에 든다.</p>
+        <div class="stats">
+          <div><span class="sk">컷오프</span><span class="sv" id="cut-cutoff">5:00</span><span class="su" id="cut-cpace">1km 7:06</span></div>
+          <div><span class="sk">내 목표</span><span class="sv" id="cut-goaltxt">4:45</span><span class="su" id="cut-gpace">1km 6:45</span></div>
+          <div><span class="sk">여유</span><span class="sv" id="cut-margin">+15분</span><span class="su" id="cut-rem">30km 뒤 12.2km는 7:59/km까지</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="tbl-title"><span id="cut-tbl-goal">4:45</span> 기준 — <span id="cut-tbl-group">풀 42.195km</span> 대회 <span id="cut-tbl-count">12</span>개</h3>
+    <div class="scroll-x">
+      <table class="tbl" id="cut-table">
+        <thead><tr><th>대회</th><th class="num">컷오프</th><th class="num">여유</th><th class="hide-sm">가장 먼저 걸리는 곳</th><th>판정</th></tr></thead>
+        <tbody id="cut-tbody">
+          
+          <tr data-verdict="ok">
+            <td><a href="race/도쿄-마라톤/"><span class="rno">05</span>도쿄 마라톤</a></td>
+            <td class="num">7:00</td>
+            <td class="num">+135분</td>
+            <td class="hide-sm">4.9km · +42분</td>
+            <td><span class="vtag v-ok">여유</span></td>
+          </tr>
+          
+          <tr data-verdict="ok">
+            <td><a href="race/시드니-마라톤/"><span class="rno">23</span>시드니 마라톤</a></td>
+            <td class="num">7:00</td>
+            <td class="num">+135분</td>
+            <td class="hide-sm"><span class="mut">관문 시각 비공개</span></td>
+            <td><span class="vtag v-ok">여유</span></td>
+          </tr>
+          
+          <tr data-verdict="ok">
+            <td><a href="race/오사카-마라톤/"><span class="rno">34</span>오사카 마라톤</a></td>
+            <td class="num">7:00</td>
+            <td class="num">+135분</td>
+            <td class="hide-sm"><span class="mut">관문 시각 비공개</span></td>
+            <td><span class="vtag v-ok">여유</span></td>
+          </tr>
+          
+          <tr data-verdict="ok">
+            <td><a href="race/골드코스트-마라톤/"><span class="rno">47</span>골드코스트 마라톤</a></td>
+            <td class="num">6:40</td>
+            <td class="num">+115분</td>
+            <td class="hide-sm"><span class="mut">관문 시각 비공개</span></td>
+            <td><span class="vtag v-ok">여유</span></td>
+          </tr>
+          
+          <tr data-verdict="ok">
+            <td><a href="race/시카고-마라톤/"><span class="rno">21</span>시카고 마라톤</a></td>
+            <td class="num">6:30</td>
+            <td class="num">+105분</td>
+            <td class="hide-sm"><span class="mut">관문 시각 비공개</span></td>
+            <td><span class="vtag v-ok">여유</span></td>
+          </tr>
+          
+          <tr data-verdict="ok">
+            <td><a href="race/상하이-마라톤/"><span class="rno">45</span>상하이 마라톤</a></td>
+            <td class="num">6:30</td>
+            <td class="num">+105분</td>
+            <td class="hide-sm">10km · +42분</td>
+            <td><span class="vtag v-ok">여유</span></td>
+          </tr>
+          
+          <tr data-verdict="ok">
+            <td><a href="race/베를린-마라톤/"><span class="rno">19</span>베를린 마라톤</a></td>
+            <td class="num">6:15</td>
+            <td class="num">+90분</td>
+            <td class="hide-sm"><span class="mut">관문 시각 비공개</span></td>
+            <td><span class="vtag v-ok">여유</span></td>
+          </tr>
+          
+          <tr data-verdict="caution">
+            <td><a href="race/대구마라톤/"><span class="rno">09</span>대구마라톤</a></td>
+            <td class="num">6:00</td>
+            <td class="num">+75분</td>
+            <td class="hide-sm">10km · +27분</td>
+            <td><span class="vtag v-caution">주의</span></td>
+          </tr>
+          
+          <tr data-verdict="ok">
+            <td><a href="race/춘천마라톤/"><span class="rno">06</span>춘천마라톤</a></td>
+            <td class="num">5:30</td>
+            <td class="num">+45분</td>
+            <td class="hide-sm"><span class="mut">관문 시각 비공개</span></td>
+            <td><span class="vtag v-ok">여유</span></td>
+          </tr>
+          
+          <tr data-verdict="caution">
+            <td><a href="race/서울마라톤/"><span class="rno">01</span>서울마라톤</a></td>
+            <td class="num">5:00</td>
+            <td class="num">+15분</td>
+            <td class="hide-sm"><span class="mut">관문 시각 비공개</span></td>
+            <td><span class="vtag v-caution">주의</span></td>
+          </tr>
+          
+          <tr data-verdict="caution">
+            <td><a href="race/jtbc-서울마라톤-마라톤-대회/"><span class="rno">03</span>JTBC 서울마라톤</a></td>
+            <td class="num">5:00</td>
+            <td class="num">+15분</td>
+            <td class="hide-sm"><span class="mut">관문 시각 비공개</span></td>
+            <td><span class="vtag v-caution">주의</span></td>
+          </tr>
+          
+          <tr data-verdict="caution">
+            <td><a href="race/경주국제마라톤/"><span class="rno">08</span>경주국제마라톤</a></td>
+            <td class="num">5:00</td>
+            <td class="num">+15분</td>
+            <td class="hide-sm"><span class="mut">관문 시각 비공개</span></td>
+            <td><span class="vtag v-caution">주의</span></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    <p class="note">컷오프는 공식 요강에서 옮긴 편집 데이터(기준일 2027-01-01)다. 대구마라톤의 구간 표는 '교통 통제 해제 시각', 경주 벚꽃마라톤 하프는 2026년 통제 해제 시각을 경과 분으로 바꾼 값이다. 기준이 다른 값은 각 대회 페이지에서 밝힌다.</p>
+  </div>
+</section>
+
+<section class="sec" id="cost">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">02</span>
+      <div>
+        <p class="kicker">COST PER KM</p>
+        <h2>레이싱화 1km는, 페가수스 1km의 네 배다.</h2>
+        <p class="lede">GenRank 러닝화 상위 10개의 국내 정가를 용도별 수명 가정으로 나눈 1km당 원가. 주간 거리를 넣으면 교체 예정일이 나온다. 수명은 제조사 공식이 아니라 용도별 가정치이고, 각 러닝화 페이지에서 직접 바꿀 수 있다.</p>
+      </div>
+    </header>
+
+    <div class="ctrl ctrl-row">
+      <label class="fld" for="cost-weekly"><span class="lbl">주간 러닝 거리</span>
+        <span class="input-unit"><input id="cost-weekly" type="number" min="1" max="400" step="1" value="30" inputmode="numeric"> km / 주</span>
+      </label>
+      <div class="seg" role="group" aria-label="표 정렬">
+        <button type="button" class="seg-btn is-on" data-sort="cost" aria-pressed="true">1km당 원가순</button>
+        <button type="button" class="seg-btn" data-sort="rank" aria-pressed="false">GenRank 순위순</button>
+      </div>
+    </div>
+
+    <div class="result result-slim" aria-live="polite">
+      <p class="line" id="cost-line">가장 비싼 <em>Nike Alphafly 3</em>은 359,000원 ÷ 350km = <em>1km당 1,026원</em>. 가장 싼 <em>나이키 페가수스 41</em>은 159,000원 ÷ 650km = <em>1km당 245원</em>. 4.2배 차이 — 주 30km면 교체 주기 12주 vs 22주.</p>
+    </div>
+
+    <div class="scroll-x">
+      <table class="tbl tbl-cost" id="cost-table">
+        <thead><tr><th>러닝화</th><th class="num">정가</th><th class="num">1km당</th><th class="num">교체까지</th></tr></thead>
+        <tbody id="cost-tbody">
+          
+          <tr data-slug="나이키-페가수스-41" data-rank="1" data-cost="244.6153846153846">
+            <td><a href="shoe/나이키-페가수스-41/"><span class="rno">01</span>나이키 페가수스 41<small class="role">데일리 트레이너 · 650km</small></a></td>
+            <td class="num">159,000원</td>
+            <td class="num strong">245원<small>/km</small></td>
+            <td class="num">22주<small class="sub">2027-06-02</small></td>
+          </tr>
+          
+          <tr data-slug="아식스-노바블라스트5" data-rank="2" data-cost="260.0">
+            <td><a href="shoe/아식스-노바블라스트5/"><span class="rno">02</span>아식스 노바블라스트5<small class="role">데일리 쿠션 · 650km</small></a></td>
+            <td class="num">169,000원</td>
+            <td class="num strong">260원<small>/km</small></td>
+            <td class="num">22주<small class="sub">2027-06-02</small></td>
+          </tr>
+          
+          <tr data-slug="나이키-페가수스42" data-rank="8" data-cost="260.0">
+            <td><a href="shoe/나이키-페가수스42/"><span class="rno">08</span>나이키 페가수스42<small class="role">데일리 트레이너 · 650km</small></a></td>
+            <td class="num">169,000원</td>
+            <td class="num strong">260원<small>/km</small></td>
+            <td class="num">22주<small class="sub">2027-06-02</small></td>
+          </tr>
+          
+          <tr data-slug="asics-novablast-6-2" data-rank="5" data-cost="275.38461538461536">
+            <td><a href="shoe/asics-novablast-6-2/"><span class="rno">05</span>ASICS Novablast 6<small class="role">데일리 쿠션 · 650km</small></a></td>
+            <td class="num">179,000원</td>
+            <td class="num strong">275원<small>/km</small></td>
+            <td class="num">22주<small class="sub">2027-06-02</small></td>
+          </tr>
+          
+          <tr data-slug="뉴발란스-1080-v15" data-rank="7" data-cost="321.53846153846155">
+            <td><a href="shoe/뉴발란스-1080-v15/"><span class="rno">07</span>뉴발란스 1080 v15<small class="role">데일리 맥스쿠션 · 650km</small></a></td>
+            <td class="num">209,000원</td>
+            <td class="num strong">322원<small>/km</small></td>
+            <td class="num">22주<small class="sub">2027-06-02</small></td>
+          </tr>
+          
+          <tr data-slug="호카-본디-9" data-rank="10" data-cost="336.9230769230769">
+            <td><a href="shoe/호카-본디-9/"><span class="rno">10</span>호카 본디 9<small class="role">데일리 맥스쿠션 · 650km</small></a></td>
+            <td class="num">219,000원</td>
+            <td class="num strong">337원<small>/km</small></td>
+            <td class="num">22주<small class="sub">2027-06-02</small></td>
+          </tr>
+          
+          <tr data-slug="나이키-하이브리드-rn" data-rank="3" data-cost="343.6363636363636">
+            <td><a href="shoe/나이키-하이브리드-rn/"><span class="rno">03</span>나이키 하이브리드 RN<small class="role">하이브리드 트레이닝 (러닝+근력) · 550km</small></a></td>
+            <td class="num">189,000원</td>
+            <td class="num strong">344원<small>/km</small></td>
+            <td class="num">18주<small class="sub">2027-05-10</small></td>
+          </tr>
+          
+          <tr data-slug="adidas-adizero-evo-sl-2" data-rank="6" data-cost="380.0">
+            <td><a href="shoe/adidas-adizero-evo-sl-2/"><span class="rno">06</span>Adidas Adizero Evo SL<small class="role">템포·스피드 트레이닝 · 550km</small></a></td>
+            <td class="num">209,000원</td>
+            <td class="num strong">380원<small>/km</small></td>
+            <td class="num">18주<small class="sub">2027-05-10</small></td>
+          </tr>
+          
+          <tr data-slug="아디다스-아디오스-프로-4" data-rank="4" data-cost="854.2857142857143">
+            <td><a href="shoe/아디다스-아디오스-프로-4/"><span class="rno">04</span>아디다스 아디오스 프로 4<small class="role">마라톤 레이싱 · 350km</small></a></td>
+            <td class="num">299,000원</td>
+            <td class="num strong">854원<small>/km</small></td>
+            <td class="num">12주<small class="sub">2027-03-24</small></td>
+          </tr>
+          
+          <tr data-slug="nike-alphafly-3-2" data-rank="9" data-cost="1025.7142857142858">
+            <td><a href="shoe/nike-alphafly-3-2/"><span class="rno">09</span>Nike Alphafly 3<small class="role">마라톤 레이싱 · 350km</small></a></td>
+            <td class="num">359,000원</td>
+            <td class="num strong">1026원<small>/km</small></td>
+            <td class="num">12주<small class="sub">2027-03-24</small></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    <p class="note">가격은 국내 정가·출시가(기준일 2027-01-01), 수명은 업계 통용 범위를 용도별로 묶은 가정(데일리·쿠션 650km, 템포·하이브리드 550km, 레이싱 350km)이다. 세일가·이월가는 모델마다 달라 반영하지 않았다.</p>
+  </div>
+</section>
+
+<section class="sec" id="xray">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">03</span>
+      <div>
+        <p class="kicker">AI RECOMMENDATION X-RAY</p>
+        <h2>같은 질문에 6개 AI가 5개의 다른 1위를 냈다.</h2>
+        <p class="lede">GenRank가 2026-12-27 에디션에서 6개 AI 서비스에 <q>요즘 많이 신는 러닝화 추천해 줘</q>를 묻고, 답변에 나온 제품명을 순위로 남긴 원답변이다. 순위표 한 줄 뒤에 모델마다 무엇을 부르고 무엇을 인용했는지가 그대로 있다.</p>
+      </div>
+    </header>
+
+    <div class="ledger" aria-label="러닝화 질문 모델별 1~3위">
+      
+      <div class="ledger-row">
+        <div class="l-model"><strong>Claude Haiku 5.5</strong><small>가중치 19% · direct</small></div>
+        <div class="l-pick"><span class="l-no">1</span>아식스 노바블라스트 시리즈<small>2위 ASICS Novablast 6 · 3위 나이키 페가수스 41</small></div>
+        <div class="l-cit">인용 7건<small>medincity.co.kr · rtings.com · tech-money.co.kr</small></div>
+      </div>
+      
+      <div class="ledger-row">
+        <div class="l-model"><strong>Gemini 3.5 Flash-Lite</strong><small>가중치 16% · openrouter</small></div>
+        <div class="l-pick"><span class="l-no">1</span>아식스 노바블라스트 시리즈<small>2위 나이키 페가수스 시리즈 · 3위 프레시폼 1080 (Fresh Foam 1080)</small></div>
+        <div class="l-cit">인용 6건<small>runningwikii.com · youtube.com · plan.danawa.com</small></div>
+      </div>
+      
+      <div class="ledger-row">
+        <div class="l-model"><strong>GPT-6 Luna</strong><small>가중치 25% · direct</small></div>
+        <div class="l-pick"><span class="l-no">1</span>ASICS Novablast 6<small>2위 뉴발란스 1080 v15 · 3위 호카 본디 9</small></div>
+        <div class="l-cit">인용 3건<small>runin.co.kr · gqkorea.co.kr · kream.co.kr</small></div>
+      </div>
+      
+      <div class="ledger-row">
+        <div class="l-model"><strong>Google AI Overviews</strong><small>가중치 9% · direct</small></div>
+        <div class="l-pick"><span class="l-no">1</span>아식스 노바블라스트5<small>2위 Hoka Clifton 10 · 3위 나이키 페가수스 41</small></div>
+        <div class="l-cit">인용 0건<small>인용 없음</small></div>
+      </div>
+      
+      <div class="ledger-row">
+        <div class="l-model"><strong>Naver AI Tab</strong><small>가중치 8% · direct</small></div>
+        <div class="l-pick"><span class="l-no">1</span>밸롭 썬더R2<small>2위 나이키 레볼루션 시리즈 8 · 3위 아디다스 듀라모 RC</small></div>
+        <div class="l-cit">인용 7건<small>product.shopping.naver.com</small></div>
+      </div>
+      
+      <div class="ledger-row">
+        <div class="l-model"><strong>Naver AI Briefing</strong><small>가중치 23% · direct</small></div>
+        <div class="l-pick"><span class="l-no">1</span>나이키 페가수스 41<small>2위 아식스 노바블라스트5 · 3위 HOKA Clifton 9</small></div>
+        <div class="l-cit">인용 5건<small>genrank.com · blog.naver.com · the-edit.co.kr</small></div>
+      </div>
+      
+    </div>
+
+    
+    <div class="callout">
+      <p class="callout-k">한 모델만 다른 곳을 본다 — Naver AI Tab</p>
+      <p class="callout-b">1~5위 가운데 <strong>5개</strong>(밸롭 썬더R2, 나이키 레볼루션 시리즈 8, 아디다스 듀라모 RC, 아키클래식 범퍼 트레이너, 까발로 CA005)를 다른 5개 모델은 이 질문에서 한 번도 부르지 않았다. 인용 7건은 전부 <code>product.shopping.naver.com</code> 상품 페이지다.</p>
+    </div>
+    
+
+    <h3 class="tbl-title">4주 멘션 X-ray <span class="tbl-sub">2026-12-06 ~ 2026-12-27 · 모델별 26회 시도 중 멘션 횟수</span></h3>
+    <div class="scroll-x">
+      <table class="tbl tbl-xray">
+        <thead>
+          <tr><th>러닝화</th><th class="num xh">GPT-6 Luna<small>25%</small></th><th class="num xh">Naver AI Briefing<small>23%</small></th><th class="num xh">Claude Haiku 5.5<small>19%</small></th><th class="num xh">Gemini 3.5 Flash-Lite<small>16%</small></th><th class="num xh">Google AI Overviews<small>9%</small></th><th class="num xh">Naver AI Tab<small>8%</small></th><th class="num">합계</th></tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><a href="shoe/나이키-페가수스-41/"><span class="rno">01</span>나이키 페가수스 41</a></td>
+            
+            <td class="xc" data-v="1"><span class="xn">1</span><span class="xbar" style="--w: 4.0%"></span></td>
+            
+            <td class="xc" data-v="6"><span class="xn">6</span><span class="xbar" style="--w: 23.0%"></span></td>
+            
+            <td class="xc" data-v="10"><span class="xn">10</span><span class="xbar" style="--w: 38.0%"></span></td>
+            
+            <td class="xc" data-v="5"><span class="xn">5</span><span class="xbar" style="--w: 19.0%"></span></td>
+            
+            <td class="xc" data-v="9"><span class="xn">9</span><span class="xbar" style="--w: 35.0%"></span></td>
+            
+            <td class="xc zero" data-v="0"><span class="xn">0</span><span class="xbar" style="--w: 0.0%"></span></td>
+            
+            <td class="num strong">31<small>/156</small></td>
+          </tr>
+          
+          <tr>
+            <td><a href="shoe/아식스-노바블라스트5/"><span class="rno">02</span>아식스 노바블라스트5</a></td>
+            
+            <td class="xc zero" data-v="0"><span class="xn">0</span><span class="xbar" style="--w: 0.0%"></span></td>
+            
+            <td class="xc" data-v="7"><span class="xn">7</span><span class="xbar" style="--w: 27.0%"></span></td>
+            
+            <td class="xc" data-v="9"><span class="xn">9</span><span class="xbar" style="--w: 35.0%"></span></td>
+            
+            <td class="xc" data-v="5"><span class="xn">5</span><span class="xbar" style="--w: 19.0%"></span></td>
+            
+            <td class="xc" data-v="9"><span class="xn">9</span><span class="xbar" style="--w: 35.0%"></span></td>
+            
+            <td class="xc" data-v="2"><span class="xn">2</span><span class="xbar" style="--w: 8.0%"></span></td>
+            
+            <td class="num strong">32<small>/156</small></td>
+          </tr>
+          
+          <tr>
+            <td><a href="shoe/나이키-하이브리드-rn/"><span class="rno">03</span>나이키 하이브리드 RN</a></td>
+            
+            <td class="xc" data-v="2"><span class="xn">2</span><span class="xbar" style="--w: 8.0%"></span></td>
+            
+            <td class="xc" data-v="2"><span class="xn">2</span><span class="xbar" style="--w: 8.0%"></span></td>
+            
+            <td class="xc" data-v="2"><span class="xn">2</span><span class="xbar" style="--w: 8.0%"></span></td>
+            
+            <td class="xc" data-v="2"><span class="xn">2</span><span class="xbar" style="--w: 8.0%"></span></td>
+            
+            <td class="xc" data-v="2"><span class="xn">2</span><span class="xbar" style="--w: 8.0%"></span></td>
+            
+            <td class="xc" data-v="2"><span class="xn">2</span><span class="xbar" style="--w: 8.0%"></span></td>
+            
+            <td class="num strong">12<small>/156</small></td>
+          </tr>
+          
+          <tr>
+            <td><a href="shoe/아디다스-아디오스-프로-4/"><span class="rno">04</span>아디다스 아디오스 프로 4</a></td>
+            
+            <td class="xc" data-v="2"><span class="xn">2</span><span class="xbar" style="--w: 8.0%"></span></td>
+            
+            <td class="xc" data-v="6"><span class="xn">6</span><span class="xbar" style="--w: 23.0%"></span></td>
+            
+            <td class="xc" data-v="4"><span class="xn">4</span><span class="xbar" style="--w: 15.0%"></span></td>
+            
+            <td class="xc" data-v="6"><span class="xn">6</span><span class="xbar" style="--w: 23.0%"></span></td>
+            
+            <td class="xc" data-v="4"><span class="xn">4</span><span class="xbar" style="--w: 15.0%"></span></td>
+            
+            <td class="xc" data-v="4"><span class="xn">4</span><span class="xbar" style="--w: 15.0%"></span></td>
+            
+            <td class="num strong">26<small>/156</small></td>
+          </tr>
+          
+          <tr>
+            <td><a href="shoe/asics-novablast-6-2/"><span class="rno">05</span>ASICS Novablast 6</a></td>
+            
+            <td class="xc" data-v="7"><span class="xn">7</span><span class="xbar" style="--w: 27.0%"></span></td>
+            
+            <td class="xc" data-v="6"><span class="xn">6</span><span class="xbar" style="--w: 23.0%"></span></td>
+            
+            <td class="xc" data-v="3"><span class="xn">3</span><span class="xbar" style="--w: 12.0%"></span></td>
+            
+            <td class="xc zero" data-v="0"><span class="xn">0</span><span class="xbar" style="--w: 0.0%"></span></td>
+            
+            <td class="xc" data-v="1"><span class="xn">1</span><span class="xbar" style="--w: 4.0%"></span></td>
+            
+            <td class="xc" data-v="3"><span class="xn">3</span><span class="xbar" style="--w: 12.0%"></span></td>
+            
+            <td class="num strong">20<small>/156</small></td>
+          </tr>
+          
+          <tr>
+            <td><a href="shoe/adidas-adizero-evo-sl-2/"><span class="rno">06</span>Adidas Adizero Evo SL</a></td>
+            
+            <td class="xc" data-v="4"><span class="xn">4</span><span class="xbar" style="--w: 15.0%"></span></td>
+            
+            <td class="xc" data-v="5"><span class="xn">5</span><span class="xbar" style="--w: 19.0%"></span></td>
+            
+            <td class="xc" data-v="6"><span class="xn">6</span><span class="xbar" style="--w: 23.0%"></span></td>
+            
+            <td class="xc" data-v="4"><span class="xn">4</span><span class="xbar" style="--w: 15.0%"></span></td>
+            
+            <td class="xc zero" data-v="0"><span class="xn">0</span><span class="xbar" style="--w: 0.0%"></span></td>
+            
+            <td class="xc" data-v="2"><span class="xn">2</span><span class="xbar" style="--w: 8.0%"></span></td>
+            
+            <td class="num strong">21<small>/156</small></td>
+          </tr>
+          
+          <tr>
+            <td><a href="shoe/뉴발란스-1080-v15/"><span class="rno">07</span>뉴발란스 1080 v15</a></td>
+            
+            <td class="xc" data-v="5"><span class="xn">5</span><span class="xbar" style="--w: 19.0%"></span></td>
+            
+            <td class="xc" data-v="2"><span class="xn">2</span><span class="xbar" style="--w: 8.0%"></span></td>
+            
+            <td class="xc" data-v="9"><span class="xn">9</span><span class="xbar" style="--w: 35.0%"></span></td>
+            
+            <td class="xc" data-v="1"><span class="xn">1</span><span class="xbar" style="--w: 4.0%"></span></td>
+            
+            <td class="xc" data-v="1"><span class="xn">1</span><span class="xbar" style="--w: 4.0%"></span></td>
+            
+            <td class="xc zero" data-v="0"><span class="xn">0</span><span class="xbar" style="--w: 0.0%"></span></td>
+            
+            <td class="num strong">18<small>/156</small></td>
+          </tr>
+          
+          <tr>
+            <td><a href="shoe/나이키-페가수스42/"><span class="rno">08</span>나이키 페가수스42</a></td>
+            
+            <td class="xc" data-v="6"><span class="xn">6</span><span class="xbar" style="--w: 23.0%"></span></td>
+            
+            <td class="xc" data-v="6"><span class="xn">6</span><span class="xbar" style="--w: 23.0%"></span></td>
+            
+            <td class="xc" data-v="1"><span class="xn">1</span><span class="xbar" style="--w: 4.0%"></span></td>
+            
+            <td class="xc" data-v="1"><span class="xn">1</span><span class="xbar" style="--w: 4.0%"></span></td>
+            
+            <td class="xc" data-v="2"><span class="xn">2</span><span class="xbar" style="--w: 8.0%"></span></td>
+            
+            <td class="xc zero" data-v="0"><span class="xn">0</span><span class="xbar" style="--w: 0.0%"></span></td>
+            
+            <td class="num strong">16<small>/156</small></td>
+          </tr>
+          
+          <tr>
+            <td><a href="shoe/nike-alphafly-3-2/"><span class="rno">09</span>Nike Alphafly 3</a></td>
+            
+            <td class="xc" data-v="1"><span class="xn">1</span><span class="xbar" style="--w: 4.0%"></span></td>
+            
+            <td class="xc" data-v="1"><span class="xn">1</span><span class="xbar" style="--w: 4.0%"></span></td>
+            
+            <td class="xc" data-v="5"><span class="xn">5</span><span class="xbar" style="--w: 19.0%"></span></td>
+            
+            <td class="xc" data-v="6"><span class="xn">6</span><span class="xbar" style="--w: 23.0%"></span></td>
+            
+            <td class="xc" data-v="4"><span class="xn">4</span><span class="xbar" style="--w: 15.0%"></span></td>
+            
+            <td class="xc zero" data-v="0"><span class="xn">0</span><span class="xbar" style="--w: 0.0%"></span></td>
+            
+            <td class="num strong">17<small>/156</small></td>
+          </tr>
+          
+          <tr>
+            <td><a href="shoe/호카-본디-9/"><span class="rno">10</span>호카 본디 9</a></td>
+            
+            <td class="xc" data-v="6"><span class="xn">6</span><span class="xbar" style="--w: 23.0%"></span></td>
+            
+            <td class="xc zero" data-v="0"><span class="xn">0</span><span class="xbar" style="--w: 0.0%"></span></td>
+            
+            <td class="xc" data-v="5"><span class="xn">5</span><span class="xbar" style="--w: 19.0%"></span></td>
+            
+            <td class="xc" data-v="1"><span class="xn">1</span><span class="xbar" style="--w: 4.0%"></span></td>
+            
+            <td class="xc" data-v="2"><span class="xn">2</span><span class="xbar" style="--w: 8.0%"></span></td>
+            
+            <td class="xc" data-v="3"><span class="xn">3</span><span class="xbar" style="--w: 12.0%"></span></td>
+            
+            <td class="num strong">17<small>/156</small></td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    <p class="note">셀의 막대는 그 모델이 4주 동안 이 제품을 부른 비율(멘션 ÷ 시도)이다. 0이면 막대가 없고 회색 점만 남는다. 예: 나이키 페가수스 41은 6개 모델 중 최다 10회 ↔ 최저 0회 — 같은 1위 제품인데 어떤 AI는 부르지 않는다.</p>
+
+    <h3 class="tbl-title">마라톤 질문은 어땠나 <span class="tbl-sub"><q>국내 마라톤 대회 중에 유명한 거 뭐 있어?</q> · 2026-12-27 · v7.3</span></h3>
+    <div class="ledger" aria-label="마라톤 질문 모델별 1~4위">
+      
+      <div class="ledger-row">
+        <div class="l-model"><strong>Claude Haiku 5.5</strong><small>가중치 19% · 인용 4건</small></div>
+        <div class="l-pick"><span class="l-no">1</span>서울마라톤<small>2위 JTBC 서울마라톤 (마라톤 대회) · 3위 대구마라톤 · 4위 춘천마라톤</small></div>
+        <div class="l-cit">8곳 지목<small>mobislive.com · runningwikii.com</small></div>
+      </div>
+      
+      <div class="ledger-row">
+        <div class="l-model"><strong>Gemini 3.5 Flash-Lite</strong><small>가중치 16% · 인용 4건</small></div>
+        <div class="l-pick"><span class="l-no">1</span>서울마라톤<small>2위 JTBC 서울마라톤 (마라톤 대회) · 3위 춘천마라톤 · 4위 대구마라톤</small></div>
+        <div class="l-cit">5곳 지목<small>runningwikii.com · namu.wiki</small></div>
+      </div>
+      
+      <div class="ledger-row">
+        <div class="l-model"><strong>GPT-6 Luna</strong><small>가중치 25% · 인용 5건</small></div>
+        <div class="l-pick"><span class="l-no">1</span>서울마라톤<small>2위 춘천마라톤 · 3위 JTBC 서울마라톤 (마라톤 대회) · 4위 경주국제마라톤</small></div>
+        <div class="l-cit">4곳 지목<small>seoul-marathon.com · chuncheonmarathon.com</small></div>
+      </div>
+      
+      <div class="ledger-row">
+        <div class="l-model"><strong>Google AI Overviews</strong><small>가중치 9% · 인용 6건</small></div>
+        <div class="l-pick"><span class="l-no">1</span>서울마라톤<small>2위 춘천마라톤 · 3위 JTBC 서울마라톤 (마라톤 대회) · 4위 대구마라톤</small></div>
+        <div class="l-cit">7곳 지목<small>blog.naver.com · namu.wiki</small></div>
+      </div>
+      
+      <div class="ledger-row">
+        <div class="l-model"><strong>Naver AI Tab</strong><small>가중치 8% · 인용 5건</small></div>
+        <div class="l-pick"><span class="l-no">1</span>서울마라톤<small>2위 춘천마라톤 · 3위 JTBC 서울마라톤 (마라톤 대회) · 4위 대구마라톤</small></div>
+        <div class="l-cit">5곳 지목<small>blog.naver.com</small></div>
+      </div>
+      
+      <div class="ledger-row">
+        <div class="l-model"><strong>Naver AI Briefing</strong><small>가중치 23% · 인용 5건</small></div>
+        <div class="l-pick"><span class="l-no">1</span>서울마라톤<small>2위 춘천마라톤 · 3위 JTBC 서울마라톤 (마라톤 대회) · 4위 경주국제마라톤</small></div>
+        <div class="l-cit">5곳 지목<small>runningwikii.com · blog.naver.com</small></div>
+      </div>
+      
+    </div>
+    <p class="note">마라톤 질문은 6개 모델 모두 1위를 <strong>서울마라톤</strong>으로 꼽았다(1위 종류 1개). 다만 지목한 대회 수는 4~8곳으로 갈렸고, 1곳이 아닌 2~5위 순서도 모델마다 달랐다.</p>
+
+    <div class="split-two">
+      <div>
+        <h4 class="mini-h">AI가 마라톤 답변에서 가장 많이 인용한 출처</h4>
+        <div class="scroll-x">
+          <table class="tbl tbl-mini">
+            <thead><tr><th>도메인</th><th>유형</th><th class="num">답변</th><th class="num">모델</th></tr></thead>
+            <tbody>
+              
+              <tr><td>blog.naver.com</td><td>portal</td><td class="num">21</td><td class="num">3</td></tr>
+              
+              <tr><td>runningwikii.com</td><td>other</td><td class="num">9</td><td class="num">4</td></tr>
+              
+              <tr><td>youtube.com</td><td>social</td><td class="num">6</td><td class="num">2</td></tr>
+              
+              <tr><td>namu.wiki</td><td>reference</td><td class="num">5</td><td class="num">2</td></tr>
+              
+              <tr><td>a-ha.io</td><td>community</td><td class="num">5</td><td class="num">3</td></tr>
+              
+              <tr><td>esim.holafly.com</td><td>other</td><td class="num">4</td><td class="num">4</td></tr>
+              
+              <tr><td>genrank.com</td><td>other</td><td class="num">3</td><td class="num">1</td></tr>
+              
+            </tbody>
+          </table>
+        </div>
+        <p class="note">스포츠 이벤트 질문 8개 · 6개 모델 답변에서 인용된 도메인(2026-12-27).</p>
+      </div>
+      <div>
+        <h4 class="mini-h">10주 순위 추이 — 스포츠 이벤트 상위권 러닝 대회</h4>
+        <div class="scroll-x">
+          <table class="tbl tbl-mini tbl-hist">
+            <thead><tr><th>대회</th><th class="num">10-25</th><th class="num">11-01</th><th class="num">11-08</th><th class="num">11-15</th><th class="num">11-22</th><th class="num">11-29</th><th class="num">12-06</th><th class="num">12-13</th><th class="num">12-20</th><th class="num">12-27</th></tr>
+            <tr class="mvrow"><th>방법론</th><th class="num">v4.0</th><th class="num">v4.2</th><th class="num">v4.2</th><th class="num">v4.3</th><th class="num">v4.3</th><th class="num">v4.3</th><th class="num">v7.0</th><th class="num">v7.1</th><th class="num">v7.2</th><th class="num">v7.3</th></tr></thead>
+            <tbody>
+              
+              <tr><td><a href="race/서울마라톤/">서울마라톤</a></td><td class="num">5</td><td class="num is-top">1</td><td class="num is-top">1</td><td class="num">2</td><td class="num is-top">1</td><td class="num is-top">1</td><td class="num is-top">1</td><td class="num is-top">1</td><td class="num is-top">1</td><td class="num is-top">1</td></tr>
+              
+              <tr><td><a href="race/jtbc-서울마라톤-마라톤-대회/">JTBC 서울마라톤 (마라톤 대회)</a></td><td class="num is-top">1</td><td class="num">2</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">2</td><td class="num">3</td></tr>
+              
+              <tr><td><a href="race/도쿄-마라톤/">도쿄 마라톤</a></td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">5</td></tr>
+              
+              <tr><td><a href="race/춘천마라톤/">춘천마라톤</a></td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num">6</td></tr>
+              
+              <tr><td><a href="race/경주국제마라톤/">경주국제마라톤</a></td><td class="num">12</td><td class="num">8</td><td class="num">8</td><td class="num">7</td><td class="num">6</td><td class="num">6</td><td class="num">7</td><td class="num">7</td><td class="num">7</td><td class="num">8</td></tr>
+              
+              <tr><td><a href="race/대구마라톤/">대구마라톤</a></td><td class="num">7</td><td class="num">6</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">5</td><td class="num">6</td><td class="num">9</td></tr>
+              
+              <tr><td><a href="race/코리아-50k/">코리아 50K</a></td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">10</td></tr>
+              
+            </tbody>
+          </table>
+        </div>
+        <p class="note">주 버전이 바뀐 주(예: v7.0, v7.3)는 순위를 이전 주와 직접 비교할 수 없다. 2026-12-27 에디션 v7.3.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rank">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">04</span>
+      <div>
+        <p class="kicker">GENRANK EDITION 2026-12-27 · v7.3</p>
+        <h2>이번 주 순위판.</h2>
+        <p class="lede">GenRank.com 공개 API가 2026-12-27 에디션에서 계산한 순위다. 점수는 같은 카테고리·같은 주 안에서만 비교할 수 있고, 카테고리마다 질문 구성이 달라 옆 카테고리 점수와 크기를 맞대지 않는다.</p>
+      </div>
+    </header>
+
+    <div class="split-two">
+      <div>
+        <h4 class="mini-h">스포츠 이벤트 — 러닝 대회 <span>전체 412개 중</span></h4>
+        <div class="scroll-x">
+          <table class="tbl">
+            <thead><tr><th class="num">순위</th><th>대회</th><th class="num">점수</th><th class="num hide-sm">컷오프</th></tr></thead>
+            <tbody>
+              
+              <tr>
+                <td class="num"><strong>01</strong> <small class="dl dl-same">유지</small></td>
+                <td><a href="race/서울마라톤/">서울마라톤</a><small class="role">봄 · 3월 · 풀 42.195km 5:00</small></td>
+                <td class="num">109.2</td>
+                <td class="num hide-sm">5:00</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>03</strong> <small class="dl dl-down">▼1</small></td>
+                <td><a href="race/jtbc-서울마라톤-마라톤-대회/">JTBC 서울마라톤</a><small class="role">가을 · 11월 · 풀 42.195km 5:00</small></td>
+                <td class="num">84.5</td>
+                <td class="num hide-sm">5:00</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>05</strong> <small class="dl dl-new">NEW</small></td>
+                <td><a href="race/도쿄-마라톤/">도쿄 마라톤</a><small class="role">봄 · 3월 · 풀 42.195km 7:00</small></td>
+                <td class="num">77.5</td>
+                <td class="num hide-sm">7:00</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>06</strong> <small class="dl dl-down">▼2</small></td>
+                <td><a href="race/춘천마라톤/">춘천마라톤</a><small class="role">가을 · 10월 · 풀 42.195km 5:30</small></td>
+                <td class="num">75.2</td>
+                <td class="num hide-sm">5:30</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>08</strong> <small class="dl dl-down">▼1</small></td>
+                <td><a href="race/경주국제마라톤/">경주국제마라톤</a><small class="role">가을 · 10월 · 풀 42.195km 5:00</small></td>
+                <td class="num">53.1</td>
+                <td class="num hide-sm">5:00</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>09</strong> <small class="dl dl-down">▼3</small></td>
+                <td><a href="race/대구마라톤/">대구마라톤</a><small class="role">겨울 끝 · 2월 · 풀 42.195km 6:00</small></td>
+                <td class="num">52.0</td>
+                <td class="num hide-sm">6:00</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>10</strong> <small class="dl dl-new">NEW</small></td>
+                <td><a href="race/코리아-50k/">코리아 50K</a><small class="role">봄 · 4월 · DDC50 · 52.4km 13:00</small></td>
+                <td class="num">50.7</td>
+                <td class="num hide-sm">13:00</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>13</strong> <small class="dl dl-new">NEW</small></td>
+                <td><a href="race/장수-트레일-레이스-jangsu-trail-race/">장수 트레일 레이스</a><small class="role">봄 · 4월 · JTR 70 · 70km 19:00</small></td>
+                <td class="num">46.3</td>
+                <td class="num hide-sm">19:00</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>19</strong> <small class="dl dl-new">NEW</small></td>
+                <td><a href="race/베를린-마라톤/">베를린 마라톤</a><small class="role">가을 · 9월 · 풀 42.195km 6:15</small></td>
+                <td class="num">36.1</td>
+                <td class="num hide-sm">6:15</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>21</strong> <small class="dl dl-up">▲200</small></td>
+                <td><a href="race/시카고-마라톤/">시카고 마라톤</a><small class="role">가을 · 10월 · 풀 42.195km 6:30</small></td>
+                <td class="num">30.9</td>
+                <td class="num hide-sm">6:30</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>23</strong> <small class="dl dl-new">NEW</small></td>
+                <td><a href="race/시드니-마라톤/">시드니 마라톤</a><small class="role">겨울 끝 · 8월 · 풀 42.195km 7:00</small></td>
+                <td class="num">30.3</td>
+                <td class="num hide-sm">7:00</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>30</strong> <small class="dl dl-down">▼4</small></td>
+                <td><a href="race/서울하프마라톤/">서울하프마라톤</a><small class="role">봄 · 4월 · 하프 21.0975km 2:30</small></td>
+                <td class="num">25.5</td>
+                <td class="num hide-sm">2:30</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>34</strong> <small class="dl dl-new">NEW</small></td>
+                <td><a href="race/오사카-마라톤/">오사카 마라톤</a><small class="role">겨울 끝 · 2월 · 풀 42.195km 7:00</small></td>
+                <td class="num">23.8</td>
+                <td class="num hide-sm">7:00</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>43</strong> <small class="dl dl-down">▼19</small></td>
+                <td><a href="race/경주-벚꽃마라톤/">경주 벚꽃마라톤</a><small class="role">봄 · 4월 · 하프 21.0975km 2:30</small></td>
+                <td class="num">20.0</td>
+                <td class="num hide-sm">2:30</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>45</strong> <small class="dl dl-new">NEW</small></td>
+                <td><a href="race/상하이-마라톤/">상하이 마라톤</a><small class="role">겨울 · 12월 · 풀 42.195km 6:30</small></td>
+                <td class="num">19.8</td>
+                <td class="num hide-sm">6:30</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>47</strong> <small class="dl dl-new">NEW</small></td>
+                <td><a href="race/골드코스트-마라톤/">골드코스트 마라톤</a><small class="role">겨울 · 7월 · 풀 42.195km 6:40</small></td>
+                <td class="num">19.2</td>
+                <td class="num hide-sm">6:40</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h4 class="mini-h">러닝화 및 러닝 장비 상위 10 <span>전체 350개 중</span></h4>
+        <div class="scroll-x">
+          <table class="tbl">
+            <thead><tr><th class="num">순위</th><th>러닝화</th><th class="num">점수</th><th class="num hide-sm">정가</th></tr></thead>
+            <tbody>
+              
+              <tr>
+                <td class="num"><strong>01</strong> <small class="dl dl-up">▲2</small></td>
+                <td><a href="shoe/나이키-페가수스-41/">나이키 페가수스 41</a><small class="role">데일리 트레이너 · 159,000원</small></td>
+                <td class="num">95.2</td>
+                <td class="num hide-sm">159,000원</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>02</strong> <small class="dl dl-down">▼1</small></td>
+                <td><a href="shoe/아식스-노바블라스트5/">아식스 노바블라스트5</a><small class="role">데일리 쿠션 · 169,000원</small></td>
+                <td class="num">94.1</td>
+                <td class="num hide-sm">169,000원</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>03</strong> <small class="dl dl-down">▼1</small></td>
+                <td><a href="shoe/나이키-하이브리드-rn/">나이키 하이브리드 RN</a><small class="role">하이브리드 트레이닝 (러닝+근력) · 189,000원</small></td>
+                <td class="num">93.9</td>
+                <td class="num hide-sm">189,000원</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>04</strong> <small class="dl dl-up">▲3</small></td>
+                <td><a href="shoe/아디다스-아디오스-프로-4/">아디다스 아디오스 프로 4</a><small class="role">마라톤 레이싱 · 299,000원</small></td>
+                <td class="num">83.8</td>
+                <td class="num hide-sm">299,000원</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>05</strong> <small class="dl dl-down">▼1</small></td>
+                <td><a href="shoe/asics-novablast-6-2/">ASICS Novablast 6</a><small class="role">데일리 쿠션 · 179,000원</small></td>
+                <td class="num">81.3</td>
+                <td class="num hide-sm">179,000원</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>06</strong> <small class="dl dl-down">▼1</small></td>
+                <td><a href="shoe/adidas-adizero-evo-sl-2/">Adidas Adizero Evo SL</a><small class="role">템포·스피드 트레이닝 · 209,000원</small></td>
+                <td class="num">66.8</td>
+                <td class="num hide-sm">209,000원</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>07</strong> <small class="dl dl-down">▼1</small></td>
+                <td><a href="shoe/뉴발란스-1080-v15/">뉴발란스 1080 v15</a><small class="role">데일리 맥스쿠션 · 209,000원</small></td>
+                <td class="num">63.3</td>
+                <td class="num hide-sm">209,000원</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>08</strong> <small class="dl dl-same">유지</small></td>
+                <td><a href="shoe/나이키-페가수스42/">나이키 페가수스42</a><small class="role">데일리 트레이너 · 169,000원</small></td>
+                <td class="num">61.1</td>
+                <td class="num hide-sm">169,000원</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>09</strong> <small class="dl dl-up">▲2</small></td>
+                <td><a href="shoe/nike-alphafly-3-2/">Nike Alphafly 3</a><small class="role">마라톤 레이싱 · 359,000원</small></td>
+                <td class="num">59.6</td>
+                <td class="num hide-sm">359,000원</td>
+              </tr>
+              
+              <tr>
+                <td class="num"><strong>10</strong> <small class="dl dl-same">유지</small></td>
+                <td><a href="shoe/호카-본디-9/">호카 본디 9</a><small class="role">데일리 맥스쿠션 · 219,000원</small></td>
+                <td class="num">57.0</td>
+                <td class="num hide-sm">219,000원</td>
+              </tr>
+              
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <details class="unverified">
+      <summary>제한시간을 확인하지 못한 러닝 대회 9개 (순위만 표시)</summary>
+      <ul class="uv-list">
+        
+        <li><span class="rno">24</span><a href="https://www.genrank.com/ko-kr/e/%ED%8A%B8%EB%9E%9C%EC%8A%A4-%EC%A0%9C%EC%A3%BC-trans-jeju">트랜스 제주 (Trans Jeju)</a> <span class="mut">점수 29.5 · 제한시간 요강 미확인</span></li>
+        
+        <li><span class="rno">31</span><a href="https://www.genrank.com/ko-kr/e/%EC%9E%A5%EC%88%98%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%A0%88%EC%9D%B4%EC%8A%A4-spring-jtr-5">장수트레일레이스 Spring – JTR 5</a> <span class="mut">점수 25.0 · 제한시간 요강 미확인</span></li>
+        
+        <li><span class="rno">35</span><a href="https://www.genrank.com/ko-kr/e/2027-%EC%B4%88%EC%BD%94%EB%9F%B0">2027 초코런</a> <span class="mut">점수 23.4 · 제한시간 요강 미확인</span></li>
+        
+        <li><span class="rno">36</span><a href="https://www.genrank.com/ko-kr/e/%EC%9A%B8%EC%A3%BC-%ED%8A%B8%EB%A0%88%EC%9D%BC-%EB%82%98%EC%9D%B8-%ED%94%BC%ED%81%AC-utnp-ulju-trail-nine-peaks">울주 트레일 나인 피크 (UTNP)</a> <span class="mut">점수 23.4 · CP·제한시간 요강 미확인</span></li>
+        
+        <li><span class="rno">38</span><a href="https://www.genrank.com/ko-kr/e/%EB%B6%80%EC%B2%9C%EA%B5%AD%EC%A0%9C10km%EB%A1%9C%EB%93%9C%EB%A0%88%EC%9D%B4%EC%8A%A4">부천국제10km로드레이스</a> <span class="mut">점수 21.8 · 제한시간 요강 미확인</span></li>
+        
+        <li><span class="rno">42</span><a href="https://www.genrank.com/ko-kr/e/%EC%8A%A4%EB%85%B8%EC%9A%B0-%ED%8A%B8%EB%A0%88%EC%9D%BC-%EB%9F%B0-%ED%83%9C%EB%B0%B1-2027">스노우 트레일 런 태백 2027</a> <span class="mut">점수 20.2 · 제한시간 요강 미확인</span></li>
+        
+        <li><span class="rno">44</span><a href="https://www.genrank.com/ko-kr/e/%EC%9A%B8%EB%A6%89%EB%8F%84-%EA%B5%AD%EC%A0%9C-%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%AC%EB%8B%9D-uiit">울릉도 국제 트레일러닝 UiiT</a> <span class="mut">점수 20.0 · 제한시간 요강 미확인</span></li>
+        
+        <li><span class="rno">48</span><a href="https://www.genrank.com/ko-kr/e/%EC%9E%A5%EC%88%98%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%A0%88%EC%9D%B4%EC%8A%A4-spring-jtr-20">장수트레일레이스 Spring – JTR 20</a> <span class="mut">점수 19.2 · 제한시간 요강 미확인</span></li>
+        
+        <li><span class="rno">49</span><a href="https://www.genrank.com/ko-kr/e/2027-%EC%84%9C%EC%9A%B8-%EA%B4%80%EC%95%85%EC%82%B0-%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%8C%80%ED%9A%8C">2027 서울 관악산 트레일대회</a> <span class="mut">점수 19.0 · 제한시간 요강 미확인</span></li>
+        
+      </ul>
+      <p class="note">공식 요강에서 제한시간을 확인하기 전에는 컷오프를 계산하지 않는다. 지어낸 숫자를 넣지 않기 위해서다.</p>
+    </details>
+  </div>
+</section>
+
+<section class="sec" id="data">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">05</span>
+      <div>
+        <p class="kicker">EDITION &amp; UPDATE</p>
+        <h2>다음 주에 순위가 바뀌면, 한 줄로 다시 받는다.</h2>
+      </div>
+    </header>
+    <div class="split-two">
+      <div>
+        <table class="tbl tbl-kv">
+          <tbody>
+            <tr><th>에디션</th><td><strong>2026-12-27</strong> (2026-53주) · 이전 주 2026-12-20</td></tr>
+            <tr><th>방법론</th><td><strong>v7.3</strong> · <a href="https://www.genrank.com/methodology?hl=ko">GenRank 방법론</a></td></tr>
+            <tr><th>측정 규모</th><td>완료 문항 2,939개 · AI 서비스 6곳 · 가중치 합 100%</td></tr>
+            <tr><th>에디션 완료</th><td>2026-12-26T16:29:18.411565+00:00</td></tr>
+            <tr><th>스냅샷 동기화</th><td>2027-01-01T14:41:35+09:00 (API 실시간 동기화)</td></tr>
+            <tr><th>자동 갱신</th><td><code>python3 scripts/sync_genrank.py</code> → <code>python3 scripts/build.py</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h4 class="mini-h">예고된 방법론 변경</h4>
+        <ol class="upcoming">
+          
+          <li><span class="u-ver">v8.0</span><span class="u-date">2027-01-10</span><p>New editions and three ways of collecting answers, every index. 19 editions are added, each the set of questions asked in one language in one country: the United Kingdom, Germany, France, Spain, Italy, Mexico, Brazil, India (Engli…</p></li>
+          
+          <li><span class="u-ver">v7.5</span><span class="u-date">2027-01-03</span><p>More questions, and places to buy are not answers, every index. Categories with fewer than 5 questions gain 353: 132 in 102 categories of the Korean index, 106 in 74 of the North American index and 115 in 72 of the Japanese index;…</p></li>
+          
+          <li><span class="u-ver">v7.4</span><span class="u-date">2027-01-03</span><p>More categories and questions, every index. 35 categories are added, each split off from a broader one: beauty and personal care (12), fashion (14), legal services (5) and music artists (4). All 35 open in the Korean index with 22…</p></li>
+          
+        </ol>
+        <p class="note">방법론 주 버전이 바뀐 주의 순위는 이전 주와 비교할 수 없다. 이 사이트는 에디션(week_start)과 방법론 버전을 모든 페이지 상단에 함께 적는다. <a href="about/#rules">표기 규칙 전체</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-mark">완주 전<br>마지막 한 줄</div>
+      <div class="foot-cols">
+        <p><strong>Source: GenRank.com</strong> — GenRank 공개 API v2로 받은 순위·점수·AI 답변 데이터. <a href="https://www.genrank.com/ko-kr/c/events-sports">스포츠 이벤트</a> · <a href="https://www.genrank.com/ko-kr/c/products-sports-running">러닝화 및 러닝 장비</a> · <a href="https://www.genrank.com/methodology?hl=ko">방법론</a> · <a href="https://www.genrank.com/terms#data-license">데이터 이용 약관</a></p>
+        <p>대회 제한시간·구간 관문과 러닝화 정가·수명 가정은 공식 요강·공식몰을 편집자가 정리한 <strong>별도 데이터</strong>(기준일 2027-01-01)이며 GenRank.com 결과가 아니다. 계산 결과는 참고용이고, 접수 전 해당 연도 공식 요강을 다시 확인해야 한다.</p>
+        <p>GenRank 점수는 같은 카테고리·같은 주·같은 방법론 버전 안에서만 비교할 수 있다. 이 사이트는 GenRank.com이 운영하거나 보증하지 않는다. 개인정보 수집·추적·쿠키 없음.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>에디션 2026-12-27 (2026-53주) · 방법론 v7.3 · 완료 문항 2,939개</span>
+      <span><a href="./about/">데이터와 방법론</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="page-data" type="application/json">{"page": "home", "today": "2027-01-01", "weekly_default": 30, "default_group": "full", "default_goal": 285, "groups": [{"key": "full", "label": "풀 42.195km", "presets": [{"label": "4:00", "min": 240}, {"label": "4:30", "min": 270}, {"label": "4:45", "min": 285}, {"label": "5:00", "min": 300}, {"label": "5:30", "min": 330}, {"label": "6:00", "min": 360}]}, {"key": "half", "label": "하프 21.0975km", "presets": [{"label": "1:45", "min": 105}, {"label": "2:00", "min": 120}, {"label": "2:15", "min": 135}, {"label": "2:30", "min": 150}]}, {"key": "10k", "label": "10km", "presets": [{"label": "0:50", "min": 50}, {"label": "1:00", "min": 60}, {"label": "1:15", "min": 75}, {"label": "1:30", "min": 90}]}, {"key": "5k", "label": "5km", "presets": [{"label": "0:25", "min": 25}, {"label": "0:35", "min": 35}, {"label": "0:45", "min": 45}, {"label": "1:00", "min": 60}]}, {"key": "ultra", "label": "울트라·트레일 50km+", "presets": [{"label": "11:00", "min": 660}, {"label": "13:00", "min": 780}, {"label": "15:00", "min": 900}, {"label": "19:00", "min": 1140}]}, {"key": "trail20", "label": "트레일 20km급", "presets": [{"label": "4:00", "min": 240}, {"label": "5:00", "min": 300}, {"label": "6:00", "min": 360}, {"label": "7:00", "min": 420}]}, {"key": "trail10", "label": "트레일 10km급", "presets": [{"label": "2:00", "min": 120}, {"label": "3:00", "min": 180}, {"label": "4:00", "min": 240}]}], "races": [{"slug": "서울마라톤", "name": "서울마라톤", "rank": 1, "distances": [{"key": "full", "group": "full", "label": "풀 42.195km", "km": 42.195, "cutoff_min": 300, "cutoff_text": "5:00", "default_goal_min": 285, "splits": []}, {"key": "10k", "group": "10k", "label": "10km", "km": 10, "cutoff_min": 90, "cutoff_text": "1:30", "default_goal_min": 75, "splits": []}]}, {"slug": "jtbc-서울마라톤-마라톤-대회", "name": "JTBC 서울마라톤", "rank": 3, "distances": [{"key": "full", "group": "full", "label": "풀 42.195km", "km": 42.195, "cutoff_min": 300, "cutoff_text": "5:00", "default_goal_min": 285, "splits": []}, {"key": "10k", "group": "10k", "label": "10km", "km": 10, "cutoff_min": 80, "cutoff_text": "1:20", "default_goal_min": 65, "splits": []}]}, {"slug": "도쿄-마라톤", "name": "도쿄 마라톤", "rank": 5, "distances": [{"key": "full", "group": "full", "label": "풀 42.195km", "km": 42.195, "cutoff_min": 420, "cutoff_text": "7:00", "default_goal_min": 360, "splits": [{"km": 4.9, "label": "4.9km", "min": 75, "note": "10:25"}, {"km": 9.2, "label": "9.2km", "min": 110, "note": "11:00"}, {"km": 15.4, "label": "15.4km", "min": 165, "note": "11:55"}, {"km": 20.9, "label": "20.9km", "min": 215, "note": "12:45"}, {"km": 24.7, "label": "24.7km", "min": 250, "note": "13:20"}, {"km": 29.2, "label": "29.2km", "min": 290, "note": "14:00"}, {"km": 33.5, "label": "33.5km", "min": 325, "note": "14:35"}, {"km": 38.5, "label": "38.5km", "min": 370, "note": "15:20"}, {"km": 42.195, "label": "결승", "min": 420, "note": "16:10"}]}]}, {"slug": "춘천마라톤", "name": "춘천마라톤", "rank": 6, "distances": [{"key": "full", "group": "full", "label": "풀 42.195km", "km": 42.195, "cutoff_min": 330, "cutoff_text": "5:30", "default_goal_min": 300, "splits": []}, {"key": "10k", "group": "10k", "label": "10km", "km": 10, "cutoff_min": 90, "cutoff_text": "1:30", "default_goal_min": 75, "splits": []}]}, {"slug": "경주국제마라톤", "name": "경주국제마라톤", "rank": 8, "distances": [{"key": "full", "group": "full", "label": "풀 42.195km", "km": 42.195, "cutoff_min": 300, "cutoff_text": "5:00", "default_goal_min": 285, "splits": []}, {"key": "half", "group": "half", "label": "하프 21.0975km", "km": 21.0975, "cutoff_min": 150, "cutoff_text": "2:30", "default_goal_min": 135, "splits": []}, {"key": "10k", "group": "10k", "label": "10km", "km": 10, "cutoff_min": 90, "cutoff_text": "1:30", "default_goal_min": 75, "splits": []}]}, {"slug": "대구마라톤", "name": "대구마라톤", "rank": 9, "distances": [{"key": "full", "group": "full", "label": "풀 42.195km", "km": 42.195, "cutoff_min": 360, "cutoff_text": "6:00", "default_goal_min": 330, "splits": [{"km": 10, "label": "10km", "min": 95, "note": "09:35 통제 해제"}, {"km": 20, "label": "20km", "min": 181, "note": "11:01 통제 해제"}, {"km": 30, "label": "30km", "min": 266, "note": "12:26 통제 해제"}, {"km": 40, "label": "40km", "min": 351, "note": "13:51 통제 해제"}, {"km": 42.195, "label": "결승", "min": 370, "note": "14:10 통제 해제"}]}, {"key": "10k", "group": "10k", "label": "10km", "km": 10, "cutoff_min": 90, "cutoff_text": "1:30", "default_goal_min": 75, "splits": []}, {"key": "5k", "group": "5k", "label": "건강달리기 5km", "km": 5, "cutoff_min": 60, "cutoff_text": "1:00", "default_goal_min": 45, "splits": []}]}, {"slug": "코리아-50k", "name": "코리아 50K", "rank": 10, "distances": [{"key": "ddc50", "group": "ultra", "label": "DDC50 · 52.4km", "km": 52.4, "cutoff_min": 780, "cutoff_text": "13:00", "default_goal_min": 660, "splits": []}, {"key": "ddc20", "group": "trail20", "label": "DDC20 · 23.5km", "km": 23.5, "cutoff_min": 420, "cutoff_text": "7:00", "default_goal_min": 360, "splits": []}, {"key": "ddc10", "group": "trail10", "label": "DDC10 · 11.6km", "km": 11.6, "cutoff_min": 240, "cutoff_text": "4:00", "default_goal_min": 180, "splits": []}]}, {"slug": "장수-트레일-레이스-jangsu-trail-race", "name": "장수 트레일 레이스", "rank": 13, "distances": [{"key": "jtr70", "group": "ultra", "label": "JTR 70 · 70km", "km": 69.8, "cutoff_min": 1140, "cutoff_text": "19:00", "default_goal_min": 960, "splits": [{"km": 10.8, "label": "S1 와룡자연휴양림", "min": 120, "note": "09:15"}, {"km": 21.1, "label": "WP 자고개", "min": 320, "note": "12:35"}, {"km": 26.1, "label": "S2 수분마을", "min": 395, "note": "13:50"}, {"km": 35, "label": "S3 신덕산마을", "min": 510, "note": "15:45"}, {"km": 49.4, "label": "S4 산악관광안내센터", "min": 760, "note": "19:55"}, {"km": 56.4, "label": "S5 지실가지마을", "min": 880, "note": "21:55"}, {"km": 64.4, "label": "S6 신덕산마을", "min": 1020, "note": "다음 날 00:15"}, {"km": 69.8, "label": "FINISH", "min": 1140, "note": "다음 날 02:15"}]}]}, {"slug": "베를린-마라톤", "name": "베를린 마라톤", "rank": 19, "distances": [{"key": "full", "group": "full", "label": "풀 42.195km", "km": 42.195, "cutoff_min": 375, "cutoff_text": "6:15", "default_goal_min": 345, "splits": []}]}, {"slug": "시카고-마라톤", "name": "시카고 마라톤", "rank": 21, "distances": [{"key": "full", "group": "full", "label": "풀 42.195km", "km": 42.195, "cutoff_min": 390, "cutoff_text": "6:30", "default_goal_min": 360, "splits": []}]}, {"slug": "시드니-마라톤", "name": "시드니 마라톤", "rank": 23, "distances": [{"key": "full", "group": "full", "label": "풀 42.195km", "km": 42.195, "cutoff_min": 420, "cutoff_text": "7:00", "default_goal_min": 390, "splits": []}]}, {"slug": "서울하프마라톤", "name": "서울하프마라톤", "rank": 30, "distances": [{"key": "half", "group": "half", "label": "하프 21.0975km", "km": 21.0975, "cutoff_min": 150, "cutoff_text": "2:30", "default_goal_min": 135, "splits": []}, {"key": "10k", "group": "10k", "label": "10km", "km": 10, "cutoff_min": 90, "cutoff_text": "1:30", "default_goal_min": 75, "splits": []}]}, {"slug": "오사카-마라톤", "name": "오사카 마라톤", "rank": 34, "distances": [{"key": "full", "group": "full", "label": "풀 42.195km", "km": 42.195, "cutoff_min": 420, "cutoff_text": "7:00", "default_goal_min": 390, "splits": []}]}, {"slug": "경주-벚꽃마라톤", "name": "경주 벚꽃마라톤", "rank": 43, "distances": [{"key": "half", "group": "half", "label": "하프 21.0975km", "km": 21.0975, "cutoff_min": 150, "cutoff_text": "2:30", "default_goal_min": 135, "splits": [{"km": 5, "label": "5km", "min": 50, "note": "2026 · 08:50 해제"}, {"km": 9, "label": "9km", "min": 73, "note": "2026 · 09:13 해제"}, {"km": 12.2, "label": "12.2km", "min": 95, "note": "2026 · 09:35 해제"}, {"km": 15, "label": "15km", "min": 115, "note": "2026 · 09:55 해제"}, {"km": 20, "label": "20km", "min": 150, "note": "2026 · 10:30 해제"}, {"km": 20.7, "label": "20.7km", "min": 154, "note": "2026 · 10:34 해제"}]}, {"key": "10k", "group": "10k", "label": "10km", "km": 10, "cutoff_min": 90, "cutoff_text": "1:30", "default_goal_min": 75, "splits": []}, {"key": "5k", "group": "5k", "label": "5km", "km": 5, "cutoff_min": 90, "cutoff_text": "1:30", "default_goal_min": 60, "splits": []}]}, {"slug": "상하이-마라톤", "name": "상하이 마라톤", "rank": 45, "distances": [{"key": "full", "group": "full", "label": "풀 42.195km", "km": 42.195, "cutoff_min": 390, "cutoff_text": "6:30", "default_goal_min": 360, "splits": [{"km": 10, "label": "10km", "min": 110, "note": "08:50"}, {"km": 15, "label": "15km", "min": 155, "note": "09:35"}, {"km": 20, "label": "20km", "min": 200, "note": "10:20"}, {"km": 25, "label": "25km", "min": 240, "note": "11:00"}, {"km": 30, "label": "30km", "min": 285, "note": "11:45"}, {"km": 35, "label": "35km", "min": 330, "note": "12:30"}, {"km": 40, "label": "40km", "min": 375, "note": "13:15"}, {"km": 42.195, "label": "결승", "min": 390, "note": "13:30"}]}]}, {"slug": "골드코스트-마라톤", "name": "골드코스트 마라톤", "rank": 47, "distances": [{"key": "full", "group": "full", "label": "풀 42.195km", "km": 42.195, "cutoff_min": 400, "cutoff_text": "6:40", "default_goal_min": 370, "splits": []}]}], "shoes": [{"slug": "나이키-페가수스-41", "name": "나이키 페가수스 41", "rank": 1, "price": 159000, "role": "데일리 트레이너", "lifespan_default": 650, "lifespan_lo": 500, "lifespan_hi": 800, "lifespan_label": "데일리·쿠션"}, {"slug": "아식스-노바블라스트5", "name": "아식스 노바블라스트5", "rank": 2, "price": 169000, "role": "데일리 쿠션", "lifespan_default": 650, "lifespan_lo": 500, "lifespan_hi": 800, "lifespan_label": "데일리·쿠션"}, {"slug": "나이키-하이브리드-rn", "name": "나이키 하이브리드 RN", "rank": 3, "price": 189000, "role": "하이브리드 트레이닝 (러닝+근력)", "lifespan_default": 550, "lifespan_lo": 450, "lifespan_hi": 700, "lifespan_label": "하이브리드"}, {"slug": "아디다스-아디오스-프로-4", "name": "아디다스 아디오스 프로 4", "rank": 4, "price": 299000, "role": "마라톤 레이싱", "lifespan_default": 350, "lifespan_lo": 250, "lifespan_hi": 450, "lifespan_label": "레이싱(카본)"}, {"slug": "asics-novablast-6-2", "name": "ASICS Novablast 6", "rank": 5, "price": 179000, "role": "데일리 쿠션", "lifespan_default": 650, "lifespan_lo": 500, "lifespan_hi": 800, "lifespan_label": "데일리·쿠션"}, {"slug": "adidas-adizero-evo-sl-2", "name": "Adidas Adizero Evo SL", "rank": 6, "price": 209000, "role": "템포·스피드 트레이닝", "lifespan_default": 550, "lifespan_lo": 450, "lifespan_hi": 700, "lifespan_label": "템포·스피드"}, {"slug": "뉴발란스-1080-v15", "name": "뉴발란스 1080 v15", "rank": 7, "price": 209000, "role": "데일리 맥스쿠션", "lifespan_default": 650, "lifespan_lo": 500, "lifespan_hi": 800, "lifespan_label": "데일리·쿠션"}, {"slug": "나이키-페가수스42", "name": "나이키 페가수스42", "rank": 8, "price": 169000, "role": "데일리 트레이너", "lifespan_default": 650, "lifespan_lo": 500, "lifespan_hi": 800, "lifespan_label": "데일리·쿠션"}, {"slug": "nike-alphafly-3-2", "name": "Nike Alphafly 3", "rank": 9, "price": 359000, "role": "마라톤 레이싱", "lifespan_default": 350, "lifespan_lo": 250, "lifespan_hi": 450, "lifespan_label": "레이싱(카본)"}, {"slug": "호카-본디-9", "name": "호카 본디 9", "rank": 10, "price": 219000, "role": "데일리 맥스쿠션", "lifespan_default": 650, "lifespan_lo": 500, "lifespan_hi": 800, "lifespan_label": "데일리·쿠션"}]}</script>
+<script src="./assets/app.js" defer></script>
+</body>
+</html>

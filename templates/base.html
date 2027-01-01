@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page_title }}</title>
+<meta name="description" content="{{ page_desc }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="{{ og_type|default('website') }}">
+<meta property="og:site_name" content="완주 전 마지막 한 줄">
+<meta property="og:title" content="{{ page_title }}">
+<meta property="og:description" content="{{ page_desc }}">
+<meta property="og:image" content="{{ og_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title }}">
+<meta name="twitter:description" content="{{ page_desc }}">
+<meta name="twitter:image" content="{{ og_image }}">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" href="{{ base }}assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="{{ base }}assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">본문으로</a>
+
+<header class="masthead">
+  <div class="masthead-in">
+    <a class="brand" href="{{ base }}">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">완주 전 마지막 한 줄</span>
+    </a>
+    <nav class="nav" aria-label="주요 섹션">
+      <a href="{{ base }}#cutoff">컷오프</a>
+      <a href="{{ base }}#cost">1km 원가</a>
+      <a href="{{ base }}#xray">AI 편차</a>
+      <a href="{{ base }}about/">방법론</a>
+    </nav>
+  </div>
+  <div class="datastrip" aria-label="데이터 에디션 정보">
+    <span class="ds-strong">Source: GenRank.com</span>
+    <span>에디션 {{ edition.week_start }} · {{ edition.iso_week }}주</span>
+    <span>방법론 v{{ edition.methodology_version }}</span>
+    <span class="ds-dim">동기화 {{ synced_short }} KST</span>
+  </div>
+</header>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-mark">완주 전<br>마지막 한 줄</div>
+      <div class="foot-cols">
+        <p><strong>Source: GenRank.com</strong> — GenRank 공개 API v2로 받은 순위·점수·AI 답변 데이터. <a href="{{ GR_CAT_EVENTS }}">스포츠 이벤트</a> · <a href="{{ GR_CAT_RUNNING }}">러닝화 및 러닝 장비</a> · <a href="{{ GR_METHOD }}">방법론</a> · <a href="{{ GR_TERMS }}">데이터 이용 약관</a></p>
+        <p>대회 제한시간·구간 관문과 러닝화 정가·수명 가정은 공식 요강·공식몰을 편집자가 정리한 <strong>별도 데이터</strong>(기준일 {{ domain_checked }})이며 GenRank.com 결과가 아니다. 계산 결과는 참고용이고, 접수 전 해당 연도 공식 요강을 다시 확인해야 한다.</p>
+        <p>GenRank 점수는 같은 카테고리·같은 주·같은 방법론 버전 안에서만 비교할 수 있다. 이 사이트는 GenRank.com이 운영하거나 보증하지 않는다. 개인정보 수집·추적·쿠키 없음.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>에디션 {{ edition.week_start }} ({{ edition.iso_week }}주) · 방법론 v{{ edition.methodology_version }} · 완료 문항 {{ "{:,}".format(edition.questions_completed or 0) }}개</span>
+      <span><a href="{{ base }}about/">데이터와 방법론</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="page-data" type="application/json">{{ page_data_json|safe }}</script>
+<script src="{{ base }}assets/app.js" defer></script>
+</body>
+</html>

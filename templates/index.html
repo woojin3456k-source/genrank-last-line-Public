@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+{% block content %}
+{% set seoul = races | selectattr('slug', 'equalto', '서울마라톤') | first %}
+{% set dfirst = seoul.distances[0] %}
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">RACE CUTOFF × SHOE COST VERIFIER</p>
+      <h1>AI 1위가<br><span class="hl">내 컷오프</span>를<br>통과할까.</h1>
+      <p class="hero-lede">내일 하프·풀 마라톤을 접수하려는 러너가 AI 추천 1위를 믿기 전에 여는 화면. GenRank.com이 공개한 마라톤 대회·러닝화 순위에 공식 요강의 제한시간과 정가를 붙여, 내 목표 기록과 주간 거리로 다시 계산한다.</p>
+      <div class="hero-jump">
+        <a class="btn" href="#cutoff">컷오프 계산하기</a>
+        <a class="btn btn-ghost" href="#cost">러닝화 1km 원가</a>
+      </div>
+    </div>
+    <aside class="bib hero-bib" aria-label="서울마라톤 배번호 요약">
+      <span class="pin p1" aria-hidden="true"></span><span class="pin p2" aria-hidden="true"></span><span class="pin p3" aria-hidden="true"></span><span class="pin p4" aria-hidden="true"></span>
+      <div class="bib-top"><span>GENRANK SPORTS EVENT</span><span>#{{ seoul.genrank_rank }} / {{ seoul.genrank_total }}</span></div>
+      <div class="bib-name">{{ seoul.name }}<small>{{ seoul.sub }}</small></div>
+      <div class="bib-num">{{ dfirst.cutoff_text }}</div>
+      <div class="bib-sub"><span>{{ dfirst.label }} 컷오프</span><span>1km {{ pace(dfirst.cutoff_pace) }}/km</span></div>
+      <div class="bib-perf"><span>BIB {{ edition.iso_week }}</span><span>{{ seoul.date }}</span><span>v{{ edition.methodology_version }}</span></div>
+    </aside>
+  </div>
+  <div class="wrap">
+    <dl class="statband">
+      <div><dt>GenRank 스포츠 이벤트</dt><dd><b>{{ er.total }}</b><span>개 중 러닝 대회 {{ races|length }}개 컷오프 검증</span></dd></div>
+      <div><dt>러닝화 및 러닝 장비</dt><dd><b>{{ rr.total }}</b><span>개 중 상위 10개 원가·AI 편차</span></dd></div>
+      <div><dt>같은 질문에 6개 AI</dt><dd><b>{{ distinct_first_shoes|length }}</b><span>개의 서로 다른 1위</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="cutoff">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">01</span>
+      <div>
+        <p class="kicker">CUTOFF VERIFIER</p>
+        <h2>목표 기록을 넣으면, 어느 대회에서 걸리는지 나온다.</h2>
+        <p class="lede">GenRank 스포츠 이벤트 순위에서 뽑은 러닝 대회 {{ races|length }}개의 공식 제한시간(컷오프)에 내 목표 기록을 대본다. 종목이 다르면 비교가 안 되니 같은 종목끼리만 나란히 놓는다.</p>
+      </div>
+    </header>
+
+    <div class="tool">
+      <div class="ctrl">
+        <label class="fld" for="cut-group"><span class="lbl">종목</span>
+          <select id="cut-group">
+            {% for g in page_data.groups %}<option value="{{ g.key }}"{% if g.key == page_data.default_group %} selected{% endif %}>{{ g.label }}</option>{% endfor %}
+          </select>
+        </label>
+        <label class="fld fld-goal" for="cut-goal"><span class="lbl">내 목표 기록 <small>시:분(:초)</small></span>
+          <input id="cut-goal" type="text" inputmode="numeric" autocomplete="off" value="4:45" spellcheck="false" aria-describedby="cut-goal-help">
+        </label>
+        <p class="hint" id="cut-goal-help">10km 55분은 <code>0:55</code>처럼 적는다. 최고 기록이 아니라 '컷 안에 들고 싶은 시간'이어도 된다.</p>
+        <div class="chips" id="cut-presets" aria-label="목표 기록 예시"></div>
+      </div>
+
+      <div class="result" id="cut-result" data-verdict="{{ home_default.calc.verdict.key }}" aria-live="polite">
+        <div class="result-head">
+          <span class="stamp" id="cut-stamp">{{ home_default.calc.verdict.label }}</span>
+          <span class="result-label">완주 전 마지막 한 줄</span>
+        </div>
+        <p class="line" id="cut-line">{{ home_default.calc.sentence }}</p>
+        <div class="stats">
+          <div><span class="sk">컷오프</span><span class="sv" id="cut-cutoff">{{ home_default.dist.cutoff_text }}</span><span class="su" id="cut-cpace">1km {{ pace(home_default.calc.cutoff_pace) }}</span></div>
+          <div><span class="sk">내 목표</span><span class="sv" id="cut-goaltxt">{{ home_default.calc.goal_text }}</span><span class="su" id="cut-gpace">1km {{ pace(home_default.calc.goal_pace) }}</span></div>
+          <div><span class="sk">여유</span><span class="sv" id="cut-margin">{{ '%+.0f'|format(home_default.calc.margin_min) }}분</span><span class="su" id="cut-rem">{% if home_default.calc.allowed_remaining_pace %}30km 뒤 {{ km(home_default.calc.remaining_km) }}km는 {{ pace(home_default.calc.allowed_remaining_pace) }}/km까지{% elif home_default.calc.worst %}{{ home_default.calc.worst.place }} 여유 {{ '%+.0f'|format(home_default.calc.worst.margin_min) }}분{% else %}1km {{ pace(home_default.calc.goal_pace) }}{% endif %}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="tbl-title"><span id="cut-tbl-goal">4:45</span> 기준 — <span id="cut-tbl-group">풀 42.195km</span> 대회 <span id="cut-tbl-count">{{ home_rows|length }}</span>개</h3>
+    <div class="scroll-x">
+      <table class="tbl" id="cut-table">
+        <thead><tr><th>대회</th><th class="num">컷오프</th><th class="num">여유</th><th class="hide-sm">가장 먼저 걸리는 곳</th><th>판정</th></tr></thead>
+        <tbody id="cut-tbody">
+          {% for row in home_rows %}
+          <tr data-verdict="{{ row.calc.verdict.key }}">
+            <td><a href="race/{{ row.race.slug }}/"><span class="rno">{{ '%02d'|format(row.race.genrank_rank) }}</span>{{ row.race.name }}</a></td>
+            <td class="num">{{ row.dist.cutoff_text }}</td>
+            <td class="num{{ ' neg' if row.calc.margin_min < 0 else '' }}">{{ '%+.0f'|format(row.calc.margin_min) }}분</td>
+            <td class="hide-sm">{% if row.calc.worst %}{{ row.calc.worst.place }} · {{ '%+.0f'|format(row.calc.worst.margin_min) }}분{% else %}<span class="mut">관문 시각 비공개</span>{% endif %}</td>
+            <td><span class="vtag v-{{ row.calc.verdict.key }}">{{ row.calc.verdict.label }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">컷오프는 공식 요강에서 옮긴 편집 데이터(기준일 {{ domain_checked }})다. 대구마라톤의 구간 표는 '교통 통제 해제 시각', 경주 벚꽃마라톤 하프는 2026년 통제 해제 시각을 경과 분으로 바꾼 값이다. 기준이 다른 값은 각 대회 페이지에서 밝힌다.</p>
+  </div>
+</section>
+
+<section class="sec" id="cost">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">02</span>
+      <div>
+        <p class="kicker">COST PER KM</p>
+        <h2>레이싱화 1km는, 페가수스 1km의 네 배다.</h2>
+        <p class="lede">GenRank 러닝화 상위 10개의 국내 정가를 용도별 수명 가정으로 나눈 1km당 원가. 주간 거리를 넣으면 교체 예정일이 나온다. 수명은 제조사 공식이 아니라 용도별 가정치이고, 각 러닝화 페이지에서 직접 바꿀 수 있다.</p>
+      </div>
+    </header>
+
+    <div class="ctrl ctrl-row">
+      <label class="fld" for="cost-weekly"><span class="lbl">주간 러닝 거리</span>
+        <span class="input-unit"><input id="cost-weekly" type="number" min="1" max="400" step="1" value="{{ weekly_default }}" inputmode="numeric"> km / 주</span>
+      </label>
+      <div class="seg" role="group" aria-label="표 정렬">
+        <button type="button" class="seg-btn is-on" data-sort="cost" aria-pressed="true">1km당 원가순</button>
+        <button type="button" class="seg-btn" data-sort="rank" aria-pressed="false">GenRank 순위순</button>
+      </div>
+    </div>
+
+    <div class="result result-slim" aria-live="polite">
+      <p class="line" id="cost-line">가장 비싼 <em>{{ shoes_by_cost[-1].name }}</em>은 {{ won(shoes_by_cost[-1].price_krw) }} ÷ {{ shoes_by_cost[-1].lifespan.default }}km = <em>1km당 {{ '{:,.0f}'.format(shoes_by_cost[-1].cost_per_km) }}원</em>. 가장 싼 <em>{{ shoes_by_cost[0].name }}</em>은 {{ won(shoes_by_cost[0].price_krw) }} ÷ {{ shoes_by_cost[0].lifespan.default }}km = <em>1km당 {{ '{:,.0f}'.format(shoes_by_cost[0].cost_per_km) }}원</em>. {{ '%.1f'|format(shoes_by_cost[-1].cost_per_km / shoes_by_cost[0].cost_per_km) }}배 차이 — 주 {{ weekly_default }}km면 교체 주기 {{ '%.0f'|format(shoes_by_cost[-1].weeks) }}주 vs {{ '%.0f'|format(shoes_by_cost[0].weeks) }}주.</p>
+    </div>
+
+    <div class="scroll-x">
+      <table class="tbl tbl-cost" id="cost-table">
+        <thead><tr><th>러닝화</th><th class="num">정가</th><th class="num">1km당</th><th class="num">교체까지</th></tr></thead>
+        <tbody id="cost-tbody">
+          {% for s in shoes_by_cost %}
+          <tr data-slug="{{ s.slug }}" data-rank="{{ s.genrank_rank }}" data-cost="{{ s.cost_per_km }}">
+            <td><a href="shoe/{{ s.slug }}/"><span class="rno">{{ '%02d'|format(s.genrank_rank) }}</span>{{ s.name }}<small class="role">{{ s.role }} · {{ s.lifespan.default }}km</small></a></td>
+            <td class="num">{{ won(s.price_krw) }}</td>
+            <td class="num strong">{{ '%.0f'|format(s.cost_per_km) }}원<small>/km</small></td>
+            <td class="num">{{ '%.0f'|format(s.weeks) }}주<small class="sub">{{ s.replace_date }}</small></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">가격은 국내 정가·출시가(기준일 {{ domain_checked }}), 수명은 업계 통용 범위를 용도별로 묶은 가정(데일리·쿠션 650km, 템포·하이브리드 550km, 레이싱 350km)이다. 세일가·이월가는 모델마다 달라 반영하지 않았다.</p>
+  </div>
+</section>
+
+<section class="sec" id="xray">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">03</span>
+      <div>
+        <p class="kicker">AI RECOMMENDATION X-RAY</p>
+        <h2>같은 질문에 6개 AI가 {{ distinct_first_shoes|length }}개의 다른 1위를 냈다.</h2>
+        <p class="lede">GenRank가 {{ edition.week_start }} 에디션에서 6개 AI 서비스에 <q>요즘 많이 신는 러닝화 추천해 줘</q>를 묻고, 답변에 나온 제품명을 순위로 남긴 원답변이다. 순위표 한 줄 뒤에 모델마다 무엇을 부르고 무엇을 인용했는지가 그대로 있다.</p>
+      </div>
+    </header>
+
+    <div class="ledger" aria-label="러닝화 질문 모델별 1~3위">
+      {% for m in shoe_models %}
+      <div class="ledger-row">
+        <div class="l-model"><strong>{{ m.name }}</strong><small>가중치 {{ pct(m.weight) }} · {{ m.route }}</small></div>
+        <div class="l-pick"><span class="l-no">1</span>{{ m.top or '지목 없음' }}{% if m.entities|length > 1 %}<small>2위 {{ m.entities[1].name }} · 3위 {{ m.entities[2].name if m.entities|length > 2 else '—' }}</small>{% endif %}</div>
+        <div class="l-cit">인용 {{ m.citations }}건<small>{% for d, c in m.domains[:3] %}{{ d }}{% if not loop.last %} · {% endif %}{% endfor %}{% if not m.domains %}인용 없음{% endif %}</small></div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% if naver_tab %}
+    <div class="callout">
+      <p class="callout-k">한 모델만 다른 곳을 본다 — Naver AI Tab</p>
+      <p class="callout-b">1~5위 가운데 <strong>{{ nav_tab_unique|length }}개</strong>({{ nav_tab_unique|join(', ') }})를 다른 5개 모델은 이 질문에서 한 번도 부르지 않았다. 인용 {{ naver_tab.citations }}건은 전부 <code>{{ naver_tab.domains[0][0] if naver_tab.domains else '—' }}</code> 상품 페이지다.</p>
+    </div>
+    {% endif %}
+
+    <h3 class="tbl-title">4주 멘션 X-ray <span class="tbl-sub">{{ running.matrix.window.from_week }} ~ {{ running.matrix.window.to_week }} · 모델별 {{ xray_rows[0].cells[0].trials }}회 시도 중 멘션 횟수</span></h3>
+    <div class="scroll-x">
+      <table class="tbl tbl-xray">
+        <thead>
+          <tr><th>러닝화</th>{% for sf in surfaces %}<th class="num xh">{{ sf.name }}<small>{{ sf.weight }}%</small></th>{% endfor %}<th class="num">합계</th></tr>
+        </thead>
+        <tbody>
+          {% for row in xray_rows %}
+          <tr>
+            <td><a href="shoe/{{ row.slug }}/"><span class="rno">{{ '%02d'|format(row.rank) }}</span>{{ row.name }}</a></td>
+            {% for c in row.cells %}
+            <td class="xc{{ ' zero' if c.mentions == 0 else '' }}" data-v="{{ c.mentions }}"><span class="xn">{{ c.mentions }}</span><span class="xbar" style="--w: {{ (100 * c.mentions / (c.trials or 1))|round(0) }}%"></span></td>
+            {% endfor %}
+            <td class="num strong">{{ row.total }}<small>/{{ row.trials }}</small></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">셀의 막대는 그 모델이 4주 동안 이 제품을 부른 비율(멘션 ÷ 시도)이다. 0이면 막대가 없고 회색 점만 남는다. 예: {{ xray_rows[0].name }}은 {{ surfaces|map(attribute='name')|list|length }}개 모델 중 최다 {{ xray_rows[0].max }}회 ↔ 최저 {{ xray_rows[0].min }}회 — 같은 1위 제품인데 어떤 AI는 부르지 않는다.</p>
+
+    <h3 class="tbl-title">마라톤 질문은 어땠나 <span class="tbl-sub"><q>국내 마라톤 대회 중에 유명한 거 뭐 있어?</q> · {{ q_mar.week_start }} · v{{ q_mar.methodology_version }}</span></h3>
+    <div class="ledger" aria-label="마라톤 질문 모델별 1~4위">
+      {% for m in mar_models %}
+      <div class="ledger-row">
+        <div class="l-model"><strong>{{ m.name }}</strong><small>가중치 {{ pct(m.weight) }} · 인용 {{ m.citations }}건</small></div>
+        <div class="l-pick"><span class="l-no">1</span>{{ m.top }}<small>{% for e in m.entities[1:4] %}{{ e.rank }}위 {{ e.name }}{% if not loop.last %} · {% endif %}{% endfor %}{% if m.entities|length == 1 %}1곳만 지목{% endif %}</small></div>
+        <div class="l-cit">{{ m.entities|length }}곳 지목<small>{% for d, c in m.domains[:2] %}{{ d }}{% if not loop.last %} · {% endif %}{% endfor %}{% if not m.domains %}인용 없음{% endif %}</small></div>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="note">마라톤 질문은 6개 모델 모두 1위를 <strong>서울마라톤</strong>으로 꼽았다(1위 종류 {{ distinct_first_mar|length }}개). 다만 지목한 대회 수는 4~8곳으로 갈렸고, {{ distinct_first_mar|length }}곳이 아닌 2~5위 순서도 모델마다 달랐다.</p>
+
+    <div class="split-two">
+      <div>
+        <h4 class="mini-h">AI가 마라톤 답변에서 가장 많이 인용한 출처</h4>
+        <div class="scroll-x">
+          <table class="tbl tbl-mini">
+            <thead><tr><th>도메인</th><th>유형</th><th class="num">답변</th><th class="num">모델</th></tr></thead>
+            <tbody>
+              {% for d in events.citations.domains[:7] %}
+              <tr><td>{{ d.domain }}</td><td>{{ d.type }}</td><td class="num">{{ d.responses }}</td><td class="num">{{ d.models }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="note">스포츠 이벤트 질문 {{ events.citations.answers[0].asked }}개 · 6개 모델 답변에서 인용된 도메인({{ events.citations.week_start }}).</p>
+      </div>
+      <div>
+        <h4 class="mini-h">10주 순위 추이 — 스포츠 이벤트 상위권 러닝 대회</h4>
+        <div class="scroll-x">
+          <table class="tbl tbl-mini tbl-hist">
+            <thead><tr><th>대회</th>{% for w in hist_weeks %}<th class="num">{{ w.week_start[5:] }}</th>{% endfor %}</tr>
+            <tr class="mvrow"><th>방법론</th>{% for w in hist_weeks %}<th class="num">v{{ w.methodology_version }}</th>{% endfor %}</tr></thead>
+            <tbody>
+              {% for h in hist_race_rows %}
+              <tr><td>{% if h.local %}<a href="race/{{ h.local.slug }}/">{{ h.name }}</a>{% else %}{{ h.name }}{% endif %}</td>{% for rk in h.weeks %}<td class="num{{ ' is-top' if rk == 1 else '' }}">{{ rk if rk else '–' }}</td>{% endfor %}</tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="note">주 버전이 바뀐 주(예: v7.0, v7.3)는 순위를 이전 주와 직접 비교할 수 없다. {{ edition.week_start }} 에디션 v{{ edition.methodology_version }}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rank">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">04</span>
+      <div>
+        <p class="kicker">GENRANK EDITION {{ edition.week_start }} · v{{ edition.methodology_version }}</p>
+        <h2>이번 주 순위판.</h2>
+        <p class="lede">GenRank.com 공개 API가 {{ edition.week_start }} 에디션에서 계산한 순위다. 점수는 같은 카테고리·같은 주 안에서만 비교할 수 있고, 카테고리마다 질문 구성이 달라 옆 카테고리 점수와 크기를 맞대지 않는다.</p>
+      </div>
+    </header>
+
+    <div class="split-two">
+      <div>
+        <h4 class="mini-h">스포츠 이벤트 — 러닝 대회 <span>전체 {{ er.total }}개 중</span></h4>
+        <div class="scroll-x">
+          <table class="tbl">
+            <thead><tr><th class="num">순위</th><th>대회</th><th class="num">점수</th><th class="num hide-sm">컷오프</th></tr></thead>
+            <tbody>
+              {% for r in races %}
+              <tr>
+                <td class="num"><strong>{{ '%02d'|format(r.genrank_rank) }}</strong> <small class="dl dl-{{ r.genrank_delta.cls }}">{{ r.genrank_delta.text }}</small></td>
+                <td><a href="race/{{ r.slug }}/">{{ r.name }}</a><small class="role">{{ r.season }} · {{ r.distances[0].label }} {{ r.distances[0].cutoff_text }}</small></td>
+                <td class="num">{{ score1(r.genrank_score) }}</td>
+                <td class="num hide-sm">{{ r.distances[0].cutoff_text }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h4 class="mini-h">러닝화 및 러닝 장비 상위 10 <span>전체 {{ rr.total }}개 중</span></h4>
+        <div class="scroll-x">
+          <table class="tbl">
+            <thead><tr><th class="num">순위</th><th>러닝화</th><th class="num">점수</th><th class="num hide-sm">정가</th></tr></thead>
+            <tbody>
+              {% for s in shoes %}
+              <tr>
+                <td class="num"><strong>{{ '%02d'|format(s.genrank_rank) }}</strong> <small class="dl dl-{{ s.genrank_delta.cls }}">{{ s.genrank_delta.text }}</small></td>
+                <td><a href="shoe/{{ s.slug }}/">{{ s.name }}</a><small class="role">{{ s.role }} · {{ won(s.price_krw) }}</small></td>
+                <td class="num">{{ score1(s.genrank_score) }}</td>
+                <td class="num hide-sm">{{ won(s.price_krw) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <details class="unverified">
+      <summary>제한시간을 확인하지 못한 러닝 대회 {{ unverified|length }}개 (순위만 표시)</summary>
+      <ul class="uv-list">
+        {% for u in unverified %}
+        <li><span class="rno">{{ '%02d'|format(u.rank) }}</span><a href="{{ u.genrank_url }}">{{ u.name }}</a> <span class="mut">점수 {{ score1(u.score) }} · {{ u.reason }}</span></li>
+        {% endfor %}
+      </ul>
+      <p class="note">공식 요강에서 제한시간을 확인하기 전에는 컷오프를 계산하지 않는다. 지어낸 숫자를 넣지 않기 위해서다.</p>
+    </details>
+  </div>
+</section>
+
+<section class="sec" id="data">
+  <div class="wrap">
+    <header class="sec-head">
+      <span class="no">05</span>
+      <div>
+        <p class="kicker">EDITION &amp; UPDATE</p>
+        <h2>다음 주에 순위가 바뀌면, 한 줄로 다시 받는다.</h2>
+      </div>
+    </header>
+    <div class="split-two">
+      <div>
+        <table class="tbl tbl-kv">
+          <tbody>
+            <tr><th>에디션</th><td><strong>{{ edition.week_start }}</strong> ({{ edition.iso_week }}주) · 이전 주 {{ edition.previous_week }}</td></tr>
+            <tr><th>방법론</th><td><strong>v{{ edition.methodology_version }}</strong> · <a href="{{ GR_METHOD }}">GenRank 방법론</a></td></tr>
+            <tr><th>측정 규모</th><td>완료 문항 {{ "{:,}".format(edition.questions_completed or 0) }}개 · AI 서비스 {{ models|length }}곳 · 가중치 합 100%</td></tr>
+            <tr><th>에디션 완료</th><td>{{ edition.completed_at }}</td></tr>
+            <tr><th>스냅샷 동기화</th><td>{{ synced_at }} ({{ 'API 실시간 동기화' if sync_mode == 'live' else '샘플 재현' }})</td></tr>
+            <tr><th>자동 갱신</th><td><code>python3 scripts/sync_genrank.py</code> → <code>python3 scripts/build.py</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h4 class="mini-h">예고된 방법론 변경</h4>
+        <ol class="upcoming">
+          {% for u in methodology.upcoming %}
+          <li><span class="u-ver">v{{ u.version }}</span><span class="u-date">{{ u.date }}</span><p>{{ u.summary[:230] }}{% if u.summary|length > 230 %}…{% endif %}</p></li>
+          {% endfor %}
+        </ol>
+        <p class="note">방법론 주 버전이 바뀐 주의 순위는 이전 주와 비교할 수 없다. 이 사이트는 에디션(week_start)과 방법론 버전을 모든 페이지 상단에 함께 적는다. <a href="about/#rules">표기 규칙 전체</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

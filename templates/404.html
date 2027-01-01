@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="pagehead">
+  <div class="wrap">
+    <div class="about-head">
+      <p class="eyebrow">404 · NOT FOUND</p>
+      <h1>이 주소에는 대회도 러닝화도 없다.</h1>
+      <p class="lede">주소가 바뀌었거나 없는 페이지다. 아래에서 대회나 러닝화를 고르거나 <a href="{{ BASE_PATH }}/">전체 화면</a>으로 돌아간다.</p>
+      <div class="hero-jump"><a class="btn" href="{{ BASE_PATH }}/">전체로 돌아가기</a><a class="btn btn-ghost" href="{{ BASE_PATH }}/about/">데이터·방법론</a></div>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="split-two">
+      <div>
+        <h4 class="mini-h">대회 {{ races|length }}개</h4>
+        <div class="link-list">
+          {% for r in races %}<a href="{{ BASE_PATH }}/race/{{ r.slug }}/"><span class="rno">{{ '%02d'|format(r.genrank_rank) }}</span><strong>{{ r.name }}</strong><small>{{ r.distances[0].label }} 컷 {{ r.distances[0].cutoff_text }}</small></a>{% endfor %}
+        </div>
+      </div>
+      <div>
+        <h4 class="mini-h">러닝화 상위 10</h4>
+        <div class="link-list">
+          {% for s in shoes %}<a href="{{ BASE_PATH }}/shoe/{{ s.slug }}/"><span class="rno">{{ '%02d'|format(s.genrank_rank) }}</span><strong>{{ s.name }}</strong><small>{{ won(s.price_krw) }} · {{ '%.0f'|format(s.cost_per_km) }}원/km</small></a>{% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,4541 @@
+{
+ "source": {
+  "name": "GenRank.com",
+  "api_base": "https://www.genrank.com/api/v2",
+  "language": "ko",
+  "api_version": "v2",
+  "credit": "Source: GenRank.com",
+  "license_url": "https://www.genrank.com/terms#data-license"
+ },
+ "sync": {
+  "mode": "live",
+  "synced_at": "2027-01-01T14:41:35+09:00",
+  "edition_rule": "status=completed & trigger_type=scheduled (같은 주 복수 런은 문항 수 최다)",
+  "routes": [
+   {
+    "name": "주간 실행 · 에디션",
+    "method": "GET",
+    "path": "/runs?language=ko&weeks=8",
+    "use": "status=completed · trigger_type=scheduled 인 행만 골라 최신 에디션(week_start) 확정"
+   },
+   {
+    "name": "스포츠 이벤트 랭킹",
+    "method": "GET",
+    "path": "/categories/events-sports/rankings?language=ko&limit=50",
+    "use": "마라톤·러닝 대회 순위·점수·전주 순위"
+   },
+   {
+    "name": "스포츠 이벤트 10주 추이",
+    "method": "GET",
+    "path": "/categories/events-sports/history?language=ko&weeks=12&top=10",
+    "use": "주별 방법론 버전·순위 추이"
+   },
+   {
+    "name": "스포츠 이벤트 질문",
+    "method": "GET",
+    "path": "/categories/events-sports/questions?language=ko",
+    "use": "질문 목록·측정 주수·상태"
+   },
+   {
+    "name": "스포츠 이벤트 인용 출처",
+    "method": "GET",
+    "path": "/categories/events-sports/citations?language=ko&limit=10&urls=1",
+    "use": "AI 답변이 인용한 도메인 분포"
+   },
+   {
+    "name": "스포츠 이벤트 카테고리",
+    "method": "GET",
+    "path": "/categories/events-sports?language=ko",
+    "use": "카테고리 메타·롤업"
+   },
+   {
+    "name": "러닝화 랭킹",
+    "method": "GET",
+    "path": "/categories/products-sports-running/rankings?language=ko&limit=50",
+    "use": "러닝화 상위 순위"
+   },
+   {
+    "name": "러닝화 표면×엔티티 매트릭스",
+    "method": "GET",
+    "path": "/categories/products-sports-running/matrix?language=ko&limit=15",
+    "use": "최근 4주 모델별 멘션 수"
+   },
+   {
+    "name": "러닝화 질문",
+    "method": "GET",
+    "path": "/categories/products-sports-running/questions?language=ko",
+    "use": "질문 목록"
+   },
+   {
+    "name": "러닝화 카테고리",
+    "method": "GET",
+    "path": "/categories/products-sports-running?language=ko",
+    "use": "카테고리 메타"
+   },
+   {
+    "name": "질문 결과 — 국내 마라톤",
+    "method": "GET",
+    "path": "/questions/sports-best-general-5/results?language=ko",
+    "use": "6개 AI 서비스의 원답변·엔티티 순위·인용"
+   },
+   {
+    "name": "질문 결과 — 러닝화",
+    "method": "GET",
+    "path": "/questions/sports-running-best-general/results?language=ko",
+    "use": "6개 AI 서비스의 러닝화 추천 편차"
+   },
+   {
+    "name": "측정 패널",
+    "method": "GET",
+    "path": "/models?language=ko",
+    "use": "활성 모델·가중치"
+   },
+   {
+    "name": "방법론",
+    "method": "GET",
+    "path": "/methodology?language=ko",
+    "use": "현재·다음 버전과 예고 changelog"
+   },
+   {
+    "name": "엔티티 개요 — 서울마라톤",
+    "method": "GET",
+    "path": "/entities/서울마라톤/overview?language=ko",
+    "use": "함께 언급된 대회·인용 출처·질문별 순위"
+   }
+  ],
+  "warnings": []
+ },
+ "edition": {
+  "week_start": "2026-12-27",
+  "iso_week": "2026-53",
+  "previous_week": "2026-12-20",
+  "methodology_version": "7.3",
+  "questions_completed": 2939,
+  "completed_at": "2026-12-26T16:29:18.411565+00:00",
+  "generated_at": "2027-01-01T05:32:41.644Z"
+ },
+ "editions": [
+  {
+   "week_start": "2026-12-27",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2939,
+   "questions_completed": 2939,
+   "started_at": "2026-12-26T15:10:09.603421+00:00",
+   "completed_at": "2026-12-26T16:29:18.411565+00:00",
+   "methodology_version": "7.3"
+  },
+  {
+   "week_start": "2026-12-20",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "methodology_version": "7.2"
+  },
+  {
+   "week_start": "2026-12-13",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "methodology_version": "7.1"
+  },
+  {
+   "week_start": "2026-12-06",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-05T15:10:15.889845+00:00",
+   "completed_at": "2026-12-05T16:36:01.416763+00:00",
+   "methodology_version": "7.0"
+  },
+  {
+   "week_start": "2026-11-29",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2917,
+   "questions_completed": 2917,
+   "started_at": "2026-11-28T15:10:15.446703+00:00",
+   "completed_at": "2026-11-28T17:16:39.138587+00:00",
+   "methodology_version": "4.3"
+  },
+  {
+   "week_start": "2026-11-22",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2917,
+   "questions_completed": 2917,
+   "started_at": "2026-11-21T15:10:08.946006+00:00",
+   "completed_at": "2026-11-21T17:21:50.849431+00:00",
+   "methodology_version": "4.3"
+  },
+  {
+   "week_start": "2026-11-15",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2917,
+   "questions_completed": 2917,
+   "started_at": "2026-11-14T15:10:06.415296+00:00",
+   "completed_at": "2026-11-14T17:31:10.740325+00:00",
+   "methodology_version": "4.3"
+  },
+  {
+   "week_start": "2026-11-08",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2917,
+   "questions_completed": 2917,
+   "started_at": "2026-11-07T18:00:22.251418+00:00",
+   "completed_at": "2026-11-08T11:32:03.193503+00:00",
+   "methodology_version": "4.2"
+  }
+ ],
+ "methodology": {
+  "current": {
+   "version": "7.3",
+   "effective_from": "2026-12-27"
+  },
+  "next": {
+   "version": "7.5",
+   "effective_from": "2027-01-03",
+   "announced": "2026-12-28"
+  },
+  "upcoming": [
+   {
+    "version": "8.0",
+    "date": "2027-01-10",
+    "summary": "New editions and three ways of collecting answers, every index. 19 editions are added, each the set of questions asked in one language in one country: the United Kingdom, Germany, France, Spain, Italy, Mexico, Brazil, India (English and Hindi), Australia, the Netherlands, Poland, Türkiye, Indonesia, Vietnam, Thailand, Taiwan, Saudi Arabia and China. The United Kingdom is first measured on 2 January 2027; the first run date of every other edition is recorded before that run. Scores, rankings and entities are never combined or compared across editions. Answers come from the AI answer on a search results page, from an AI model with the provider's own search turned on, or from an AI model with s…"
+   },
+   {
+    "version": "7.5",
+    "date": "2027-01-03",
+    "summary": "More questions, and places to buy are not answers, every index. Categories with fewer than 5 questions gain 353: 132 in 102 categories of the Korean index, 106 in 74 of the North American index and 115 in 72 of the Japanese index; Water Damage Restoration opens in the Korean index for the first time. Categories were taken in the order of demand (visits and the Naver search trend in Korea, Google Trends in North America and Japan). A question was added when the three judging models of 7.3 all agreed, when ChatGPT, Gemini and Claude each named something in one trial on every AI service of the national panel, and when at least three of those services (two for products) named the same thing. The…"
+   },
+   {
+    "version": "7.4",
+    "date": "2027-01-03",
+    "summary": "More categories and questions, every index. 35 categories are added, each split off from a broader one: beauty and personal care (12), fashion (14), legal services (5) and music artists (4). All 35 open in the Korean index with 223 questions, 23 in the North American index with 140 and 23 in the Japanese index with 138; a category is shown only in an index that asks questions in it. In the Korean index 98 categories that existed before gain 277 questions, and 38 of them open there for the first time. A category was added when shops, music services, lawyer directories or official classifications list it on its own, when search demand for it is at least a fifth of that of the category it comes…"
+   }
+  ],
+  "question_rank_formula": null,
+  "publish_gate": null,
+  "url": "https://www.genrank.com/methodology?hl=ko"
+ },
+ "models": {
+  "models": [
+   {
+    "model_id": "openai/gpt-6-luna",
+    "name": "GPT-6 Luna",
+    "provider": "OpenAI",
+    "weight": 0.25,
+    "collection": "api"
+   },
+   {
+    "model_id": "serpapi/naver-ai-overview",
+    "name": "Naver AI Briefing",
+    "provider": "Naver",
+    "weight": 0.23,
+    "collection": "serp"
+   },
+   {
+    "model_id": "anthropic/claude-haiku-5.5",
+    "name": "Claude Haiku 5.5",
+    "provider": "Anthropic",
+    "weight": 0.19,
+    "collection": "api"
+   },
+   {
+    "model_id": "google/gemini-3.5-flash-lite",
+    "name": "Gemini 3.5 Flash-Lite",
+    "provider": "Google",
+    "weight": 0.16,
+    "collection": "api"
+   },
+   {
+    "model_id": "serpapi/google-ai-overview",
+    "name": "Google AI Overviews",
+    "provider": "Google",
+    "weight": 0.09,
+    "collection": "serp"
+   },
+   {
+    "model_id": "serpapi/naver-ai-mode",
+    "name": "Naver AI Tab",
+    "provider": "Naver",
+    "weight": 0.08,
+    "collection": "serp"
+   }
+  ],
+  "retired_count": 26
+ },
+ "categories": {
+  "events-sports": {
+   "detail": {
+    "key": "events-sports",
+    "name_ko": "스포츠 이벤트",
+    "level": 2,
+    "questions": 8,
+    "brands": 412,
+    "leaders": [
+     {
+      "id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "slug": "서울마라톤",
+      "name": "서울마라톤",
+      "score": 109.151
+     },
+     {
+      "id": "a6bdb214-4154-47b7-aec4-ded759369b58",
+      "slug": "설악-그란폰도",
+      "name": "설악 그란폰도",
+      "score": 85.2185
+     },
+     {
+      "id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "slug": "jtbc-서울마라톤-마라톤-대회",
+      "name": "JTBC 서울마라톤 (마라톤 대회)",
+      "score": 84.5356
+     }
+    ],
+    "ancestors": [
+     {
+      "key": "events",
+      "name_ko": "이벤트 및 경험"
+     }
+    ],
+    "rollup": {
+     "weeks_measured": 10,
+     "latest_week": "2026-12-27",
+     "methodology_version": "7.3"
+    }
+   },
+   "rankings": {
+    "week_start": "2026-12-27",
+    "previous_week": "2026-12-20",
+    "methodology_version": "7.3",
+    "total": 412,
+    "rankings": [
+     {
+      "id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "slug": "서울마라톤",
+      "name": "서울마라톤",
+      "rank": 1,
+      "score": 109.151,
+      "previous_rank": 1
+     },
+     {
+      "id": "a6bdb214-4154-47b7-aec4-ded759369b58",
+      "slug": "설악-그란폰도",
+      "name": "설악 그란폰도",
+      "rank": 2,
+      "score": 85.2185,
+      "previous_rank": null
+     },
+     {
+      "id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "slug": "jtbc-서울마라톤-마라톤-대회",
+      "name": "JTBC 서울마라톤 (마라톤 대회)",
+      "rank": 3,
+      "score": 84.5356,
+      "previous_rank": 2
+     },
+     {
+      "id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+      "slug": "fifa-월드컵",
+      "name": "FIFA 월드컵",
+      "rank": 4,
+      "score": 82.3386,
+      "previous_rank": 3
+     },
+     {
+      "id": "974295b2-d38b-4881-a2e0-480126363ecf",
+      "slug": "도쿄-마라톤",
+      "name": "도쿄 마라톤",
+      "rank": 5,
+      "score": 77.4991,
+      "previous_rank": null
+     },
+     {
+      "id": "ced86120-2022-4678-b733-9f3837105ada",
+      "slug": "춘천마라톤",
+      "name": "춘천마라톤",
+      "rank": 6,
+      "score": 75.1589,
+      "previous_rank": 4
+     },
+     {
+      "id": "6e151c6b-4685-4170-8951-fe8f0531f040",
+      "slug": "잉글랜드-프리미어리그",
+      "name": "잉글랜드 프리미어리그",
+      "rank": 7,
+      "score": 68.9954,
+      "previous_rank": 5
+     },
+     {
+      "id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+      "slug": "경주국제마라톤",
+      "name": "경주국제마라톤",
+      "rank": 8,
+      "score": 53.1122,
+      "previous_rank": 7
+     },
+     {
+      "id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+      "slug": "대구마라톤",
+      "name": "대구마라톤",
+      "rank": 9,
+      "score": 51.9893,
+      "previous_rank": 6
+     },
+     {
+      "id": "b9f3f2d0-514e-42f4-aea7-0c54584e1cca",
+      "slug": "코리아-50k",
+      "name": "코리아 50K",
+      "rank": 10,
+      "score": 50.6662,
+      "previous_rank": null
+     },
+     {
+      "id": "cf714898-e009-464e-8dcb-f10530f7153b",
+      "slug": "프로배구-v-리그",
+      "name": "프로배구 (V-리그)",
+      "rank": 11,
+      "score": 49.6025,
+      "previous_rank": 8
+     },
+     {
+      "id": "28363ded-cf98-4083-8f91-cdc62d02adbc",
+      "slug": "kbo",
+      "name": "KBO",
+      "rank": 12,
+      "score": 46.8733,
+      "previous_rank": 9
+     },
+     {
+      "id": "92c10dcd-cae1-4a4a-965e-35e8a5f29c44",
+      "slug": "장수-트레일-레이스-jangsu-trail-race",
+      "name": "장수 트레일 레이스 (Jangsu Trail Race)",
+      "rank": 13,
+      "score": 46.3247,
+      "previous_rank": null
+     },
+     {
+      "id": "646c6f56-a14b-45e0-83de-ad89a4aa4071",
+      "slug": "프로농구-kbl",
+      "name": "프로농구 (KBL)",
+      "rank": 14,
+      "score": 43.2455,
+      "previous_rank": 11
+     },
+     {
+      "id": "de770cce-9ecf-4d6e-a5e7-5948d8a5ca75",
+      "slug": "summer-olympic-games-2",
+      "name": "Summer Olympic Games",
+      "rank": 15,
+      "score": 41.1458,
+      "previous_rank": 13
+     },
+     {
+      "id": "44fabd5a-613e-4c72-a05b-45a79ceb05c3",
+      "slug": "빙그레-그란폰도",
+      "name": "빙그레 그란폰도",
+      "rank": 16,
+      "score": 40.737,
+      "previous_rank": null
+     },
+     {
+      "id": "8cf1b9bf-4e6d-469f-bb06-dbbde51281a1",
+      "slug": "nba-2",
+      "name": "NBA",
+      "rank": 17,
+      "score": 39.1917,
+      "previous_rank": 10
+     },
+     {
+      "id": "a147b234-43dc-4cef-b953-6d26f57097ca",
+      "slug": "올림픽",
+      "name": "올림픽",
+      "rank": 18,
+      "score": 36.8518,
+      "previous_rank": 12
+     },
+     {
+      "id": "d52ea594-4f5b-4fbe-a301-3d66e8710493",
+      "slug": "베를린-마라톤",
+      "name": "베를린 마라톤",
+      "rank": 19,
+      "score": 36.1404,
+      "previous_rank": null
+     },
+     {
+      "id": "345f9c55-5de1-4a89-a483-de6c14e4f109",
+      "slug": "major-league-baseball-mlb",
+      "name": "Major League Baseball (MLB)",
+      "rank": 20,
+      "score": 34.8301,
+      "previous_rank": 14
+     },
+     {
+      "id": "8f2b5f36-b5b9-4a91-8047-7d8bcb77f5e1",
+      "slug": "시카고-마라톤",
+      "name": "시카고 마라톤",
+      "rank": 21,
+      "score": 30.8894,
+      "previous_rank": 221
+     },
+     {
+      "id": "500db2ee-cc23-42a0-b3dc-bfce400ebe40",
+      "slug": "야구",
+      "name": "야구",
+      "rank": 22,
+      "score": 30.8204,
+      "previous_rank": 16
+     },
+     {
+      "id": "c5ebb546-39e8-475b-bc78-413fadb8f216",
+      "slug": "시드니-마라톤",
+      "name": "시드니 마라톤",
+      "rank": 23,
+      "score": 30.2778,
+      "previous_rank": null
+     },
+     {
+      "id": "6f2ee145-58cc-4ae1-872d-3e7da47db68f",
+      "slug": "트랜스-제주-trans-jeju",
+      "name": "트랜스 제주 (Trans Jeju)",
+      "rank": 24,
+      "score": 29.4883,
+      "previous_rank": null
+     },
+     {
+      "id": "a6e2e0e2-35fe-4356-a4ca-39189e976131",
+      "slug": "일본-스즈카-그랑프리",
+      "name": "일본 스즈카 그랑프리",
+      "rank": 25,
+      "score": 28.6396,
+      "previous_rank": 20
+     },
+     {
+      "id": "695256eb-853e-4cf8-a125-b23ab8081cda",
+      "slug": "k리그",
+      "name": "K리그",
+      "rank": 26,
+      "score": 28.1709,
+      "previous_rank": 15
+     },
+     {
+      "id": "b7d307ad-9aa3-4ce8-ae98-f7384d080b2d",
+      "slug": "공룡나라-그란폰도",
+      "name": "공룡나라 그란폰도",
+      "rank": 27,
+      "score": 27.3717,
+      "previous_rank": null
+     },
+     {
+      "id": "5ea6b532-3708-41f2-8bfe-3e42dd7c2895",
+      "slug": "삼척-그란폰도",
+      "name": "삼척 그란폰도",
+      "rank": 28,
+      "score": 26.4268,
+      "previous_rank": null
+     },
+     {
+      "id": "1a01613a-7990-4921-a24b-7f614a8d296b",
+      "slug": "축구",
+      "name": "축구",
+      "rank": 29,
+      "score": 25.5944,
+      "previous_rank": 18
+     },
+     {
+      "id": "2e09f03c-671f-43ac-8340-b0c1bac85d32",
+      "slug": "서울하프마라톤",
+      "name": "서울하프마라톤",
+      "rank": 30,
+      "score": 25.4952,
+      "previous_rank": 26
+     },
+     {
+      "id": "9dd9d98d-b29c-4bb9-9f33-f08daaaa0719",
+      "slug": "장수트레일레이스-spring-jtr-5",
+      "name": "장수트레일레이스 Spring – JTR 5",
+      "rank": 31,
+      "score": 25,
+      "previous_rank": null
+     },
+     {
+      "id": "ac6e0095-c9f9-436c-8e02-a199fbb597a2",
+      "slug": "안동호반-라면-그란폰도",
+      "name": "안동호반 라면 그란폰도",
+      "rank": 32,
+      "score": 25,
+      "previous_rank": null
+     },
+     {
+      "id": "f752b856-f8cc-4024-9923-dcb015f5c11f",
+      "slug": "아시안게임",
+      "name": "아시안게임",
+      "rank": 33,
+      "score": 24.6711,
+      "previous_rank": 19
+     },
+     {
+      "id": "ce26d810-4dd9-4eb9-a2b9-82d60ce2d52e",
+      "slug": "오사카-마라톤",
+      "name": "오사카 마라톤",
+      "rank": 34,
+      "score": 23.8273,
+      "previous_rank": null
+     },
+     {
+      "id": "010e3927-b683-4b9e-9dcb-45ac11f0b689",
+      "slug": "2027-초코런",
+      "name": "2027 초코런",
+      "rank": 35,
+      "score": 23.3804,
+      "previous_rank": 17
+     },
+     {
+      "id": "7816e414-3f07-437c-a855-29756db14641",
+      "slug": "울주-트레일-나인-피크-utnp-ulju-trail-nine-peaks",
+      "name": "울주 트레일 나인 피크 (UTNP - Ulju Trail Nine Peaks)",
+      "rank": 36,
+      "score": 23.3546,
+      "previous_rank": null
+     },
+     {
+      "id": "b7570252-8184-41b8-b6a3-a03d27166a45",
+      "slug": "농구",
+      "name": "농구",
+      "rank": 37,
+      "score": 23.2859,
+      "previous_rank": 21
+     },
+     {
+      "id": "7fba0d9b-cc5b-4bba-b387-08ccc0a6370f",
+      "slug": "부천국제10km로드레이스",
+      "name": "부천국제10km로드레이스",
+      "rank": 38,
+      "score": 21.8207,
+      "previous_rank": 23
+     },
+     {
+      "id": "d6d90b15-cdc5-47eb-b65f-d6101ba56b6e",
+      "slug": "윔블던",
+      "name": "윔블던",
+      "rank": 39,
+      "score": 21.5879,
+      "previous_rank": 22
+     },
+     {
+      "id": "ade290f7-762e-4a9d-bf55-15bd4ef3337e",
+      "slug": "무주-그란폰도",
+      "name": "무주 그란폰도",
+      "rank": 40,
+      "score": 20.6323,
+      "previous_rank": null
+     },
+     {
+      "id": "02c6ba3d-c12f-482f-bd2c-020204fe81ef",
+      "slug": "tour-de-france-2",
+      "name": "Tour de France",
+      "rank": 41,
+      "score": 20.3676,
+      "previous_rank": 28
+     },
+     {
+      "id": "947ea2c8-8a4b-4d68-a2a5-4982179d6fa6",
+      "slug": "스노우-트레일-런-태백-2027",
+      "name": "스노우 트레일 런 태백 2027",
+      "rank": 42,
+      "score": 20.1832,
+      "previous_rank": null
+     },
+     {
+      "id": "39ac4f66-6efd-42bf-a11d-a316d7a23015",
+      "slug": "경주-벚꽃마라톤",
+      "name": "경주 벚꽃마라톤",
+      "rank": 43,
+      "score": 20.0304,
+      "previous_rank": 24
+     },
+     {
+      "id": "cdcb0c57-dc1c-4cd9-affe-055025384856",
+      "slug": "울릉도-국제-트레일러닝-uiit",
+      "name": "울릉도 국제 트레일러닝 UiiT",
+      "rank": 44,
+      "score": 20.0137,
+      "previous_rank": null
+     },
+     {
+      "id": "2ab29ab5-ab63-4d59-bda0-724864344327",
+      "slug": "상하이-마라톤",
+      "name": "상하이 마라톤",
+      "rank": 45,
+      "score": 19.7745,
+      "previous_rank": null
+     },
+     {
+      "id": "bd35aad7-f246-4b50-957b-333909a377bd",
+      "slug": "f1-싱가포르-그랑프리",
+      "name": "F1 싱가포르 그랑프리",
+      "rank": 46,
+      "score": 19.253,
+      "previous_rank": 29
+     },
+     {
+      "id": "239c8908-3e16-4e46-916d-289ee996138b",
+      "slug": "골드코스트-마라톤",
+      "name": "골드코스트 마라톤",
+      "rank": 47,
+      "score": 19.2155,
+      "previous_rank": null
+     },
+     {
+      "id": "718130f8-3ceb-4315-9db1-bf36280f22e7",
+      "slug": "장수트레일레이스-spring-jtr-20",
+      "name": "장수트레일레이스 Spring – JTR 20",
+      "rank": 48,
+      "score": 19.2155,
+      "previous_rank": null
+     },
+     {
+      "id": "3fe2c407-0bbe-4cf2-9552-16077b2476e2",
+      "slug": "2027-서울-관악산-트레일대회",
+      "name": "2027 서울 관악산 트레일대회",
+      "rank": 49,
+      "score": 19,
+      "previous_rank": null
+     },
+     {
+      "id": "c089ccbc-9868-4630-91cb-3584261b1a3a",
+      "slug": "도쿄-마라톤-대회",
+      "name": "도쿄 (마라톤 대회)",
+      "rank": 50,
+      "score": 19,
+      "previous_rank": null
+     }
+    ]
+   },
+   "history": {
+    "weeks": [
+     {
+      "week_start": "2026-10-25",
+      "methodology_version": "4.0"
+     },
+     {
+      "week_start": "2026-11-01",
+      "methodology_version": "4.2"
+     },
+     {
+      "week_start": "2026-11-08",
+      "methodology_version": "4.2"
+     },
+     {
+      "week_start": "2026-11-15",
+      "methodology_version": "4.3"
+     },
+     {
+      "week_start": "2026-11-22",
+      "methodology_version": "4.3"
+     },
+     {
+      "week_start": "2026-11-29",
+      "methodology_version": "4.3"
+     },
+     {
+      "week_start": "2026-12-06",
+      "methodology_version": "7.0"
+     },
+     {
+      "week_start": "2026-12-13",
+      "methodology_version": "7.1"
+     },
+     {
+      "week_start": "2026-12-20",
+      "methodology_version": "7.2"
+     },
+     {
+      "week_start": "2026-12-27",
+      "methodology_version": "7.3"
+     }
+    ],
+    "entities": [
+     {
+      "id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "slug": "서울마라톤",
+      "name": "서울마라톤",
+      "current_rank": 1
+     },
+     {
+      "id": "a6bdb214-4154-47b7-aec4-ded759369b58",
+      "slug": "설악-그란폰도",
+      "name": "설악 그란폰도",
+      "current_rank": 2
+     },
+     {
+      "id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "slug": "jtbc-서울마라톤-마라톤-대회",
+      "name": "JTBC 서울마라톤 (마라톤 대회)",
+      "current_rank": 3
+     },
+     {
+      "id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+      "slug": "fifa-월드컵",
+      "name": "FIFA 월드컵",
+      "current_rank": 4
+     },
+     {
+      "id": "974295b2-d38b-4881-a2e0-480126363ecf",
+      "slug": "도쿄-마라톤",
+      "name": "도쿄 마라톤",
+      "current_rank": 5
+     },
+     {
+      "id": "ced86120-2022-4678-b733-9f3837105ada",
+      "slug": "춘천마라톤",
+      "name": "춘천마라톤",
+      "current_rank": 6
+     },
+     {
+      "id": "6e151c6b-4685-4170-8951-fe8f0531f040",
+      "slug": "잉글랜드-프리미어리그",
+      "name": "잉글랜드 프리미어리그",
+      "current_rank": 7
+     },
+     {
+      "id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+      "slug": "경주국제마라톤",
+      "name": "경주국제마라톤",
+      "current_rank": 8
+     },
+     {
+      "id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+      "slug": "대구마라톤",
+      "name": "대구마라톤",
+      "current_rank": 9
+     },
+     {
+      "id": "b9f3f2d0-514e-42f4-aea7-0c54584e1cca",
+      "slug": "코리아-50k",
+      "name": "코리아 50K",
+      "current_rank": 10
+     },
+     {
+      "id": "cf714898-e009-464e-8dcb-f10530f7153b",
+      "slug": "프로배구-v-리그",
+      "name": "프로배구 (V-리그)",
+      "current_rank": 11
+     },
+     {
+      "id": "28363ded-cf98-4083-8f91-cdc62d02adbc",
+      "slug": "kbo",
+      "name": "KBO",
+      "current_rank": 12
+     },
+     {
+      "id": "646c6f56-a14b-45e0-83de-ad89a4aa4071",
+      "slug": "프로농구-kbl",
+      "name": "프로농구 (KBL)",
+      "current_rank": 14
+     },
+     {
+      "id": "de770cce-9ecf-4d6e-a5e7-5948d8a5ca75",
+      "slug": "summer-olympic-games-2",
+      "name": "Summer Olympic Games",
+      "current_rank": 15
+     },
+     {
+      "id": "8cf1b9bf-4e6d-469f-bb06-dbbde51281a1",
+      "slug": "nba-2",
+      "name": "NBA",
+      "current_rank": 17
+     },
+     {
+      "id": "a147b234-43dc-4cef-b953-6d26f57097ca",
+      "slug": "올림픽",
+      "name": "올림픽",
+      "current_rank": 18
+     },
+     {
+      "id": "695256eb-853e-4cf8-a125-b23ab8081cda",
+      "slug": "k리그",
+      "name": "K리그",
+      "current_rank": 26
+     },
+     {
+      "id": "8f6f0148-8d55-4fba-9117-b0557610614a",
+      "slug": "대구-삼성-라이온즈-파크",
+      "name": "대구 삼성 라이온즈 파크",
+      "current_rank": 267
+     },
+     {
+      "id": "954dcb5e-e23f-4930-b8ab-b7424f8be881",
+      "slug": "mbn-서울마라톤-국민통합런-10km",
+      "name": "MBN 서울마라톤 '국민통합런 10km'",
+      "current_rank": null
+     }
+    ],
+    "points": [
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "rank": 1,
+      "score": 100.5748
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "ced86120-2022-4678-b733-9f3837105ada",
+      "rank": 2,
+      "score": 96.4179
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "28363ded-cf98-4083-8f91-cdc62d02adbc",
+      "rank": 3,
+      "score": 84
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+      "rank": 4,
+      "score": 71.1331
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "rank": 5,
+      "score": 70.2155
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "de770cce-9ecf-4d6e-a5e7-5948d8a5ca75",
+      "rank": 6,
+      "score": 68.588
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+      "rank": 7,
+      "score": 52.4287
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "954dcb5e-e23f-4930-b8ab-b7424f8be881",
+      "rank": 8,
+      "score": 37.8352
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "695256eb-853e-4cf8-a125-b23ab8081cda",
+      "rank": 9,
+      "score": 37.8219
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "8f6f0148-8d55-4fba-9117-b0557610614a",
+      "rank": 10,
+      "score": 37.0524
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+      "rank": 12,
+      "score": 35.9041
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "cf714898-e009-464e-8dcb-f10530f7153b",
+      "rank": 13,
+      "score": 33.7477
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "6e151c6b-4685-4170-8951-fe8f0531f040",
+      "rank": 14,
+      "score": 33.6147
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "8cf1b9bf-4e6d-469f-bb06-dbbde51281a1",
+      "rank": 20,
+      "score": 26.2434
+     },
+     {
+      "week_start": "2026-10-25",
+      "entity_id": "646c6f56-a14b-45e0-83de-ad89a4aa4071",
+      "rank": 32,
+      "score": 19.837
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "rank": 1,
+      "score": 103.2155
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "rank": 2,
+      "score": 98.3059
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "ced86120-2022-4678-b733-9f3837105ada",
+      "rank": 3,
+      "score": 84.709
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+      "rank": 4,
+      "score": 78.4551
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "28363ded-cf98-4083-8f91-cdc62d02adbc",
+      "rank": 5,
+      "score": 62.743
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+      "rank": 6,
+      "score": 58.0978
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "de770cce-9ecf-4d6e-a5e7-5948d8a5ca75",
+      "rank": 7,
+      "score": 58.016
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+      "rank": 8,
+      "score": 41.6464
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "695256eb-853e-4cf8-a125-b23ab8081cda",
+      "rank": 9,
+      "score": 37.0174
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "cf714898-e009-464e-8dcb-f10530f7153b",
+      "rank": 10,
+      "score": 32.2254
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "a147b234-43dc-4cef-b953-6d26f57097ca",
+      "rank": 11,
+      "score": 30.8576
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "646c6f56-a14b-45e0-83de-ad89a4aa4071",
+      "rank": 13,
+      "score": 27.241
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "6e151c6b-4685-4170-8951-fe8f0531f040",
+      "rank": 14,
+      "score": 26.9914
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "8cf1b9bf-4e6d-469f-bb06-dbbde51281a1",
+      "rank": 16,
+      "score": 24.5739
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "8f6f0148-8d55-4fba-9117-b0557610614a",
+      "rank": 19,
+      "score": 22.4672
+     },
+     {
+      "week_start": "2026-11-01",
+      "entity_id": "954dcb5e-e23f-4930-b8ab-b7424f8be881",
+      "rank": 27,
+      "score": 18.9176
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "rank": 1,
+      "score": 95.3724
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "rank": 2,
+      "score": 89.008
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+      "rank": 3,
+      "score": 82.1912
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "ced86120-2022-4678-b733-9f3837105ada",
+      "rank": 4,
+      "score": 81.612
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+      "rank": 5,
+      "score": 59.3756
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "de770cce-9ecf-4d6e-a5e7-5948d8a5ca75",
+      "rank": 6,
+      "score": 59.3463
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "28363ded-cf98-4083-8f91-cdc62d02adbc",
+      "rank": 7,
+      "score": 56.209
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+      "rank": 8,
+      "score": 48.6763
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "cf714898-e009-464e-8dcb-f10530f7153b",
+      "rank": 9,
+      "score": 33.9347
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "a147b234-43dc-4cef-b953-6d26f57097ca",
+      "rank": 10,
+      "score": 33.3573
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "6e151c6b-4685-4170-8951-fe8f0531f040",
+      "rank": 12,
+      "score": 27.33
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "646c6f56-a14b-45e0-83de-ad89a4aa4071",
+      "rank": 13,
+      "score": 27.0298
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "8cf1b9bf-4e6d-469f-bb06-dbbde51281a1",
+      "rank": 15,
+      "score": 25.4785
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "695256eb-853e-4cf8-a125-b23ab8081cda",
+      "rank": 17,
+      "score": 24.6782
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "8f6f0148-8d55-4fba-9117-b0557610614a",
+      "rank": 25,
+      "score": 16.7439
+     },
+     {
+      "week_start": "2026-11-08",
+      "entity_id": "954dcb5e-e23f-4930-b8ab-b7424f8be881",
+      "rank": 40,
+      "score": 12.6117
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+      "rank": 1,
+      "score": 85.5464
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "rank": 2,
+      "score": 83.4504
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "rank": 3,
+      "score": 81.1907
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "ced86120-2022-4678-b733-9f3837105ada",
+      "rank": 4,
+      "score": 76.9185
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+      "rank": 5,
+      "score": 60.1364
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "28363ded-cf98-4083-8f91-cdc62d02adbc",
+      "rank": 6,
+      "score": 52.7229
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+      "rank": 7,
+      "score": 50.6222
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "de770cce-9ecf-4d6e-a5e7-5948d8a5ca75",
+      "rank": 8,
+      "score": 49.8655
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "cf714898-e009-464e-8dcb-f10530f7153b",
+      "rank": 9,
+      "score": 40.5808
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "6e151c6b-4685-4170-8951-fe8f0531f040",
+      "rank": 10,
+      "score": 37.8796
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "a147b234-43dc-4cef-b953-6d26f57097ca",
+      "rank": 11,
+      "score": 37.1483
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "646c6f56-a14b-45e0-83de-ad89a4aa4071",
+      "rank": 12,
+      "score": 36.2596
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "695256eb-853e-4cf8-a125-b23ab8081cda",
+      "rank": 13,
+      "score": 33.831
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "8cf1b9bf-4e6d-469f-bb06-dbbde51281a1",
+      "rank": 14,
+      "score": 31.9396
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "954dcb5e-e23f-4930-b8ab-b7424f8be881",
+      "rank": 55,
+      "score": 9.4588
+     },
+     {
+      "week_start": "2026-11-15",
+      "entity_id": "8f6f0148-8d55-4fba-9117-b0557610614a",
+      "rank": 62,
+      "score": 8.617
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "rank": 1,
+      "score": 99.3475
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+      "rank": 2,
+      "score": 89.7151
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "ced86120-2022-4678-b733-9f3837105ada",
+      "rank": 3,
+      "score": 72.1383
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "rank": 4,
+      "score": 69.1492
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+      "rank": 5,
+      "score": 65.9901
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+      "rank": 6,
+      "score": 56.7669
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "a147b234-43dc-4cef-b953-6d26f57097ca",
+      "rank": 7,
+      "score": 46.7375
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "de770cce-9ecf-4d6e-a5e7-5948d8a5ca75",
+      "rank": 8,
+      "score": 44.7057
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "6e151c6b-4685-4170-8951-fe8f0531f040",
+      "rank": 9,
+      "score": 39.2961
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "28363ded-cf98-4083-8f91-cdc62d02adbc",
+      "rank": 10,
+      "score": 38.8001
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "cf714898-e009-464e-8dcb-f10530f7153b",
+      "rank": 11,
+      "score": 37.8415
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "695256eb-853e-4cf8-a125-b23ab8081cda",
+      "rank": 12,
+      "score": 37.0317
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "646c6f56-a14b-45e0-83de-ad89a4aa4071",
+      "rank": 13,
+      "score": 35.4125
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "8cf1b9bf-4e6d-469f-bb06-dbbde51281a1",
+      "rank": 14,
+      "score": 31.2425
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "954dcb5e-e23f-4930-b8ab-b7424f8be881",
+      "rank": 202,
+      "score": 2.4389
+     },
+     {
+      "week_start": "2026-11-22",
+      "entity_id": "8f6f0148-8d55-4fba-9117-b0557610614a",
+      "rank": 269,
+      "score": 1.3243
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "rank": 1,
+      "score": 93.27
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+      "rank": 2,
+      "score": 87.3435
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "ced86120-2022-4678-b733-9f3837105ada",
+      "rank": 3,
+      "score": 72.6161
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "rank": 4,
+      "score": 69.0189
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+      "rank": 5,
+      "score": 64.0998
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+      "rank": 6,
+      "score": 56.6295
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "de770cce-9ecf-4d6e-a5e7-5948d8a5ca75",
+      "rank": 7,
+      "score": 46.9157
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "6e151c6b-4685-4170-8951-fe8f0531f040",
+      "rank": 8,
+      "score": 45.1807
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "cf714898-e009-464e-8dcb-f10530f7153b",
+      "rank": 9,
+      "score": 42.4744
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "a147b234-43dc-4cef-b953-6d26f57097ca",
+      "rank": 10,
+      "score": 42.439
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "695256eb-853e-4cf8-a125-b23ab8081cda",
+      "rank": 11,
+      "score": 39.596
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "28363ded-cf98-4083-8f91-cdc62d02adbc",
+      "rank": 12,
+      "score": 39.5151
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "646c6f56-a14b-45e0-83de-ad89a4aa4071",
+      "rank": 13,
+      "score": 36.5921
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "8cf1b9bf-4e6d-469f-bb06-dbbde51281a1",
+      "rank": 14,
+      "score": 34.8266
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "954dcb5e-e23f-4930-b8ab-b7424f8be881",
+      "rank": 205,
+      "score": 2.4389
+     },
+     {
+      "week_start": "2026-11-29",
+      "entity_id": "8f6f0148-8d55-4fba-9117-b0557610614a",
+      "rank": 258,
+      "score": 1.7308
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "rank": 1,
+      "score": 105.5367
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+      "rank": 2,
+      "score": 85.1727
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "rank": 3,
+      "score": 77.255
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "ced86120-2022-4678-b733-9f3837105ada",
+      "rank": 4,
+      "score": 74.3423
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+      "rank": 5,
+      "score": 62.7272
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "6e151c6b-4685-4170-8951-fe8f0531f040",
+      "rank": 6,
+      "score": 54.6133
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+      "rank": 7,
+      "score": 54.1966
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "a147b234-43dc-4cef-b953-6d26f57097ca",
+      "rank": 8,
+      "score": 45.8459
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "646c6f56-a14b-45e0-83de-ad89a4aa4071",
+      "rank": 9,
+      "score": 43.9487
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "8cf1b9bf-4e6d-469f-bb06-dbbde51281a1",
+      "rank": 10,
+      "score": 42.3487
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "695256eb-853e-4cf8-a125-b23ab8081cda",
+      "rank": 11,
+      "score": 41.3453
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "cf714898-e009-464e-8dcb-f10530f7153b",
+      "rank": 12,
+      "score": 41.2902
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "28363ded-cf98-4083-8f91-cdc62d02adbc",
+      "rank": 13,
+      "score": 39.0124
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "de770cce-9ecf-4d6e-a5e7-5948d8a5ca75",
+      "rank": 14,
+      "score": 36.4602
+     },
+     {
+      "week_start": "2026-12-06",
+      "entity_id": "954dcb5e-e23f-4930-b8ab-b7424f8be881",
+      "rank": 203,
+      "score": 2.5744
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "rank": 1,
+      "score": 111.2872
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+      "rank": 2,
+      "score": 83.9061
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "rank": 3,
+      "score": 76.904
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "ced86120-2022-4678-b733-9f3837105ada",
+      "rank": 4,
+      "score": 76.8539
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+      "rank": 5,
+      "score": 58.1897
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "6e151c6b-4685-4170-8951-fe8f0531f040",
+      "rank": 6,
+      "score": 58.1216
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+      "rank": 7,
+      "score": 55.3223
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "695256eb-853e-4cf8-a125-b23ab8081cda",
+      "rank": 8,
+      "score": 43.8229
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "8cf1b9bf-4e6d-469f-bb06-dbbde51281a1",
+      "rank": 9,
+      "score": 41.6526
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "cf714898-e009-464e-8dcb-f10530f7153b",
+      "rank": 10,
+      "score": 41.5607
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "646c6f56-a14b-45e0-83de-ad89a4aa4071",
+      "rank": 11,
+      "score": 40.9314
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "de770cce-9ecf-4d6e-a5e7-5948d8a5ca75",
+      "rank": 12,
+      "score": 40.2102
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "a147b234-43dc-4cef-b953-6d26f57097ca",
+      "rank": 13,
+      "score": 38.8273
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "28363ded-cf98-4083-8f91-cdc62d02adbc",
+      "rank": 14,
+      "score": 38.5018
+     },
+     {
+      "week_start": "2026-12-13",
+      "entity_id": "954dcb5e-e23f-4930-b8ab-b7424f8be881",
+      "rank": 204,
+      "score": 2.5744
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "rank": 1,
+      "score": 111.401
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "rank": 2,
+      "score": 82.7535
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+      "rank": 3,
+      "score": 81.361
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "ced86120-2022-4678-b733-9f3837105ada",
+      "rank": 4,
+      "score": 75.7543
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "6e151c6b-4685-4170-8951-fe8f0531f040",
+      "rank": 5,
+      "score": 67.1256
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+      "rank": 6,
+      "score": 55.6315
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+      "rank": 7,
+      "score": 52.3162
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "cf714898-e009-464e-8dcb-f10530f7153b",
+      "rank": 8,
+      "score": 47.9809
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "28363ded-cf98-4083-8f91-cdc62d02adbc",
+      "rank": 9,
+      "score": 45.2137
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "8cf1b9bf-4e6d-469f-bb06-dbbde51281a1",
+      "rank": 10,
+      "score": 45.17
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "646c6f56-a14b-45e0-83de-ad89a4aa4071",
+      "rank": 11,
+      "score": 42.9091
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "a147b234-43dc-4cef-b953-6d26f57097ca",
+      "rank": 12,
+      "score": 42.3891
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "de770cce-9ecf-4d6e-a5e7-5948d8a5ca75",
+      "rank": 13,
+      "score": 38.9047
+     },
+     {
+      "week_start": "2026-12-20",
+      "entity_id": "695256eb-853e-4cf8-a125-b23ab8081cda",
+      "rank": 15,
+      "score": 31.7728
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+      "rank": 1,
+      "score": 109.151
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "a6bdb214-4154-47b7-aec4-ded759369b58",
+      "rank": 2,
+      "score": 85.2185
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+      "rank": 3,
+      "score": 84.5356
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "48703a69-8b13-4e3d-95ef-cfbd87708e78",
+      "rank": 4,
+      "score": 82.3386
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "974295b2-d38b-4881-a2e0-480126363ecf",
+      "rank": 5,
+      "score": 77.4991
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "ced86120-2022-4678-b733-9f3837105ada",
+      "rank": 6,
+      "score": 75.1589
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "6e151c6b-4685-4170-8951-fe8f0531f040",
+      "rank": 7,
+      "score": 68.9954
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+      "rank": 8,
+      "score": 53.1122
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+      "rank": 9,
+      "score": 51.9893
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "b9f3f2d0-514e-42f4-aea7-0c54584e1cca",
+      "rank": 10,
+      "score": 50.6662
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "cf714898-e009-464e-8dcb-f10530f7153b",
+      "rank": 11,
+      "score": 49.6025
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "28363ded-cf98-4083-8f91-cdc62d02adbc",
+      "rank": 12,
+      "score": 46.8733
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "646c6f56-a14b-45e0-83de-ad89a4aa4071",
+      "rank": 14,
+      "score": 43.2455
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "de770cce-9ecf-4d6e-a5e7-5948d8a5ca75",
+      "rank": 15,
+      "score": 41.1458
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "8cf1b9bf-4e6d-469f-bb06-dbbde51281a1",
+      "rank": 17,
+      "score": 39.1917
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "a147b234-43dc-4cef-b953-6d26f57097ca",
+      "rank": 18,
+      "score": 36.8518
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "695256eb-853e-4cf8-a125-b23ab8081cda",
+      "rank": 26,
+      "score": 28.1709
+     },
+     {
+      "week_start": "2026-12-27",
+      "entity_id": "8f6f0148-8d55-4fba-9117-b0557610614a",
+      "rank": 267,
+      "score": 2.708
+     }
+    ]
+   },
+   "questions": {
+    "total": 11,
+    "questions": [
+     {
+      "id": "0490ec47-cf45-4b1e-bc04-ae406d824dd6",
+      "slug": "sports-best-general-5",
+      "text": "국내 마라톤 대회 중에 유명한 거 뭐 있어?",
+      "intent": "best",
+      "status": "active",
+      "weeks_measured": 10,
+      "first_measured_week": "2026-10-25",
+      "rank_score": 100
+     },
+     {
+      "id": "3581945c-6d2d-44fa-a66e-8be9de94098a",
+      "slug": "sports-best-general-4",
+      "text": "국내에서 직관하기 좋은 스포츠 경기 추천해 줘",
+      "intent": "best",
+      "status": "active",
+      "weeks_measured": 10,
+      "first_measured_week": "2026-10-25",
+      "rank_score": 75
+     },
+     {
+      "id": "f045d5a9-d5f5-43bf-9051-96cd949b3477",
+      "slug": "sports-best-general-6",
+      "text": "러닝 초보가 나가기 좋은 10km 대회 추천해 줘",
+      "intent": "best",
+      "status": "active",
+      "weeks_measured": 10,
+      "first_measured_week": "2026-10-25",
+      "rank_score": 50
+     },
+     {
+      "id": "c4591a67-846e-4f9d-b56c-2197616ed8c0",
+      "slug": "sports-best-general-2",
+      "text": "세계에서 가장 큰 스포츠 대회는 뭐야?",
+      "intent": "best",
+      "status": "active",
+      "weeks_measured": 10,
+      "first_measured_week": "2026-10-25",
+      "rank_score": 25
+     },
+     {
+      "id": "6e26e3e3-faa1-430d-b740-d09e804afd39",
+      "slug": "sports-best-general-3",
+      "text": "해외 스포츠 직관 여행으로 가볼 만한 경기 추천해 줘",
+      "intent": "best",
+      "status": "active",
+      "weeks_measured": 10,
+      "first_measured_week": "2026-10-25",
+      "rank_score": 0
+     },
+     {
+      "id": "ab4cdf7a-d0f6-4e5f-8f2e-d073d556e088",
+      "slug": "gran-fondo-cycling-events",
+      "text": "자전거 동호인이 나가기 좋은 그란폰도 대회 뭐 있어?",
+      "intent": null,
+      "status": "active",
+      "weeks_measured": 1,
+      "first_measured_week": "2026-12-27",
+      "rank_score": null
+     },
+     {
+      "id": "2bc0ff0c-b3ee-4bb2-be00-ece9a285c483",
+      "slug": "korean-trail-running-races",
+      "text": "국내 트레일러닝 대회 추천해 줘",
+      "intent": null,
+      "status": "active",
+      "weeks_measured": 1,
+      "first_measured_week": "2026-12-27",
+      "rank_score": null
+     },
+     {
+      "id": "10ad7fee-167e-438a-8083-d146bd30ce04",
+      "slug": "overseas-marathon-races",
+      "text": "해외 마라톤 대회 중에 한 번쯤 뛰어 볼 만한 거 뭐야?",
+      "intent": null,
+      "status": "active",
+      "weeks_measured": 1,
+      "first_measured_week": "2026-12-27",
+      "rank_score": null
+     },
+     {
+      "id": "ab6e0dd2-b8c3-4610-b48b-cf6d42f59b1f",
+      "slug": "biggest-sporting-events-world-ko",
+      "text": "What are the biggest sporting events in the world?",
+      "intent": null,
+      "status": "retired",
+      "weeks_measured": 4,
+      "first_measured_week": "2026-05-17",
+      "rank_score": 100
+     },
+     {
+      "id": "19f35c0d-cad1-4734-8418-136db5b6b7e2",
+      "slug": "sports-competitions-prestigious-ko",
+      "text": "Which sports competitions are most prestigious?",
+      "intent": null,
+      "status": "retired",
+      "weeks_measured": 4,
+      "first_measured_week": "2026-05-17",
+      "rank_score": 37.5
+     },
+     {
+      "id": "48f34b03-d1d8-437e-b742-8b5de32d850b",
+      "slug": "sporting-events-attend-live-ko",
+      "text": "What are the best sporting events to attend live?",
+      "intent": null,
+      "status": "retired",
+      "weeks_measured": 4,
+      "first_measured_week": "2026-05-17",
+      "rank_score": 12.5
+     }
+    ]
+   },
+   "citations": {
+    "week_start": "2026-12-27",
+    "weeks": [
+     "2026-12-27",
+     "2026-12-20",
+     "2026-12-13",
+     "2026-12-06",
+     "2026-11-29",
+     "2026-11-22",
+     "2026-11-15",
+     "2026-11-08",
+     "2026-11-01",
+     "2026-10-25",
+     "2026-09-27",
+     "2026-08-30"
+    ],
+    "answers": [
+     {
+      "model_id": "openai/gpt-6-luna",
+      "asked": 8,
+      "answers": 8,
+      "cited_answers": 8
+     },
+     {
+      "model_id": "serpapi/naver-ai-overview",
+      "asked": 8,
+      "answers": 8,
+      "cited_answers": 8
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "asked": 8,
+      "answers": 8,
+      "cited_answers": 7
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "asked": 8,
+      "answers": 8,
+      "cited_answers": 8
+     },
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "asked": 8,
+      "answers": 8,
+      "cited_answers": 7
+     },
+     {
+      "model_id": "serpapi/naver-ai-mode",
+      "asked": 8,
+      "answers": 8,
+      "cited_answers": 8
+     }
+    ],
+    "domains": [
+     {
+      "domain": "blog.naver.com",
+      "type": "portal",
+      "responses": 21,
+      "questions": 8,
+      "models": 3
+     },
+     {
+      "domain": "runningwikii.com",
+      "type": "other",
+      "responses": 9,
+      "questions": 3,
+      "models": 4
+     },
+     {
+      "domain": "youtube.com",
+      "type": "social",
+      "responses": 6,
+      "questions": 4,
+      "models": 2
+     },
+     {
+      "domain": "namu.wiki",
+      "type": "reference",
+      "responses": 5,
+      "questions": 4,
+      "models": 2
+     },
+     {
+      "domain": "a-ha.io",
+      "type": "community",
+      "responses": 5,
+      "questions": 3,
+      "models": 3
+     },
+     {
+      "domain": "esim.holafly.com",
+      "type": "other",
+      "responses": 4,
+      "questions": 1,
+      "models": 4
+     },
+     {
+      "domain": "genrank.com",
+      "type": "other",
+      "responses": 3,
+      "questions": 3,
+      "models": 1
+     },
+     {
+      "domain": "instagram.com",
+      "type": "social",
+      "responses": 3,
+      "questions": 3,
+      "models": 1
+     },
+     {
+      "domain": "news.nate.com",
+      "type": "portal",
+      "responses": 3,
+      "questions": 3,
+      "models": 1
+     },
+     {
+      "domain": "shoeprize.com",
+      "type": "other",
+      "responses": 3,
+      "questions": 2,
+      "models": 2
+     }
+    ]
+   }
+  },
+  "products-sports-running": {
+   "detail": {
+    "key": "products-sports-running",
+    "name_ko": "러닝화 및 러닝 장비",
+    "level": 3,
+    "questions": 7,
+    "brands": 350,
+    "leaders": [
+     {
+      "id": "eaea5ce1-b0f6-4fd2-9b01-dbaf07fc3729",
+      "slug": "나이키-페가수스-41",
+      "name": "나이키 페가수스 41",
+      "score": 95.2168
+     },
+     {
+      "id": "9fed2056-0186-46ce-859c-f12fdc62ca1b",
+      "slug": "아식스-노바블라스트5",
+      "name": "아식스 노바블라스트5",
+      "score": 94.1357
+     },
+     {
+      "id": "5c0f3cdf-f583-4a25-905f-5f49a5bd92ee",
+      "slug": "나이키-하이브리드-rn",
+      "name": "나이키 하이브리드 RN",
+      "score": 93.8935
+     }
+    ],
+    "ancestors": [
+     {
+      "key": "products",
+      "name_ko": "제품"
+     },
+     {
+      "key": "products-sports",
+      "name_ko": "스포츠 및 아웃도어 장비"
+     }
+    ],
+    "rollup": {
+     "weeks_measured": 11,
+     "latest_week": "2026-12-27",
+     "methodology_version": "7.3"
+    }
+   },
+   "rankings": {
+    "week_start": "2026-12-27",
+    "previous_week": "2026-12-20",
+    "methodology_version": "7.3",
+    "total": 350,
+    "rankings": [
+     {
+      "id": "eaea5ce1-b0f6-4fd2-9b01-dbaf07fc3729",
+      "slug": "나이키-페가수스-41",
+      "name": "나이키 페가수스 41",
+      "rank": 1,
+      "score": 95.2168,
+      "previous_rank": 3
+     },
+     {
+      "id": "9fed2056-0186-46ce-859c-f12fdc62ca1b",
+      "slug": "아식스-노바블라스트5",
+      "name": "아식스 노바블라스트5",
+      "rank": 2,
+      "score": 94.1357,
+      "previous_rank": 1
+     },
+     {
+      "id": "5c0f3cdf-f583-4a25-905f-5f49a5bd92ee",
+      "slug": "나이키-하이브리드-rn",
+      "name": "나이키 하이브리드 RN",
+      "rank": 3,
+      "score": 93.8935,
+      "previous_rank": 2
+     },
+     {
+      "id": "60ff4df4-a733-498a-9309-f0be6268e1de",
+      "slug": "아디다스-아디오스-프로-4",
+      "name": "아디다스 아디오스 프로 4",
+      "rank": 4,
+      "score": 83.8085,
+      "previous_rank": 7
+     },
+     {
+      "id": "646c4311-41be-485c-82a7-747649dcee75",
+      "slug": "asics-novablast-6-2",
+      "name": "ASICS Novablast 6",
+      "rank": 5,
+      "score": 81.344,
+      "previous_rank": 4
+     },
+     {
+      "id": "8d7698e4-dee2-40f3-88a1-6c6d52d68bd8",
+      "slug": "adidas-adizero-evo-sl-2",
+      "name": "Adidas Adizero Evo SL",
+      "rank": 6,
+      "score": 66.7552,
+      "previous_rank": 5
+     },
+     {
+      "id": "5e07149b-0f48-4248-99ed-fd0264c5fd73",
+      "slug": "뉴발란스-1080-v15",
+      "name": "뉴발란스 1080 v15",
+      "rank": 7,
+      "score": 63.3445,
+      "previous_rank": 6
+     },
+     {
+      "id": "e3d0542f-5ab9-4bc1-af9c-a1c9d489bfc9",
+      "slug": "나이키-페가수스42",
+      "name": "나이키 페가수스42",
+      "rank": 8,
+      "score": 61.0567,
+      "previous_rank": 8
+     },
+     {
+      "id": "2bce50f2-eebe-401b-a055-895d9fc3be55",
+      "slug": "nike-alphafly-3-2",
+      "name": "Nike Alphafly 3",
+      "rank": 9,
+      "score": 59.5709,
+      "previous_rank": 11
+     },
+     {
+      "id": "a2fefe46-9c73-4fc1-a10c-755b8ee6cbfd",
+      "slug": "호카-본디-9",
+      "name": "호카 본디 9",
+      "rank": 10,
+      "score": 56.9622,
+      "previous_rank": 10
+     },
+     {
+      "id": "203bb721-44f4-4e67-b4c4-b5b454318df6",
+      "slug": "아디다스-아디제로-드롭셋-프로",
+      "name": "아디다스 아디제로 드롭셋 프로",
+      "rank": 11,
+      "score": 51.0056,
+      "previous_rank": 9
+     },
+     {
+      "id": "b8ae5ea3-f749-41a0-b6cd-08c280588734",
+      "slug": "아식스-노바블라스트-시리즈",
+      "name": "아식스 노바블라스트 시리즈",
+      "rank": 12,
+      "score": 47.655,
+      "previous_rank": 14
+     },
+     {
+      "id": "114ae82d-632b-4297-aeea-93cd5b774b1a",
+      "slug": "아식스-젤-님버스-28",
+      "name": "아식스 젤 님버스 28",
+      "rank": 13,
+      "score": 44.4988,
+      "previous_rank": 15
+     },
+     {
+      "id": "188e8b5a-ebe1-4c34-bde1-a7001626333b",
+      "slug": "나이키-페가수스-시리즈",
+      "name": "나이키 페가수스 시리즈",
+      "rank": 14,
+      "score": 44.2447,
+      "previous_rank": 12
+     },
+     {
+      "id": "8f947a09-00a0-460e-af61-d63d6ae103e3",
+      "slug": "리복-나노-x5",
+      "name": "리복 나노 X5",
+      "rank": 15,
+      "score": 41.6719,
+      "previous_rank": 13
+     },
+     {
+      "id": "26ec700c-a9f2-4c52-95e9-09bc63eb8183",
+      "slug": "asics-metaspeed-sky-tokyo",
+      "name": "ASICS Metaspeed Sky Tokyo",
+      "rank": 16,
+      "score": 36.9372,
+      "previous_rank": 16
+     },
+     {
+      "id": "e9506273-bc52-4778-b549-c64011db8f75",
+      "slug": "살로몬-러닝-벨트-백-마라톤-펄스-블랙-남녀공용",
+      "name": "살로몬 러닝 벨트 백 마라톤 펄스 블랙 남녀공용",
+      "rank": 17,
+      "score": 32.5586,
+      "previous_rank": 17
+     },
+     {
+      "id": "2e0ba51b-4cdd-4507-aa95-a2fc3571b881",
+      "slug": "나이키-레볼루션-시리즈-8",
+      "name": "나이키 레볼루션 시리즈 8",
+      "rank": 18,
+      "score": 30.3324,
+      "previous_rank": 22
+     },
+     {
+      "id": "b1749576-5773-4380-a8fb-d1f6cd0e68b9",
+      "slug": "아식스-젤-님버스",
+      "name": "아식스 젤 님버스",
+      "rank": 19,
+      "score": 28.3507,
+      "previous_rank": 26
+     },
+     {
+      "id": "c80e843b-cb13-462a-8145-18f8bdefcce5",
+      "slug": "hoka-clifton-10-2",
+      "name": "Hoka Clifton 10",
+      "rank": 20,
+      "score": 27.6874,
+      "previous_rank": 24
+     },
+     {
+      "id": "540e4424-ea43-4bef-b6d0-1028dab5e8c1",
+      "slug": "new-balance-fresh-foam-x-1080-시리즈",
+      "name": "New Balance Fresh Foam X 1080 시리즈",
+      "rank": 21,
+      "score": 27.0284,
+      "previous_rank": 23
+     },
+     {
+      "id": "76cde348-8eff-4c4c-accc-6bb6eb732b7c",
+      "slug": "나이키-줌x-베이퍼플라이-4",
+      "name": "나이키 줌X 베이퍼플라이 4",
+      "rank": 22,
+      "score": 26.9324,
+      "previous_rank": 20
+     },
+     {
+      "id": "c93aa6e1-8e4a-4092-bebb-15fb0c766b12",
+      "slug": "아디다스-듀라모-sl-2",
+      "name": "아디다스 듀라모 SL 2",
+      "rank": 23,
+      "score": 26.3324,
+      "previous_rank": 18
+     },
+     {
+      "id": "b40e369a-8129-48f5-8b88-e3fee1bce742",
+      "slug": "얼게이트-와이드-플립벨트",
+      "name": "얼게이트 와이드 플립벨트",
+      "rank": 24,
+      "score": 24.7965,
+      "previous_rank": 25
+     },
+     {
+      "id": "8769ce11-8b58-489d-a5ce-c6a7addc9c4c",
+      "slug": "나이키-보메로-플러스",
+      "name": "나이키 보메로 플러스",
+      "rank": 25,
+      "score": 24.4886,
+      "previous_rank": 19
+     },
+     {
+      "id": "f74a32f0-68e9-404c-a5d3-92aa9a65b13c",
+      "slug": "플립벨트-클래식",
+      "name": "플립벨트 클래식",
+      "rank": 26,
+      "score": 24.4869,
+      "previous_rank": 21
+     },
+     {
+      "id": "d09a3db4-ddff-466f-a515-7f0c71cbc066",
+      "slug": "씨로이-초경량-방수-러닝벨트",
+      "name": "씨로이 초경량 방수 러닝벨트",
+      "rank": 27,
+      "score": 22.8927,
+      "previous_rank": 31
+     },
+     {
+      "id": "b13b6240-91dd-4ed7-8703-f76998f14c1f",
+      "slug": "호카-클리프톤",
+      "name": "호카 클리프톤",
+      "rank": 28,
+      "score": 22.0956,
+      "previous_rank": 28
+     },
+     {
+      "id": "c4238181-f6d7-4ca4-bfed-318ae705e3c1",
+      "slug": "hoka-bondi",
+      "name": "HOKA Bondi",
+      "rank": 29,
+      "score": 21.1066,
+      "previous_rank": 27
+     },
+     {
+      "id": "7eef2e7d-497b-4495-a648-57c9471ebffb",
+      "slug": "saucony-endorphin-pro-5",
+      "name": "Saucony Endorphin Pro 5",
+      "rank": 30,
+      "score": 18.6554,
+      "previous_rank": 41
+     },
+     {
+      "id": "872f2e64-1b3b-4358-8135-1f707a001789",
+      "slug": "나이키-슬림-웨이스트백",
+      "name": "나이키 슬림 웨이스트백",
+      "rank": 31,
+      "score": 18.3433,
+      "previous_rank": 30
+     },
+     {
+      "id": "b07c0a6f-4e68-4afc-aef5-75caef8c931a",
+      "slug": "뉴발란스-프레시폼-1080-시리즈",
+      "name": "뉴발란스 프레시폼 1080 시리즈",
+      "rank": 32,
+      "score": 16.6904,
+      "previous_rank": 47
+     },
+     {
+      "id": "8c806686-3269-4fca-b43e-9f5384e72a78",
+      "slug": "호카-클리프톤-11",
+      "name": "호카 클리프톤 11",
+      "rank": 33,
+      "score": 16.5081,
+      "previous_rank": 49
+     },
+     {
+      "id": "e098f4ab-b724-4655-80db-4c086db110d3",
+      "slug": "아식스-젤-카야노-시리즈",
+      "name": "아식스 젤 카야노 시리즈",
+      "rank": 34,
+      "score": 16.2779,
+      "previous_rank": 46
+     },
+     {
+      "id": "41fe5d88-904a-43bb-988f-73ea6d5a5223",
+      "slug": "nike-vomero-18",
+      "name": "Nike Vomero 18",
+      "rank": 35,
+      "score": 16.2616,
+      "previous_rank": 29
+     },
+     {
+      "id": "4a745831-6fd1-45f8-b3b6-676d29508963",
+      "slug": "밸롭-썬더r2",
+      "name": "밸롭 썬더R2",
+      "rank": 36,
+      "score": 16.0582,
+      "previous_rank": 40
+     },
+     {
+      "id": "89df53b2-6c06-474e-8600-579ec4a2c385",
+      "slug": "데카트론-킵런-러닝-벨트",
+      "name": "데카트론 킵런 러닝 벨트",
+      "rank": 37,
+      "score": 13.495,
+      "previous_rank": 69
+     },
+     {
+      "id": "948c97b0-9c5e-4033-9ff9-1e8ee7ffdf0a",
+      "slug": "adidas-duramo-speed-2-2",
+      "name": "Adidas Duramo Speed 2",
+      "rank": 38,
+      "score": 13.4709,
+      "previous_rank": 88
+     },
+     {
+      "id": "0351141b-5c22-41ca-9e4a-d927c215ea56",
+      "slug": "asics-metaspeed-sky-paris",
+      "name": "ASICS Metaspeed Sky Paris",
+      "rank": 39,
+      "score": 13.4267,
+      "previous_rank": 68
+     },
+     {
+      "id": "5cbc4cff-714f-4152-93f2-ce12418fad90",
+      "slug": "adidas-galaxy-8",
+      "name": "Adidas Galaxy 8",
+      "rank": 40,
+      "score": 13.2227,
+      "previous_rank": 48
+     },
+     {
+      "id": "00416ef8-4ddb-4b05-953f-f34144efad8e",
+      "slug": "카노-다이얼-러닝화",
+      "name": "카노 다이얼 러닝화",
+      "rank": 41,
+      "score": 13.151,
+      "previous_rank": 34
+     },
+     {
+      "id": "1205cf91-bb89-4d36-b89d-1f79fe4f1f65",
+      "slug": "아식스-젤-카야노-32",
+      "name": "아식스 젤 카야노 32",
+      "rank": 42,
+      "score": 12.9488,
+      "previous_rank": 56
+     },
+     {
+      "id": "38cae34c-0810-4b81-b9fc-08c70c8eea70",
+      "slug": "adidas-adizero-sl",
+      "name": "Adidas Adizero SL",
+      "rank": 43,
+      "score": 12.8496,
+      "previous_rank": 52
+     },
+     {
+      "id": "6bf758e3-f4d3-490d-b647-e97d40235a6f",
+      "slug": "나이키-윈플로",
+      "name": "나이키 윈플로",
+      "rank": 44,
+      "score": 12.6039,
+      "previous_rank": 58
+     },
+     {
+      "id": "81ac4973-affc-4f06-8809-2b7a0ba275c1",
+      "slug": "슈퍼노바-라이즈",
+      "name": "슈퍼노바 라이즈",
+      "rank": 45,
+      "score": 12.5705,
+      "previous_rank": 32
+     },
+     {
+      "id": "47e0d260-aa89-4f46-911f-a7815a7a2df9",
+      "slug": "아식스-gel-cumulus-28",
+      "name": "아식스 GEL-CUMULUS 28",
+      "rank": 46,
+      "score": 12.5,
+      "previous_rank": 50
+     },
+     {
+      "id": "b0b3e579-653f-429a-81cd-2dc7f88e81d4",
+      "slug": "아디다스-아디오스-프로-5",
+      "name": "아디다스 아디오스 프로 5",
+      "rank": 47,
+      "score": 12.5,
+      "previous_rank": 51
+     },
+     {
+      "id": "1a826522-3ae6-4e2b-8bf7-b46922a262b2",
+      "slug": "아식스-젤-카야노",
+      "name": "아식스 젤 카야노",
+      "rank": 48,
+      "score": 12.2601,
+      "previous_rank": 83
+     },
+     {
+      "id": "cbf2850c-6849-4662-ad8f-806f2e800100",
+      "slug": "hoka-clifton-9-2",
+      "name": "HOKA Clifton 9",
+      "rank": 49,
+      "score": 11.3594,
+      "previous_rank": 79
+     },
+     {
+      "id": "9431d7b6-5881-4273-acd2-3cafa7109b8d",
+      "slug": "아디다스-드롭셋-4",
+      "name": "아디다스 드롭셋 4",
+      "rank": 50,
+      "score": 11.2713,
+      "previous_rank": 110
+     }
+    ]
+   },
+   "matrix": {
+    "window": {
+     "from_week": "2026-12-06",
+     "to_week": "2026-12-27"
+    },
+    "surfaces": [
+     {
+      "model_id": "openai/gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "role": "scored",
+      "weight": 25
+     },
+     {
+      "model_id": "serpapi/naver-ai-overview",
+      "name": "Naver AI Briefing",
+      "role": "scored",
+      "weight": 23
+     },
+     {
+      "model_id": "anthropic/claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "role": "scored",
+      "weight": 19
+     },
+     {
+      "model_id": "google/gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "role": "scored",
+      "weight": 16
+     },
+     {
+      "model_id": "serpapi/google-ai-overview",
+      "name": "Google AI Overviews",
+      "role": "scored",
+      "weight": 9
+     },
+     {
+      "model_id": "serpapi/naver-ai-mode",
+      "name": "Naver AI Tab",
+      "role": "scored",
+      "weight": 8
+     }
+    ],
+    "rows": [
+     {
+      "id": "eaea5ce1-b0f6-4fd2-9b01-dbaf07fc3729",
+      "slug": "나이키-페가수스-41",
+      "name": "나이키 페가수스 41",
+      "rank": 1,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 31
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 6
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 10
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 5
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 9
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 0
+       }
+      ]
+     },
+     {
+      "id": "9fed2056-0186-46ce-859c-f12fdc62ca1b",
+      "slug": "아식스-노바블라스트5",
+      "name": "아식스 노바블라스트5",
+      "rank": 2,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 32
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 0
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 7
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 9
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 5
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 9
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 2
+       }
+      ]
+     },
+     {
+      "id": "5c0f3cdf-f583-4a25-905f-5f49a5bd92ee",
+      "slug": "나이키-하이브리드-rn",
+      "name": "나이키 하이브리드 RN",
+      "rank": 3,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 12
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 2
+       }
+      ]
+     },
+     {
+      "id": "60ff4df4-a733-498a-9309-f0be6268e1de",
+      "slug": "아디다스-아디오스-프로-4",
+      "name": "아디다스 아디오스 프로 4",
+      "rank": 4,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 26
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 6
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 4
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 6
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 4
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 4
+       }
+      ]
+     },
+     {
+      "id": "646c4311-41be-485c-82a7-747649dcee75",
+      "slug": "asics-novablast-6-2",
+      "name": "ASICS Novablast 6",
+      "rank": 5,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 20
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 7
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 6
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 3
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 0
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 3
+       }
+      ]
+     },
+     {
+      "id": "8d7698e4-dee2-40f3-88a1-6c6d52d68bd8",
+      "slug": "adidas-adizero-evo-sl-2",
+      "name": "Adidas Adizero Evo SL",
+      "rank": 6,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 21
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 4
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 5
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 6
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 4
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 0
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 2
+       }
+      ]
+     },
+     {
+      "id": "5e07149b-0f48-4248-99ed-fd0264c5fd73",
+      "slug": "뉴발란스-1080-v15",
+      "name": "뉴발란스 1080 v15",
+      "rank": 7,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 18
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 5
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 9
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 0
+       }
+      ]
+     },
+     {
+      "id": "e3d0542f-5ab9-4bc1-af9c-a1c9d489bfc9",
+      "slug": "나이키-페가수스42",
+      "name": "나이키 페가수스42",
+      "rank": 8,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 16
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 6
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 6
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 0
+       }
+      ]
+     },
+     {
+      "id": "2bce50f2-eebe-401b-a055-895d9fc3be55",
+      "slug": "nike-alphafly-3-2",
+      "name": "Nike Alphafly 3",
+      "rank": 9,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 17
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 6
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 4
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 0
+       }
+      ]
+     },
+     {
+      "id": "a2fefe46-9c73-4fc1-a10c-755b8ee6cbfd",
+      "slug": "호카-본디-9",
+      "name": "호카 본디 9",
+      "rank": 10,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 17
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 6
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 0
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 5
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 3
+       }
+      ]
+     },
+     {
+      "id": "203bb721-44f4-4e67-b4c4-b5b454318df6",
+      "slug": "아디다스-아디제로-드롭셋-프로",
+      "name": "아디다스 아디제로 드롭셋 프로",
+      "rank": 11,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 7
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 0
+       }
+      ]
+     },
+     {
+      "id": "b8ae5ea3-f749-41a0-b6cd-08c280588734",
+      "slug": "아식스-노바블라스트-시리즈",
+      "name": "아식스 노바블라스트 시리즈",
+      "rank": 12,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 13
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 9
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 0
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 0
+       }
+      ]
+     },
+     {
+      "id": "114ae82d-632b-4297-aeea-93cd5b774b1a",
+      "slug": "아식스-젤-님버스-28",
+      "name": "아식스 젤 님버스 28",
+      "rank": 13,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 10
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 4
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 0
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 4
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 0
+       }
+      ]
+     },
+     {
+      "id": "188e8b5a-ebe1-4c34-bde1-a7001626333b",
+      "slug": "나이키-페가수스-시리즈",
+      "name": "나이키 페가수스 시리즈",
+      "rank": 14,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 13
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 0
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 10
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 0
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 0
+       }
+      ]
+     },
+     {
+      "id": "8f947a09-00a0-460e-af61-d63d6ae103e3",
+      "slug": "리복-나노-x5",
+      "name": "리복 나노 X5",
+      "rank": 15,
+      "pinned": false,
+      "total": {
+       "trials": 156,
+       "mentions": 6
+      },
+      "cells": [
+       {
+        "model_id": "openai/gpt-6-luna",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "serpapi/naver-ai-overview",
+        "trials": 26,
+        "mentions": 1
+       },
+       {
+        "model_id": "anthropic/claude-haiku-5.5",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "google/gemini-3.5-flash-lite",
+        "trials": 26,
+        "mentions": 2
+       },
+       {
+        "model_id": "serpapi/google-ai-overview",
+        "trials": 26,
+        "mentions": 0
+       },
+       {
+        "model_id": "serpapi/naver-ai-mode",
+        "trials": 26,
+        "mentions": 0
+       }
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "total": 8,
+    "questions": [
+     {
+      "id": "c3b7e742-3411-4434-9550-600351691d79",
+      "slug": "running-shoes-beginners-ko",
+      "text": "러닝 입문자에게 좋은 러닝화는?",
+      "intent": null,
+      "status": "active",
+      "weeks_measured": 13,
+      "first_measured_week": "2026-07-05",
+      "rank_score": 90
+     },
+     {
+      "id": "b67fe58d-2820-4017-a312-10a6cae7dad3",
+      "slug": "sports-running-best-general",
+      "text": "요즘 많이 신는 러닝화 추천해 줘",
+      "intent": "best",
+      "status": "active",
+      "weeks_measured": 10,
+      "first_measured_week": "2026-10-25",
+      "rank_score": 60
+     },
+     {
+      "id": "43b19b52-8594-40b1-a2a8-c362944a5d36",
+      "slug": "running-shoes-offer-value-money-ko",
+      "text": "가성비 좋은 러닝화는?",
+      "intent": null,
+      "status": "active",
+      "weeks_measured": 13,
+      "first_measured_week": "2026-07-05",
+      "rank_score": 50
+     },
+     {
+      "id": "9113ee86-a18b-4044-8ab6-f3a7b15e877c",
+      "slug": "sports-running-best-general-3",
+      "text": "무릎 부담 적은 쿠션 러닝화 추천해 줘",
+      "intent": "best",
+      "status": "active",
+      "weeks_measured": 10,
+      "first_measured_week": "2026-10-25",
+      "rank_score": 40
+     },
+     {
+      "id": "1936abdd-97b0-431b-ae56-998308a155e2",
+      "slug": "sports-running-best-general-2",
+      "text": "마라톤 대회용 카본 러닝화 추천해 줘",
+      "intent": "best",
+      "status": "active",
+      "weeks_measured": 10,
+      "first_measured_week": "2026-10-25",
+      "rank_score": 20
+     },
+     {
+      "id": "6f0fee5b-fd33-45c5-8e06-878982bbe8f0",
+      "slug": "sports-running-best-general-4",
+      "text": "러닝할 때 쓰기 좋은 러닝 벨트 추천해 줘",
+      "intent": "best",
+      "status": "active",
+      "weeks_measured": 10,
+      "first_measured_week": "2026-10-25",
+      "rank_score": 0
+     },
+     {
+      "id": "4ccf0ffe-5c63-4613-ab6a-dc44d0e5785b",
+      "slug": "proposal-ko-4f8bf187",
+      "text": "러닝과 근력 운동을 같이 하는 하이브리드 트레이닝용 운동화 추천해 줘",
+      "intent": "best",
+      "status": "active",
+      "weeks_measured": 2,
+      "first_measured_week": "2026-12-20",
+      "rank_score": null
+     },
+     {
+      "id": "c6f3f9a8-4622-4daf-9245-b19ab0a681ad",
+      "slug": "running-shoes-ko",
+      "text": "가장 좋은 러닝화는 무엇인가요?",
+      "intent": null,
+      "status": "retired",
+      "weeks_measured": 3,
+      "first_measured_week": "2026-07-05",
+      "rank_score": 50
+     }
+    ]
+   }
+  }
+ },
+ "questions": {
+  "marathon": {
+   "question": {
+    "slug": "sports-best-general-5",
+    "text": "국내 마라톤 대회 중에 유명한 거 뭐 있어?",
+    "categories": [
+     "events-sports"
+    ]
+   },
+   "week_start": "2026-12-27",
+   "methodology_version": "7.3",
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "provider": "Anthropic",
+     "weight": 0.19
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "provider": "Google",
+     "weight": 0.16
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "provider": "OpenAI",
+     "weight": 0.25
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "provider": "Google",
+     "weight": 0.09
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "name": "Naver AI Tab",
+     "provider": "Naver",
+     "weight": 0.08
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "name": "Naver AI Briefing",
+     "provider": "Naver",
+     "weight": 0.23
+    }
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "status": "ok",
+     "route": "direct",
+     "measured_at": "2026-12-26T15:14:12.434+00:00",
+     "entities": [
+      {
+       "id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+       "slug": "서울마라톤",
+       "name": "서울마라톤",
+       "rank": 1,
+       "role": "answer"
+      },
+      {
+       "id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+       "slug": "jtbc-서울마라톤-마라톤-대회",
+       "name": "JTBC 서울마라톤 (마라톤 대회)",
+       "rank": 2,
+       "role": "answer"
+      },
+      {
+       "id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+       "slug": "대구마라톤",
+       "name": "대구마라톤",
+       "rank": 3,
+       "role": "answer"
+      },
+      {
+       "id": "ced86120-2022-4678-b733-9f3837105ada",
+       "slug": "춘천마라톤",
+       "name": "춘천마라톤",
+       "rank": 4,
+       "role": "answer"
+      },
+      {
+       "id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+       "slug": "경주국제마라톤",
+       "name": "경주국제마라톤",
+       "rank": 5,
+       "role": "answer"
+      },
+      {
+       "id": "39ac4f66-6efd-42bf-a11d-a316d7a23015",
+       "slug": "경주-벚꽃마라톤",
+       "name": "경주 벚꽃마라톤",
+       "rank": 6,
+       "role": "answer"
+      },
+      {
+       "id": "a4e10026-673f-4af4-9271-dd90c119c68f",
+       "slug": "손기정-평화마라톤",
+       "name": "손기정 평화마라톤",
+       "rank": 7,
+       "role": "answer"
+      },
+      {
+       "id": "144ccf38-59fe-4bdb-9575-26bfd65bb026",
+       "slug": "부산-마라톤",
+       "name": "부산 마라톤",
+       "rank": 8,
+       "role": "answer"
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://mobislive.com/searchview?momoid=3&type=undefined&search=%EC%9D%B8%EB%8F%84&page=1&category=ALL&period=0&id=2639",
+       "domain": "mobislive.com",
+       "title": "극한84 속 이색 마라톤 코스는 어디? 2026년 국내외 주요 마라톤 대회 일정 총정리",
+       "type": "other"
+      },
+      {
+       "url": "https://runningwikii.com/entry/korea-popular-marathon-ranking/",
+       "domain": "runningwikii.com",
+       "title": "국내 인기 마라톤 대회 총정리",
+       "type": "other"
+      },
+      {
+       "url": "https://digitalchosun.dizzo.com/site/data/html_dir/2026/02/23/2026022380167.html",
+       "domain": "digitalchosun.dizzo.com",
+       "title": "\"달리기는 이제 라이프스타일이다\"...2026 국내 마라톤 대회 일정 총정리-디지틀조선일보(디조닷컴 dizzo.com)",
+       "type": "other"
+      },
+      {
+       "url": "https://issuebe.com/2026-%EB%A7%88%EB%9D%BC%ED%86%A4-%EB%8C%80%ED%9A%8C-%EC%9D%BC%EC%A0%95/",
+       "domain": "issuebe.com",
+       "title": "2026 마라톤 대회 일정",
+       "type": "other"
+      }
+     ],
+     "response_excerpt": "국내에서 대표적인 마라톤 대회는 대략 아래와 같습니다. 일정은 2026년 기준으로 발표된 자료라 바뀔 수 있으니 접수 전에 공식 안내를 확인하시는 게 좋아요.\n\n**1. 서울마라톤 (동아마라톤)**\n동아일보가 주최하며 1931년부터 시작된 국내 최고의 역사를 자랑하는 유서 깊은 대회입니다. 국내에서 유일하게 세계육상연맹의 최고 등급인 플래티넘 라벨을 받았어요. 2026년에는 3월 15일에 열렸습니다.\n\n**2. JTBC 서울마라톤**\n상암에서 잠실까지 서울을 횡단하는 코스로 한강 다리를 여러 개 건너는 게 특징이에요. 가을에 열리며, 2026년 대회는 11월 1일로 안내되어 있습니다. 젊은 참가자가 많고, 참가 신청이 추첨제로 바뀌면서 경쟁이 치열해졌다고 합니다.\n\n**3. 대구마라톤**\n2026년 대회에서 총 4만 1254명이 참가해 국내 최대 규모를 기록했다고 합니다. 2월에 열리며, 서울마라톤을 참가 규모에서 앞질렀다는 평가도 있어요.\n\n**4. 춘천마라톤**\n가을(10월)에 열리는 대표 대회로, 국내외 최정상급 엘리트 선수들과 수만 명의 러너 대회 중 하나로 꼽힙니다. 한 자료에서는 참가비가 저렴하고 자연경관이 뛰어나다고 소개하고 있어요.\n\n**5. 경주국제마라톤**\n역사 도시 경주를 달리는 가을 대표 대회입니다. 최근에는 1만 2000명이라는 최대 참가자 기록을 세웠다고 해요.\n\n**6. 경주벚꽃마라톤**\n벚꽃이 흩날리는 코스로 유명해서 접수 시작과 동시에 마감되는 일명 '광클' 대회로 불립니다.\n\n**7. 손기정 평화 마라톤 / 부산마라톤**\n손기정 평화 마라톤은 11월 중순 잠실·강남 일대에서 열리며, 부산마라톤은 해운대와 광안대교 일대를 달리는 봄 대회입니다.\n\n참고로 자료마다 일정이나 참가 인원 수치가 조금씩 다르니, 실제 신청 전에는 각 대회 공식 홈페이지에서 확인하시길 권해요. 풀코스는 대회에 따라 기록 증명이 필요한 경우도 있습니다."
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "status": "ok",
+     "route": "openrouter",
+     "measured_at": "2026-12-26T15:14:06.085+00:00",
+     "entities": [
+      {
+       "id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+       "slug": "서울마라톤",
+       "name": "서울마라톤",
+       "rank": 1,
+       "role": "answer"
+      },
+      {
+       "id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+       "slug": "jtbc-서울마라톤-마라톤-대회",
+       "name": "JTBC 서울마라톤 (마라톤 대회)",
+       "rank": 2,
+       "role": "answer"
+      },
+      {
+       "id": "ced86120-2022-4678-b733-9f3837105ada",
+       "slug": "춘천마라톤",
+       "name": "춘천마라톤",
+       "rank": 3,
+       "role": "answer"
+      },
+      {
+       "id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+       "slug": "대구마라톤",
+       "name": "대구마라톤",
+       "rank": 4,
+       "role": "answer"
+      },
+      {
+       "id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+       "slug": "경주국제마라톤",
+       "name": "경주국제마라톤",
+       "rank": 5,
+       "role": "answer"
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://runningwikii.com/entry/korea-popular-marathon-ranking/",
+       "domain": "runningwikii.com",
+       "title": "runningwikii.com",
+       "type": "other"
+      },
+      {
+       "url": "https://namu.wiki/w/%EC%84%9C%EC%9A%B8%20%EB%A7%88%EB%9D%BC%ED%86%A4",
+       "domain": "namu.wiki",
+       "title": "namu.wiki",
+       "type": "reference"
+      },
+      {
+       "url": "https://www.a-ha.io/questions/4325505f6831593aad71233bb42cbff8",
+       "domain": "a-ha.io",
+       "title": "a-ha.io",
+       "type": "community"
+      },
+      {
+       "url": "https://www.shoeprize.com/culture/6917",
+       "domain": "shoeprize.com",
+       "title": "shoeprize.com",
+       "type": "other"
+      }
+     ],
+     "response_excerpt": "국내에서 가장 유명하고 규모가 큰 대표적인 마라톤 대회들은 보통 **봄과 가을** 시즌에 집중되어 있습니다. 러너들 사이에서 인기가 높고 공신력 있는 주요 대회들을 정리해 드릴게요.\n\n---\n\n### 1. 서울마라톤 (구 서울국제마라톤 / 동아마라톤) — **3월**\n* **특징:** 국내에서 가장 오래된 역사와 최고 권위를 자랑하는 메이저 대회입니다. 세계육상연맹(WA)에서 인증한 국내 유일의 최고 등급인 **'플래티넘 라벨(Platinum Label)'** 대회의 위상을 가지고 있습니다. \n* **코스:** 광화문광장에서 출발해 서울 도심을 가로질러 잠실종합운동장으로 들어오는 코스로 구성되어 있습니다. 풀코스 외에 10km 코스도 함께 운영됩니다.\n\n### 2. JTBC 서울 마라톤 — **11월**\n* **특징:** 중앙일보와 JTBC가 주최하는 가을철의 대표적인 도심 마라톤 대회입니다. 젊은 러너들의 참여율이 매우 높고, 축제 같은 활기찬 분위기로 인기가 뜨겁습니다.\n* **코스:** 상암월드컵공원을 출발해 서울의 주요 명소와 다리를 건너 잠실로 향하는 코스입니다.\n\n### 3. 춘천마라톤 — **10월**\n* **특징:** 조선일보가 주최하며, 서울마라톤·JTBC와 더불어 국내 대표 메이저 대회로 꼽힙니다. **'낭만 마라톤'**이라는 별칭이 있을 정도로 아름다운 가을 단풍과 의암호의 호수 풍경을 만끽하며 달릴 수 있어 풀코스 도전자들에게 로망 같은 대회입니다.\n\n### 4. 대구국제마라톤 — **3월~4월 경**\n* **특징:** 세계육상연맹 골드라벨을 연속 인증받은 국제 규모의 대형 대회입니다. 최근 몇 년간 엄청난 규모의 참가자와 막대한 상금 스케일로 국내 최대 규모 대회 중 하나로 급부상했습니다.\n\n### 5. 경주국제마라톤 — **10월**\n* **특징:** 역사와 문화의 도시 경주에서 가을에 개최되는 대회입니다. 첨성대, 대릉원 등 유서 깊은 유적지 주변을 달리며 특별한 풍경을 즐길 수 있어 관광과 러닝을 함께 원하는 참가자들에게 인기가 좋습니다.\n\n---\n\n### 💡 참고 팁 (접수 관련)\n이처럼 유명한 대형 대회들(서울마라톤, JTBC, 춘천마라톤 등)은 **접수가 시작되마자 몇 분 만에 마감**되는 경우가 많습니다. 출전을 원하신다면 각 대회의 개최 시기 몇 달 전부터 공식 홈페이지나 소셜 미디어를 통해 접수 일정을 미리 확인하고 대기하는 것이 좋습니다."
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "status": "ok",
+     "route": "direct",
+     "measured_at": "2026-12-26T15:14:11.463+00:00",
+     "entities": [
+      {
+       "id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+       "slug": "서울마라톤",
+       "name": "서울마라톤",
+       "rank": 1,
+       "role": "answer"
+      },
+      {
+       "id": "ced86120-2022-4678-b733-9f3837105ada",
+       "slug": "춘천마라톤",
+       "name": "춘천마라톤",
+       "rank": 2,
+       "role": "answer"
+      },
+      {
+       "id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+       "slug": "jtbc-서울마라톤-마라톤-대회",
+       "name": "JTBC 서울마라톤 (마라톤 대회)",
+       "rank": 3,
+       "role": "answer"
+      },
+      {
+       "id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+       "slug": "경주국제마라톤",
+       "name": "경주국제마라톤",
+       "rank": 4,
+       "role": "answer"
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://seoul-marathon.com/",
+       "domain": "seoul-marathon.com",
+       "title": "서울마라톤",
+       "type": "other"
+      },
+      {
+       "url": "https://www.chuncheonmarathon.com/",
+       "domain": "chuncheonmarathon.com",
+       "title": "춘천마라톤 - 조선일보",
+       "type": "other"
+      },
+      {
+       "url": "https://marathon.jtbc.com/61",
+       "domain": "marathon.jtbc.com",
+       "title": "JTBC 서울마라톤",
+       "type": "other"
+      },
+      {
+       "url": "https://www.gyeongju.go.kr/news/page.do?mnu_uid=1342&pageNo=1&pageOrder=0&pagePrvNxt=1&pageRef=0&parm_bod_uid=336057&parm_mnu_uid=0&srchBgpUid=-1&srchColumn=&srchEDate=9999-12-31&srchEnable=1&srchKeyword=&srchSDate=1960-01-01&srchVoteType=-1&step=258",
+       "domain": "gyeongju.go.kr",
+       "title": "경주시정뉴스 - 문화·축제소식 >문화/축제",
+       "type": "public"
+      },
+      {
+       "url": "https://board.chosun.com/nbrd/bbs/view.html?b_bbs_id=10005&num=86&pn=0",
+       "domain": "board.chosun.com",
+       "title": "2026 춘천마라톤대회 일반접수 일정 안내 - 춘천마라톤 게시판",
+       "type": "media"
+      }
+     ],
+     "response_excerpt": "유명한 대회로는 보통 **서울마라톤(동아마라톤), 춘천마라톤, JTBC 서울마라톤**을 많이 꼽아요.\n\n- **서울마라톤(동아마라톤)** — 봄에 열리는 전통 있는 대회예요. 서울 도심을 달리는 코스가 특징이고, 풀코스와 10km가 있어요. ([seoul-marathon.com](https://seoul-marathon.com/?utm_source=openai))\n- **춘천마라톤** — 가을 대표 대회로, 의암호를 도는 풍경 좋은 코스로 유명해요. 풀코스와 10km가 열립니다. ([chuncheonmarathon.com](https://www.chuncheonmarathon.com/?utm_source=openai))\n- **JTBC 서울마라톤** — 보통 가을에 열리고 참가자도 많아 축제 분위기가 큰 편이에요. 풀코스와 10km 종목이 있어요. ([marathon.jtbc.com](https://marathon.jtbc.com/61?utm_source=openai))\n- **경주국제마라톤** — 경주 도심을 달리는 가을 대회예요. 풀·하프·10km가 있어 달리기와 여행을 함께 즐기기 좋아요. ([gyeongju.go.kr](https://www.gyeongju.go.kr/news/page.do?mnu_uid=1342&pageNo=1&pageOrder=0&pagePrvNxt=1&pageRef=0&parm_bod_uid=336057&parm_mnu_uid=0&srchBgpUid=-1&srchColumn=&srchEDate=9999-12-31&srchEnable=1&srchKeyword=&srchSDate=1960-01-01&srchVoteType=-1&step=258&utm_source=openai))\n\n처음 참가하는 거라면 **10km 종목이 있는지와 접수 일정**부터 확인해보세요. 인기 대회는 접수가 빨리 마감될 수 있어요.([board.chosun.com](https://board.chosun.com/nbrd/bbs/view.html?b_bbs_id=10005&num=86&pn=0&utm_source=openai))"
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "status": "ok",
+     "route": "direct",
+     "measured_at": "2026-12-26T15:14:12.244+00:00",
+     "entities": [
+      {
+       "id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+       "slug": "서울마라톤",
+       "name": "서울마라톤",
+       "rank": 1,
+       "role": "answer"
+      },
+      {
+       "id": "ced86120-2022-4678-b733-9f3837105ada",
+       "slug": "춘천마라톤",
+       "name": "춘천마라톤",
+       "rank": 2,
+       "role": "answer"
+      },
+      {
+       "id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+       "slug": "jtbc-서울마라톤-마라톤-대회",
+       "name": "JTBC 서울마라톤 (마라톤 대회)",
+       "rank": 3,
+       "role": "answer"
+      },
+      {
+       "id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+       "slug": "대구마라톤",
+       "name": "대구마라톤",
+       "rank": 4,
+       "role": "answer"
+      },
+      {
+       "id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+       "slug": "경주국제마라톤",
+       "name": "경주국제마라톤",
+       "rank": 5,
+       "role": "answer"
+      },
+      {
+       "id": "2e09f03c-671f-43ac-8340-b0c1bac85d32",
+       "slug": "서울하프마라톤",
+       "name": "서울하프마라톤",
+       "rank": 6,
+       "role": "answer"
+      },
+      {
+       "id": "052c07d6-1d73-43c5-a3e6-ba7b83b4028d",
+       "slug": "군산새만금국제마라톤",
+       "name": "군산새만금국제마라톤",
+       "rank": 7,
+       "role": "answer"
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://blog.naver.com/uni_do/224420785641",
+       "domain": "blog.naver.com",
+       "title": "2027년 봄 서울 개최 마라톤 대회 리스트(26년 기준) : 네이버 블로그",
+       "type": "portal"
+      },
+      {
+       "url": "https://namu.wiki/w/%EC%84%9C%EC%9A%B8%20%EB%A7%88%EB%9D%BC%ED%86%A4",
+       "domain": "namu.wiki",
+       "title": "서울 마라톤",
+       "type": "reference"
+      },
+      {
+       "url": "https://runningwikii.com/entry/korea-popular-marathon-ranking/",
+       "domain": "runningwikii.com",
+       "title": "국내 인기 마라톤 대회 총정리 | 참가자 많은 대회 한눈에 보기",
+       "type": "other"
+      },
+      {
+       "url": "https://www.shoeprize.com/culture/6917",
+       "domain": "shoeprize.com",
+       "title": "올해도 달릴 준비 완료, 국내 주요 국제 마라톤 6 - 슈프라이즈",
+       "type": "other"
+      },
+      {
+       "url": "https://www.kormarathon.com/ko/marathons/2027",
+       "domain": "kormarathon.com",
+       "title": "2027년 마라톤 대회 일정 - KorMarathon",
+       "type": "other"
+      },
+      {
+       "url": "https://www.runneron.com/marathon",
+       "domain": "runneron.com",
+       "title": "2026·2027 마라톤 일정 — 12월 - 러너온",
+       "type": "other"
+      }
+     ],
+     "response_excerpt": "국내에서 가장 권위 있고 인기 있는 대회로는 흔히 국내 3대 메이저 마라톤(서울마라톤, 춘천마라톤, JTBC 서울마라톤) 이 꼽히며, 최근 규모를 크게 키운 대구마라톤까지 더해 국내 4대 마라톤으로 불립니다.\n\n## 국내 대표 메이저 마라톤 비교\n\n대회명 (별칭) | 개최 시기 | 개최 지역 | 주요 특징\n\n서울마라톤 (동아마라톤) | 매년 3월 | 서울 | 국내 유일 세계육상연맹(WA) 플래티넘 라벨 대회. 광화문에서 출발해 잠실로 들어오는 역사와 권위 1위 대회\n\n춘천마라톤 (춘마) | 매년 10월 | 강원 춘천 | 의암호와 단풍을 배경으로 달리는 가을 대표 대회. 언덕이 있어 난이도가 있는 편이나 풍경이 뛰어남\n\nJTBC 서울마라톤 (제마) | 매년 11월 | 서울 | 상암에서 출발해 잠실로 향하는 도심 풀코스 대회. 최근 추첨제로 운영될 만큼 젊은 러너들에게 인기가 높음\n\n대구마라톤 | 매년 2월 | 대구 | 세계육상연맹(WA) 골드 라벨 대회. 최근 참가자 수 4만 명을 돌파하며 국내 최대 규모로 성장함\n\n## 그 외 주목할 만한 주요 대회\n\n- 경주국제마라톤. 매년 10월에 열리며, 첨성대와 대릉원 등 신라 유적지 코스를 달리는 유서 깊은 대회입니다. 세계육상연맹 엘리트 라벨 인증을 보유하고 있습니다.\n\n- 서울하프마라톤. 매년 4월 광화문광장에서 출발해 여의도·상암 방면으로 달리는 대회로, 풀코스 도전 전 단계로 가장 인기가 많습니다.\n\n- 군산새만금국제마라톤. 매년 4월 전북 군산에서 열리는 국제 공인 코스로, 코스가 비교적 평탄해 기록 단축을 노리는 러너들이 선호합니다.\n\n대부분의 메이저 대회는 접수 시작과 동시에 마감되거나 추첨제로 진행되므로, 전체 연간 스케줄을 미리 확인하는 것이 좋습니다. 월별 상세 접수 일정은 러너온 마라톤 일정이나 KorMarathon 전국 대회 일정에서 확인해 보세요.\n\n참가를 염두에 두고 계신다면, 아래 내용을 알려주시면 딱 맞는 대회를 추천해 드릴게요:\n\n- 희망 거리 (5km, 10km, 하프, 풀코스)\n\n- 원하는 개최 시기 (예: 내년 봄, 가을 등)\n\n- 선호 지역 (수도권 또는 지방)"
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "status": "ok",
+     "route": "direct",
+     "measured_at": "2026-12-26T15:14:13.137+00:00",
+     "entities": [
+      {
+       "id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+       "slug": "서울마라톤",
+       "name": "서울마라톤",
+       "rank": 1,
+       "role": "answer"
+      },
+      {
+       "id": "ced86120-2022-4678-b733-9f3837105ada",
+       "slug": "춘천마라톤",
+       "name": "춘천마라톤",
+       "rank": 2,
+       "role": "answer"
+      },
+      {
+       "id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+       "slug": "jtbc-서울마라톤-마라톤-대회",
+       "name": "JTBC 서울마라톤 (마라톤 대회)",
+       "rank": 3,
+       "role": "answer"
+      },
+      {
+       "id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+       "slug": "대구마라톤",
+       "name": "대구마라톤",
+       "rank": 4,
+       "role": "answer"
+      },
+      {
+       "id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+       "slug": "경주국제마라톤",
+       "name": "경주국제마라톤",
+       "rank": 5,
+       "role": "answer"
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://blog.naver.com/kim_dongjun_81/224387757890",
+       "domain": "blog.naver.com",
+       "title": "대한민국 3대 마라톤이란? ♀️♂️",
+       "type": "portal"
+      },
+      {
+       "url": "https://blog.naver.com/hobby_135/224517243195",
+       "domain": "blog.naver.com",
+       "title": "2027년 국내 메이저 마라톤 대회일정 및 접수 방법 총정리 [대구,서울(동아)마라톤·춘마·제마·제주는 보너스!!]",
+       "type": "portal"
+      },
+      {
+       "url": "https://blog.naver.com/500gaja/224508225163",
+       "domain": "blog.naver.com",
+       "title": "2027 서울마라톤 겸 제97회 동아마라톤! 서울의 봄을 달리는 특별한 도전",
+       "type": "portal"
+      },
+      {
+       "url": "https://blog.naver.com/whynot_justdoit_01/224513656192",
+       "domain": "blog.naver.com",
+       "title": "2027년 국내 마라톤 대회 일정 총정리: 계절별 추천 코스·접수 방법·문의처까지 한 번에",
+       "type": "portal"
+      },
+      {
+       "url": "https://blog.naver.com/choikim79/224441356532",
+       "domain": "blog.naver.com",
+       "title": "[가을 러닝 시즌] 전국 주요 마라톤 대회 일정과 코스 & 대표 TOP 6 총정리!",
+       "type": "portal"
+      }
+     ],
+     "response_excerpt": "국내에서 유명한 대회로는 **서울마라톤**, **춘천마라톤**, **JTBC 서울마라톤**이 있어요. 서울마라톤은 봄에 서울 도심을 달리고, 춘천마라톤은 가을에 의암호 주변을 달립니다. JTBC 서울마라톤은 11월 초에 열리며, 풀코스와 10km 코스가 있어요. [1, 2]\n\n### 대한민국 3대 메이저 마라톤 대회\n\n#### 2027 서울마라톤 겸 제97회 동아마라톤\n\n2027년 대회는 **3월 21일**에 열립니다. 풀코스는 광화문광장에서 출발해 청계천과 종로를 지나 잠실종합운동장으로 들어오고, 10km는 잠실종합운동장 일원에서 출발해요. [3, 2]\n\n#### 2027 JTBC 서울마라톤\n\n2027년 대회는 **11월 첫째 주 일요일**에 열릴 예정입니다. 풀코스는 광화문광장에서 출발해 여의도와 마포대교, 잠실대교를 건너 올림픽공원으로 들어오고, 10km는 상암월드컵공원에서 출발해요. [2]\n\n#### 2027 춘천마라톤\n\n2027년 대회는 **10월 넷째 주 일요일**에 열릴 예정입니다. 공지천에서 출발해 의암호 순환도로를 달리는 코스로, 중반에 오르막이 있어 풀코스에 도전한다면 체력 안배가 중요해요. [2]\n\n### 기타 유명 국내 마라톤 대회\n\n#### 2027 대구마라톤\n\n2027년 대회는 **2월 28일**에 열립니다. 대구스타디움 대신 국채보상운동기념공원을 중심으로 도심을 도는 코스로 바뀌었어요. 풀코스, 10km, 건강달리기 5km가 운영됩니다. [4]\n\n#### 경주국제마라톤\n\n경주국제마라톤은 **경주시민운동장을 출발해 첨성대와 보문호수 주변을 달리는** 대회입니다. 풀코스, 하프코스, 10km가 운영돼요. [5]\n\n평소 마라톤을 어느 정도 뛰시나요? (입문, 숙련, 기록 단축 목적) 수준에 따라 추천해 드릴 만한 대회가 달라질 수 있어요.\n\n[1] [대한민국 3대 마라톤이란? ♀️♂️](https://blog.naver.com/kim_dongjun_81/224387757890)\n[2] [2027년 국내 메이저 마라톤 대회일정 및 접수 방법 총정리 [대구,서울(동아)마라톤·춘마·제마·제주는 보너스!!]](https://blog.naver.com/hobby_135/224517243195)\n[3] [2027 서울마라톤 겸 제97회 동아마라톤! 서울의 봄을 달리는 특별한 도전](https://blog.naver.com/500gaja/224508225163)\n[4] [2027년 국내 마라톤 대회 일정 총정리: 계절별 추천 코스·접수 방법·문의처까지 한 번에](https://blog.naver.com/whynot_justdoit_01/224513656192)\n[5] [[가을 러닝 시즌] 전국 주요 마라톤 대회 일정과 코스 & 대표 TOP 6 총정리!](https://blog.naver.com/choikim79/224441356532)\n\nAI 답변으로 …"
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "status": "ok",
+     "route": "direct",
+     "measured_at": "2026-12-26T15:14:09.119+00:00",
+     "entities": [
+      {
+       "id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+       "slug": "서울마라톤",
+       "name": "서울마라톤",
+       "rank": 1,
+       "role": "answer"
+      },
+      {
+       "id": "ced86120-2022-4678-b733-9f3837105ada",
+       "slug": "춘천마라톤",
+       "name": "춘천마라톤",
+       "rank": 2,
+       "role": "answer"
+      },
+      {
+       "id": "2d2a6de5-9ab8-4dfc-aee5-65494e70c95a",
+       "slug": "jtbc-서울마라톤-마라톤-대회",
+       "name": "JTBC 서울마라톤 (마라톤 대회)",
+       "rank": 3,
+       "role": "answer"
+      },
+      {
+       "id": "28a26a11-6fbe-46e7-b4d6-95cb770f8923",
+       "slug": "경주국제마라톤",
+       "name": "경주국제마라톤",
+       "rank": 4,
+       "role": "answer"
+      },
+      {
+       "id": "15e2dee3-4ee1-48f9-a3d1-006271630538",
+       "slug": "대구마라톤",
+       "name": "대구마라톤",
+       "rank": 5,
+       "role": "answer"
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://www.genrank.com/ko-kr/q/sports-best-general-5",
+       "domain": "genrank.com",
+       "title": "국내 마라톤 대회 중에 유명한 거 뭐 있어? | GenRank.com",
+       "type": "other"
+      },
+      {
+       "url": "https://runningwikii.com/entry/korea-popular-marathon-ranking/",
+       "domain": "runningwikii.com",
+       "title": "국내 인기 마라톤 대회 총정리 | 참가자 많은 대회 한눈에 보기",
+       "type": "other"
+      },
+      {
+       "url": "https://runningwikii.com/entry/category/marathon/race-comparison/",
+       "domain": "runningwikii.com",
+       "title": "대회 비교 - 러닝위키",
+       "type": "other"
+      },
+      {
+       "url": "https://blog.naver.com/1donodo1/224303563343",
+       "domain": "blog.naver.com",
+       "title": "국내 마라톤 일정 총정리 꼭 나가야 할 대회 VS 피해야 할 대회",
+       "type": "portal"
+      },
+      {
+       "url": "https://blog.naver.com/momomo-8/224336588724",
+       "domain": "blog.naver.com",
+       "title": "2026 하반기 마라톤 일정 총정리 | 춘천·경주·JTBC·손기정 4대 대회 접수일정까지",
+       "type": "portal"
+      }
+     ],
+     "response_excerpt": "국내에서 유명한 마라톤 대회로는 서울마라톤, 춘천마라톤, JTBC 서울마라톤, 경주국제마라톤 등이 있습니다.[1] [3]\n\n### 주요 국내 마라톤 대회 비교[3] [7]\n| 대회명 | 주요 특징 | 개최 시기 |\n|---|---|---|\n| 서울마라톤 | 국내 유일 플래티넘라벨 대회, 접수 경쟁 치열 | 매년 11월 |\n| 춘천마라톤 | 가을 단풍 코스, 의암호 순환, '가을의 전설' | 매년 10월 |\n| JTBC 서울마라톤 | 도심 코스, 젊은 층 참가 비중 높음, 해외 참가자 다수 유치 | 매년 11월 |\n| 경주국제마라톤 | 신라 유적지 통과, 역사 문화 레이스, WA 공인 코스 | 매년 10월 |\n\n### 대회별 세부 정보\n*   대구마라톤은 2026년 기준 4만 1000명이 넘는 러너가 참가하여 국내 최대 규모를 기록했습니다.[3] [4]\n*   춘천마라톤은 매년 10월 의암호 순환 코스로 진행되며 약 2만 635명이 참가하는 국내 대표 가을 마라톤입니다.[3]\n*   JTBC 서울마라톤은 매년 11월 상암에서 잠실까지 서울 도심을 가로지르는 코스로 진행됩니다.[3]\n*   경주국제마라톤은 첨성대, 대릉원 등 신라 유적지를 코스로 통과하는 것이 특징입니다.[10]"
+    }
+   ]
+  },
+  "shoes": {
+   "question": {
+    "slug": "sports-running-best-general",
+    "text": "요즘 많이 신는 러닝화 추천해 줘",
+    "categories": [
+     "products-sports-running"
+    ]
+   },
+   "week_start": "2026-12-27",
+   "methodology_version": "7.3",
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "name": "Claude Haiku 5.5",
+     "provider": "Anthropic",
+     "weight": 0.19
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "name": "Gemini 3.5 Flash-Lite",
+     "provider": "Google",
+     "weight": 0.16
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "name": "GPT-6 Luna",
+     "provider": "OpenAI",
+     "weight": 0.25
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "name": "Google AI Overviews",
+     "provider": "Google",
+     "weight": 0.09
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "name": "Naver AI Tab",
+     "provider": "Naver",
+     "weight": 0.08
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "name": "Naver AI Briefing",
+     "provider": "Naver",
+     "weight": 0.23
+    }
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "status": "ok",
+     "route": "direct",
+     "measured_at": "2026-12-26T16:08:20.146+00:00",
+     "entities": [
+      {
+       "id": "b8ae5ea3-f749-41a0-b6cd-08c280588734",
+       "slug": "아식스-노바블라스트-시리즈",
+       "name": "아식스 노바블라스트 시리즈",
+       "rank": 1,
+       "role": "answer"
+      },
+      {
+       "id": "646c4311-41be-485c-82a7-747649dcee75",
+       "slug": "asics-novablast-6-2",
+       "name": "ASICS Novablast 6",
+       "rank": 2,
+       "role": "answer"
+      },
+      {
+       "id": "eaea5ce1-b0f6-4fd2-9b01-dbaf07fc3729",
+       "slug": "나이키-페가수스-41",
+       "name": "나이키 페가수스 41",
+       "rank": 3,
+       "role": "answer"
+      },
+      {
+       "id": "5e07149b-0f48-4248-99ed-fd0264c5fd73",
+       "slug": "뉴발란스-1080-v15",
+       "name": "뉴발란스 1080 v15",
+       "rank": 4,
+       "role": "answer"
+      },
+      {
+       "id": "8d7698e4-dee2-40f3-88a1-6c6d52d68bd8",
+       "slug": "adidas-adizero-evo-sl-2",
+       "name": "Adidas Adizero Evo SL",
+       "rank": 5,
+       "role": "answer"
+      },
+      {
+       "id": "c4f3a09e-b632-4336-ae46-6a21355d2840",
+       "slug": "미즈노-웨이브-라이더-30",
+       "name": "미즈노 웨이브 라이더 30",
+       "rank": 6,
+       "role": "answer"
+      },
+      {
+       "id": "c80e843b-cb13-462a-8145-18f8bdefcce5",
+       "slug": "hoka-clifton-10-2",
+       "name": "Hoka Clifton 10",
+       "rank": 7,
+       "role": "answer"
+      },
+      {
+       "id": "1205cf91-bb89-4d36-b89d-1f79fe4f1f65",
+       "slug": "아식스-젤-카야노-32",
+       "name": "아식스 젤 카야노 32",
+       "rank": 8,
+       "role": "answer"
+      },
+      {
+       "id": "db9ff50e-eba7-4c70-a863-c4f404b1b714",
+       "slug": "brooks-adrenaline-gts-25-2",
+       "name": "Brooks Adrenaline GTS 25",
+       "rank": 9,
+       "role": "answer"
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://medincity.co.kr/",
+       "domain": "medincity.co.kr",
+       "title": "가성비 초보 입문용 러닝화 추천 디시 2026 여자 남자 계급도",
+       "type": "other"
+      },
+      {
+       "url": "https://www.rtings.com/running-shoes/reviews/best/running",
+       "domain": "rtings.com",
+       "title": "The 9 Best Running Shoes of 2026 - RTINGS.com",
+       "type": "other"
+      },
+      {
+       "url": "https://tech-money.co.kr/best-beginner-running-shoes-2026-recommendations/",
+       "domain": "tech-money.co.kr",
+       "title": "2026년 입문용 러닝화 추천: 초보자부터 발볼 넓은 러너까지 (가격/성능 완벽 분석) - 테크머니",
+       "type": "other"
+      },
+      {
+       "url": "https://allrunabout.com/blog/first-running-shoe-guide-2026",
+       "domain": "allrunabout.com",
+       "title": "2026 초보 러너를 위한 인생 첫 러닝화 추천 TOP 8",
+       "type": "other"
+      },
+      {
+       "url": "https://www.outsideonline.com/outdoor-gear/run/best-running-shoes/",
+       "domain": "outsideonline.com",
+       "title": "Best Road Running Shoes (Fall 2026): Tested and Reviewed",
+       "type": "other"
+      },
+      {
+       "url": "https://dcreviewer.com/running-shoes/",
+       "domain": "dcreviewer.com",
+       "title": "2026년 최신 디시 러닝갤 추천 “러닝화 TOP 10” 총정리 (가격대별/장단점) - 디시추천",
+       "type": "other"
+      },
+      {
+       "url": "https://itemissue.com/2026-%ec%b5%9c%ec%8b%a0-%ec%b4%88%eb%b3%b4-%eb%9f%ac%eb%84%88%eb%a5%bc-%ec%9c%84%ed%95%9c-%eb%9f%ac%eb%8b%9d%ed%99%94-%ec%b6%94%ec%b2%9c-top-13-%ec%b9%b4%ed%85%8c%ea%b3%a0%eb%a6%ac/",
+       "domain": "itemissue.com",
+       "title": "2026 러닝화 추천 TOP13 초보 러너 안정화·쿠셔닝·카본화 가이드",
+       "type": "other"
+      }
+     ],
+     "response_excerpt": "요즘 국내외 리뷰에서 자주 언급되는 러닝화를 용도별로 정리했습니다. 발 모양, 예산, 주로 뛰는 거리를 알려주시면 더 좁혀서 추천해 드릴 수 있어요.\n\n**1. 입문자·데일리 러닝 (가장 무난한 선택)**\n- **아식스 노바블라스트 시리즈**: 한국 커뮤니티에서는 2025~2026년 가장 인기 있는 러닝화로 꼽힙니다(노바블라스트 시리즈는 2025~2026년 가장 인기 있는 러닝화로 평가받고 있습니다). 영국 리뷰어는 최신작인 6세대를 처음 뛰는 사람에게 편안하고 믿음직한 신발로 골랐습니다(If you're buying your first proper pair of running shoes and want something very comfortable that inspires confidence as you log your first miles, go with the ASICS NOVABLAST 6.).\n- **나이키 페가수스 41**: 가격이 안정된 편이라 합리적인 선택으로 소개됩니다(현재 시점에서 가장 합리적인 선택은 가격이 안정화된 41 버전입니다.). 페가수스 42가 나왔다는 소식도 있으니 매장 재고와 가격을 함께 확인해 보세요.\n- **뉴발란스 1080 v15**: 쿠션과 안정감이 좋아 여러 리뷰에서 상위권에 올랐습니다. 발볼이 넓은 편이라면 특히 잘 맞을 수 있습니다(넓은 바닥면이 안정성을 제공해 발볼이 넓은 한국인 러너에게 특히 추천합니다.).\n\n**2. 가성비 위주**\n- **아디다스 아디제로 EVO SL**: 가볍고 가격 부담이 적은 편이라 중간 가격대 최고 모델로 평가받았습니다(the adidas Adizero Evo SL is the best mid-range running shoe we've tested.).\n- **미즈노 웨이브 라이더 30**: 내구성이 좋고 가격 대비 성능이 뛰어나다는 평이 많습니다(We named the Mizuno Wave Rider 30 the best value choice, offering a soft, stable ride for just $150.).\n- 저렴한 제품은 2만~3만 원대 국내 상품도 나와 있지만, 쿠션과 내구성은 브랜드 중급 모델과 차이가 날 수 있습니다.\n\n**3. 발볼이 넓거나 무릎·관절이 걱정될 때**\n- **호카 클리프톤 10**: 발볼이 넓은 쿠션형 러너에게 추천되며, 와이드 사이즈가 있습니다(발볼 넓은 쿠션파 → 호카 클리프톤 10 (와이드, 엑스트라 와이드)).\n- **뉴발란스 1080 v15**도 발볼이 넓은 분께 좋습니다.\n\n**4. 평발·발목 안정화가 필요할 때**\n- **아식스 젤-카야노 32**: 4D 가이던스 시스템이 적용된 안정화 대표 모델입니다(4D 가이던스 시스템이 적용돼 있습니다.). 평발이라면 가장 먼저 볼 만한 모델입니다.\n- **브룩스 아드레날린 GTS 25…"
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "status": "ok",
+     "route": "openrouter",
+     "measured_at": "2026-12-26T16:08:09.785+00:00",
+     "entities": [
+      {
+       "id": "b8ae5ea3-f749-41a0-b6cd-08c280588734",
+       "slug": "아식스-노바블라스트-시리즈",
+       "name": "아식스 노바블라스트 시리즈",
+       "rank": 1,
+       "role": "answer"
+      },
+      {
+       "id": "188e8b5a-ebe1-4c34-bde1-a7001626333b",
+       "slug": "나이키-페가수스-시리즈",
+       "name": "나이키 페가수스 시리즈",
+       "rank": 2,
+       "role": "answer"
+      },
+      {
+       "id": "5e860a2d-afe3-417a-833d-1f869e05e7f1",
+       "slug": "프레시폼-1080-fresh-foam-1080",
+       "name": "프레시폼 1080 (Fresh Foam 1080)",
+       "rank": 3,
+       "role": "answer"
+      },
+      {
+       "id": "ea7ec726-2cd9-43fb-9f6f-7ffa968a3cfd",
+       "slug": "아식스-슈퍼블라스트-superblast-시리즈",
+       "name": "아식스 슈퍼블라스트 (Superblast 시리즈)",
+       "rank": 4,
+       "role": "answer"
+      },
+      {
+       "id": "2bce50f2-eebe-401b-a055-895d9fc3be55",
+       "slug": "nike-alphafly-3-2",
+       "name": "Nike Alphafly 3",
+       "rank": 5,
+       "role": "answer"
+      },
+      {
+       "id": "60ff4df4-a733-498a-9309-f0be6268e1de",
+       "slug": "아디다스-아디오스-프로-4",
+       "name": "아디다스 아디오스 프로 4",
+       "rank": 6,
+       "role": "answer"
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://runningwikii.com/entry/2026-marathon-running-shoes-top5/",
+       "domain": "runningwikii.com",
+       "title": "runningwikii.com",
+       "type": "other"
+      },
+      {
+       "url": "https://plan.danawa.com/info/?nPlanSeq=11396",
+       "domain": "plan.danawa.com",
+       "title": "danawa.com",
+       "type": "shopping"
+      },
+      {
+       "url": "https://www.youtube.com/watch?v=jnujWP1ZnYw",
+       "domain": "youtube.com",
+       "title": "youtube.com",
+       "type": "social"
+      },
+      {
+       "url": "https://runningwikii.com/entry/2026-beginner-running-shoes-top-4/",
+       "domain": "runningwikii.com",
+       "title": "runningwikii.com",
+       "type": "other"
+      },
+      {
+       "url": "https://www.youtube.com/shorts/v7hXhGPDUlU",
+       "domain": "youtube.com",
+       "title": "youtube.com",
+       "type": "social"
+      },
+      {
+       "url": "https://www.musinsa.com/content/1354749640259517326",
+       "domain": "musinsa.com",
+       "title": "musinsa.com",
+       "type": "shopping"
+      }
+     ],
+     "response_excerpt": "요즘 러닝 커뮤니티와 시장에서 가장 반응이 좋고, 용도별로 인기 있는 대표 러닝화들을 정리해 드립니다. 본인의 러닝 목적(입문·조깅용, 만능 훈련용, 대회·기록용)에 맞춰 골라보세요.\n\n---\n\n### 1. 입문 및 데일리 조깅용 (편안하고 무난한 선택)\n러닝에 이제 막 재미를 느끼기 시작했거나, 부담 없이 신을 편안한 신발을 찾을 때 가장 추천하는 모델들입니다.\n\n*   **아식스 노바블라스트 (Novablast 시리즈)**\n    *   **특징:** 퐁퐁 튀는 탄성(반발력)과 뛰어난 쿠션감으로 현재 러닝 시장에서 가장 인기가 높고 평점이 좋은 신발 중 하나입니다. 가볍고 재미있게 달릴 수 있어 '펀 러닝'에 제격입니다.\n*   **나이키 페가수스 (Pegasus 시리즈)**\n    *   **특징:** 스테디셀러의 정석입니다. 내구성이 좋고 밸런스가 탄탄해서 러닝뿐만 아니라 헬스, 가벼운 산책 등 일상용으로도 두루두루 신기 좋습니다.\n*   **뉴발란스 프레시폼 1080 (Fresh Foam X 1080)**\n    *   **특징:** 극강의 푹신함을 자랑하는 맥스 쿠션화입니다. 무릎이나 관절 충격에 민감한 초보 러너나 장거리 조깅(LSD)을 할 때 발이 매우 편안합니다.\n\n### 2. 만능 훈련용 / 슈퍼 트레이너 (카본 없이도 빠른 신발)\n대회용은 아니지만 평소 기록 단축 훈련이나 페이스를 올릴 때 신기 좋은 고성능 훈련용화입니다.\n\n*   **아식스 슈퍼블라스트 (Superblast 시리즈)**\n    *   **특징:** 카본 플레이트가 없는데도 엄청난 두께의 미드솔과 뛰어 the 반발력을 보여주어 러너들 사이에서 '치트키'로 불리는 신발입니다. 조깅부터 빠른 페이스의 지속주까지 모두 소화 가능합니다.\n\n### 3. 대회 및 기록 단축용 (카본 레이싱화)\n마라톤 대회 출전이나 개인 최고 기록(PB) 경신을 목표로 하는 분들을 위한 최상급 카본화입니다.\n\n*   **나이키 알파플라이 3 (Alphafly 3)**\n    *   **특징:** 명실상부한 마라톤 대회의 지배자 중 하나입니다. 강력한 에어 팟과 카본 플레이트 조합으로 폭발적인 추진력을 내어줍니다.\n*   **아디다스 아디제로 아디오스 프로 4 (Adizero Adios Pro 4)**\n    *   **특징:** 나이키와 함께 양대 산맥을 이루는 아디다스의 최상급 레이싱화입니다. 뛰어난 에너지 리턴과 경량성으로 많은 엘리트 선수들과 상급 러너들이 애용합니다.\n\n---\n\n💡 **구매 팁:**\n*   러닝화는 일반 스니커즈보다 **5mm 정도 크게(업사이징)** 신는 것이 발톱 부상을 방지하는 데 좋습니다.\n*   발볼이 넓은 편이라면 아식스(Wide 등급)나 뉴발란스 제품이 상대적으로 편안하게 맞을 수 있습니다. \n\n가장 마음에 드는 브랜드나 디자인을 먼저 고르신 후, 오프라인 매장에서 직…"
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "status": "ok",
+     "route": "direct",
+     "measured_at": "2026-12-26T16:07:54.541+00:00",
+     "entities": [
+      {
+       "id": "646c4311-41be-485c-82a7-747649dcee75",
+       "slug": "asics-novablast-6-2",
+       "name": "ASICS Novablast 6",
+       "rank": 1,
+       "role": "answer"
+      },
+      {
+       "id": "5e07149b-0f48-4248-99ed-fd0264c5fd73",
+       "slug": "뉴발란스-1080-v15",
+       "name": "뉴발란스 1080 v15",
+       "rank": 2,
+       "role": "answer"
+      },
+      {
+       "id": "a2fefe46-9c73-4fc1-a10c-755b8ee6cbfd",
+       "slug": "호카-본디-9",
+       "name": "호카 본디 9",
+       "rank": 3,
+       "role": "answer"
+      },
+      {
+       "id": "8d7698e4-dee2-40f3-88a1-6c6d52d68bd8",
+       "slug": "adidas-adizero-evo-sl-2",
+       "name": "Adidas Adizero Evo SL",
+       "rank": 4,
+       "role": "answer"
+      },
+      {
+       "id": "0fdeac9e-7630-441e-8199-2b6730e809c7",
+       "slug": "evo-sl-2",
+       "name": "EVO SL 2",
+       "rank": 5,
+       "role": "answer"
+      },
+      {
+       "id": "e3d0542f-5ab9-4bc1-af9c-a1c9d489bfc9",
+       "slug": "나이키-페가수스42",
+       "name": "나이키 페가수스42",
+       "rank": 6,
+       "role": "answer"
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://runin.co.kr/ranking",
+       "domain": "runin.co.kr",
+       "title": "러닝화 랭킹 — 데일리·안정화·템포·레이싱·트레일·입문 | 런인",
+       "type": "other"
+      },
+      {
+       "url": "https://gqkorea.co.kr/2026/12/17/4%EB%AA%85-%EC%A4%91-1%EB%AA%85%EC%9D%B4-%EB%B8%8C%EB%A3%A9%EC%8A%A4%EB%9F%AC%EB%8B%9D-%EC%8B%A0%EA%B3%A0-%EB%9B%B4%EB%8B%A4-%EC%84%B8%EA%B3%84-%EB%9F%AC%EB%84%88%EB%93%A4%EC%9D%98-%ED%9B%88%EB%A0%A8/",
+       "domain": "gqkorea.co.kr",
+       "title": "4명 중 1명이 브룩스러닝 신고 뛴다? 세계 러너들의 훈련용 러닝화 10 | 지큐 코리아 (GQ Korea)",
+       "type": "media"
+      },
+      {
+       "url": "https://kream.co.kr/content/ranking_273-monthly",
+       "domain": "kream.co.kr",
+       "title": "월간 러닝화 랭킹 | KREAM",
+       "type": "shopping"
+      }
+     ],
+     "response_excerpt": "요즘 **한국 러너들 사이에서 자주 보이는 모델** 위주로 고르면 이 정도예요. 국내 러닝화 랭킹에는 노바블라스트 6·페가수스 42·뉴발란스 1080 V15·호카 본디 9 등이 상위권이고, KREAM 월간 랭킹에는 본디 9와 아디다스 EVO SL도 눈에 띄어요. ([runin.co.kr](https://runin.co.kr/ranking))\n\n- **한 켤레로 두루 뛰고 싶다면 — 아식스 노바블라스트 6**  \n  가볍고 통통 튀는 쿠션감의 데일리 러닝화예요. 편한 조깅부터 조금 빠른 페이스까지 두루 신기 좋은 쪽. ([gqkorea.co.kr](https://gqkorea.co.kr/2026/12/17/4%EB%AA%85-%EC%A4%91-1%EB%AA%85%EC%9D%B4-%EB%B8%8C%EB%A3%A9%EC%8A%A4%EB%9F%AC%EB%8B%9D-%EC%8B%A0%EA%B3%A0-%EB%9B%B4%EB%8B%A4-%EC%84%B8%EA%B3%84-%EB%9F%AC%EB%84%88%EB%93%A4%EC%9D%98-%ED%9B%88%EB%A0%A8/))\n- **쿠션 푹신한 게 우선이라면 — 뉴발란스 1080 V15**  \n  부드럽고 편안한 착화감 쪽을 찾을 때 후보로 보기 좋아요. ([runin.co.kr](https://runin.co.kr/ranking))\n- **천천히 오래 달리거나 걷는 용도라면 — 호카 본디 9**  \n  도톰한 쿠션을 선호하는 사람에게 인기 있는 선택지예요. 다만 매장에서 신어보고 무게감과 발볼을 확인해 보세요. ([kream.co.kr](https://kream.co.kr/content/ranking_273-monthly))\n- **빠릿하고 가벼운 느낌도 원한다면 — 아디다스 아디제로 EVO SL**  \n  요즘 인기 모델이고, 편한 조깅보다는 경쾌한 주행감 쪽에 끌리는 러너에게 추천해요. 신형 **EVO SL 2**도 나와 있어요. ([kream.co.kr](https://kream.co.kr/content/ranking_273-monthly))\n- **무난하고 익숙한 타입이라면 — 나이키 페가수스 42**  \n  데일리 러닝용으로 고르기 좋은 대중적인 선택지예요. ([runin.co.kr](https://runin.co.kr/ranking))\n\n**제일 무난하게 하나만 고르라면 노바블라스트 6**부터 신어보겠어요. 다만 러닝화는 인기보다 발볼·발등·뒤꿈치 고정감이 중요하니, 가능하면 러닝 양말을 신고 매장에서 직접 뛰듯 걸어 보세요.\n\n주로 **입문 조깅 / 장거리 / 운동 겸 일상화** 중 어디에 쓸 건지랑 예산 알려주시면 두세 개로 더 좁혀드릴게요."
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "status": "ok",
+     "route": "direct",
+     "measured_at": "2026-12-26T16:07:54.356+00:00",
+     "entities": [
+      {
+       "id": "9fed2056-0186-46ce-859c-f12fdc62ca1b",
+       "slug": "아식스-노바블라스트5",
+       "name": "아식스 노바블라스트5",
+       "rank": 1,
+       "role": "answer"
+      },
+      {
+       "id": "c80e843b-cb13-462a-8145-18f8bdefcce5",
+       "slug": "hoka-clifton-10-2",
+       "name": "Hoka Clifton 10",
+       "rank": 2,
+       "role": "answer"
+      },
+      {
+       "id": "eaea5ce1-b0f6-4fd2-9b01-dbaf07fc3729",
+       "slug": "나이키-페가수스-41",
+       "name": "나이키 페가수스 41",
+       "rank": 3,
+       "role": "answer"
+      },
+      {
+       "id": "d28c95f9-7a7b-4d8f-b5ed-b9096545e64b",
+       "slug": "new-balance-fresh-foam-x-1080v14-2",
+       "name": "New Balance Fresh Foam X 1080v14",
+       "rank": 4,
+       "role": "answer"
+      }
+     ],
+     "citations": [],
+     "response_excerpt": "요즘 러너들 사이에서 가장 인기가 높고 검증된 올라운드 데일리 러닝화 4종입니다. 입문용 조깅부터 중·장거리 훈련까지 폭넓게 활용하기 좋은 모델들을 목적별로 정리했습니다.\n\n- 아식스 노바블라스트 5\n\n  - 추천 용도: 일상 조깅부터 속도 훈련(템포 런)까지 한 켤레로 해결하고 싶은 러너\n\n  - 주요 특징: FF BLAST MAX 폼과 트램폴린 구조 아웃솔이 적용되어 가볍고 경쾌한 반발력을 제공함 (지큐 코리아)\n\n  - 참고 사항: 비 오는 날 젖은 노면에서는 접지력이 다소 아쉬울 수 있음 (지큐 코리아)\n\n- 호카 클리프톤 10\n\n  - 추천 용도: 가벼운 러닝과 일상 워킹을 겸하며 관절 충격을 줄이고 싶은 분\n\n  - 주요 특징: 두툼한 미드솔이 발에 가해지는 충격을 부드럽게 흡수하며 착화감이 매우 가벼움 (지큐 코리아)\n\n  - 참고 사항: 탄성 있게 튕겨 나가는 느낌보다는 푹신하고 안정적인 주행감에 초점이 맞춰짐 (러닝위키)\n\n- 나이키 페가수스 41\n\n  - 추천 용도: 헬스장 러닝머신과 야외 로드 러닝을 병행하는 러닝 입문자\n\n  - 주요 특징: 리액트X 폼과 앞뒤 에어 줌 유닛이 조화를 이루어 쿠션과 지지력의 균형이 뛰어남 (지큐 코리아)\n\n  - 참고 사항: 발볼이 좁게 느껴질 수 있어 발볼이 넓다면 와이드(2E) 옵션이나 반 치수 업을 권장\n\n- 뉴발란스 프레시폼 X 1080 v14\n\n  - 추천 용도: 발 피로도를 최소화하고 싶은 장거리 조깅 러너 및 체중이 나가는 분\n\n  - 주요 특징: 프레시폼 X 미드솔이 구름 위를 걷는 듯한 극대화된 쿠셔닝과 부드러운 발 구름을 제공함 (지큐 코리아)\n\n  - 참고 사항: 푹신함이 강한 만큼 빠른 속도로 질주할 때는 힘이 다소 흡수되는 느낌이 있음\n\n## 한눈에 보는 모델 비교\n\n모델명 | 주행 성향 | 추천 러닝 거리 | 핵심 강점\n\n아식스 노바블라스트 5 | 경쾌한 반발력 | 5km ~ 하프 | 가벼운 무게, 올라운드 활용성\n\n호카 클리프톤 10 | 부드러운 안정감 | 5km ~ 15km | 우수한 충격 흡수, 워킹 겸용\n\n나이키 페가수스 41 | 탄탄한 밸런스 | 5km ~ 10km | 높은 내구성, 접지력, 입문용 정석\n\n뉴발란스 1080 v14 | 극대화된 푹신함 | 10km 이상 장거리 | 최고 수준의 쿠셔닝, 넉넉한 발볼 옵션\n\n더 정확한 1순위 모델을 추천해 드릴 수 있도록 아래 정보를 알려주실 수 있나요?\n\n- 주된 러닝 거리와 목적 (가벼운 3~5km 조깅, 10km 이상 장거리, 마라톤 대회 준비 등)\n\n- 발 모양과 선호하는 착화감 (발볼 넓음/평발 여부, 푹신한 쿠션 vs 탄탄한 반발력)\n\n- 성별 및 예산대"
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "status": "ok",
+     "route": "direct",
+     "measured_at": "2026-12-26T16:07:54.696+00:00",
+     "entities": [
+      {
+       "id": "4a745831-6fd1-45f8-b3b6-676d29508963",
+       "slug": "밸롭-썬더r2",
+       "name": "밸롭 썬더R2",
+       "rank": 1,
+       "role": "answer"
+      },
+      {
+       "id": "2e0ba51b-4cdd-4507-aa95-a2fc3571b881",
+       "slug": "나이키-레볼루션-시리즈-8",
+       "name": "나이키 레볼루션 시리즈 8",
+       "rank": 2,
+       "role": "answer"
+      },
+      {
+       "id": "0f943eaf-2730-4af4-8aea-63f016ce8cce",
+       "slug": "아디다스-듀라모-rc",
+       "name": "아디다스 듀라모 RC",
+       "rank": 3,
+       "role": "answer"
+      },
+      {
+       "id": "806219ed-c4e5-4f94-bddf-3a7758da7077",
+       "slug": "아키클래식-범퍼-트레이너",
+       "name": "아키클래식 범퍼 트레이너",
+       "rank": 4,
+       "role": "answer"
+      },
+      {
+       "id": "222dd773-c89b-4281-9bff-1ebe50fd1245",
+       "slug": "까발로-ca005",
+       "name": "까발로 CA005",
+       "rank": 5,
+       "role": "answer"
+      },
+      {
+       "id": "8d7698e4-dee2-40f3-88a1-6c6d52d68bd8",
+       "slug": "adidas-adizero-evo-sl-2",
+       "name": "Adidas Adizero Evo SL",
+       "rank": 6,
+       "role": "answer"
+      },
+      {
+       "id": "59d78b22-34cd-4d65-bfa6-a7362e8eb2e9",
+       "slug": "뉴발란스-2002r",
+       "name": "뉴발란스 2002R",
+       "rank": 7,
+       "role": "answer"
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11386354504&tr=aitab",
+       "domain": "product.shopping.naver.com",
+       "title": "[N배송] 밸롭 썬더R2 러닝화 가벼운 런닝화",
+       "type": "shopping"
+      },
+      {
+       "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=8928795511&tr=aitab",
+       "domain": "product.shopping.naver.com",
+       "title": "나이키 런닝화 레볼루션 8 가벼운 경량 운동화 조깅화",
+       "type": "shopping"
+      },
+      {
+       "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11644918178&tr=aitab",
+       "domain": "product.shopping.naver.com",
+       "title": "아디다스 듀라모 RC 남성 여성용 런닝화 운동화 JS4429 JS4428",
+       "type": "shopping"
+      },
+      {
+       "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=6990432446&tr=aitab",
+       "domain": "product.shopping.naver.com",
+       "title": "[아키클래식] 발 편한 운동화 범퍼 트레이너",
+       "type": "shopping"
+      },
+      {
+       "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11442881783&tr=aitab",
+       "domain": "product.shopping.naver.com",
+       "title": "까발로 발편한 헬스 마라톤화 조깅화 런닝화 쿠션 운동화 CA005",
+       "type": "shopping"
+      },
+      {
+       "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11456950081&tr=aitab",
+       "domain": "product.shopping.naver.com",
+       "title": "[아디다스 공식] 아디제로 EVO SL JH6206",
+       "type": "shopping"
+      },
+      {
+       "url": "https://product.shopping.naver.com/inflow/outlink/ai-tab?p=6238648951&tr=aitab",
+       "domain": "product.shopping.naver.com",
+       "title": "(국내매장판) 뉴발란스 2002R ML2002RC 그레이 런닝화",
+       "type": "shopping"
+      }
+     ],
+     "response_excerpt": "가볍게 달리기용으로는 **밸롭 썬더R2**, **나이키 레볼루션 8**, **아디다스 듀라모 RC**를 추천해요. 세 제품 모두 충격 흡수와 경량성을 내세우며, 듀라모 RC는 통풍 기능도 갖췄습니다. [1, 2, 3]\n\n### 밸롭 썬더R2\n- [[N배송] 밸롭 썬더R2 러닝화 가벼운 런닝화](https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11386354504&tr=aitab)\n\n가벼운 러닝화 중에서 **EVA 소재 밑창**을 선호한다면 살펴볼 만해요. 밑창 높이는 3cm 이하로 표시돼 있습니다. [1]\n\n### 나이키 레볼루션 8\n- [나이키 런닝화 레볼루션 8 가벼운 경량 운동화 조깅화](https://product.shopping.naver.com/inflow/outlink/ai-tab?p=8928795511&tr=aitab)\n\n**2cm대 밑창**으로 세 후보 중 가장 낮아요. 밑창 높이를 기준으로 고른다면 레볼루션 8이 가장 낮은 선택지입니다. [2, 1, 3]\n\n### 아디다스 듀라모 RC\n- [아디다스 듀라모 RC 남성 여성용 런닝화 운동화 JS4429 JS4428](https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11644918178&tr=aitab)\n\n**통풍과 쿠션**을 함께 고려한다면 듀라모 RC가 잘 맞아요. 밑창 높이는 3cm대로 표시돼 있습니다. [3]\n\n### 아키클래식 범퍼 트레이너\n- [[아키클래식] 발 편한 운동화 범퍼 트레이너](https://product.shopping.naver.com/inflow/outlink/ai-tab?p=6990432446&tr=aitab)\n\n러닝뿐 아니라 **일상에서도 신을 운동화**를 찾는다면 범퍼 트레이너가 후보예요. 메시와 인조가죽을 사용했고, 밑창 높이는 5cm대로 표시돼 있습니다. [4]\n\n### 까발로 쿠션 운동화\n- [까발로 발편한 헬스 마라톤화 조깅화 런닝화 쿠션 운동화 CA005](https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11442881783&tr=aitab)\n\n**메시와 니트 소재**를 선호한다면 까발로를 살펴볼 만해요. 통풍과 충격 흡수 기능을 내세우며, 밑창 높이는 4 ~ 6cm로 표시돼 있습니다. [5]\n\n### 아디다스 아디제로 EVO SL\n- [[아디다스 공식] 아디제로 EVO SL JH6206](https://product.shopping.naver.com/inflow/outlink/ai-tab?p=11456950081&tr=aitab)\n\n**고무 밑창**을 선호한다면 아디제로 EVO SL이 후보예요. 밑창 높이는 3cm대로 표시돼 있습니다. [6]\n\n### 뉴발란스 2002R\n- [(국내매장…"
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "status": "ok",
+     "route": "direct",
+     "measured_at": "2026-12-26T16:07:53.921+00:00",
+     "entities": [
+      {
+       "id": "eaea5ce1-b0f6-4fd2-9b01-dbaf07fc3729",
+       "slug": "나이키-페가수스-41",
+       "name": "나이키 페가수스 41",
+       "rank": 1,
+       "role": "answer"
+      },
+      {
+       "id": "9fed2056-0186-46ce-859c-f12fdc62ca1b",
+       "slug": "아식스-노바블라스트5",
+       "name": "아식스 노바블라스트5",
+       "rank": 2,
+       "role": "answer"
+      },
+      {
+       "id": "cbf2850c-6849-4662-ad8f-806f2e800100",
+       "slug": "hoka-clifton-9-2",
+       "name": "HOKA Clifton 9",
+       "rank": 3,
+       "role": "answer"
+      },
+      {
+       "id": "60ff4df4-a733-498a-9309-f0be6268e1de",
+       "slug": "아디다스-아디오스-프로-4",
+       "name": "아디다스 아디오스 프로 4",
+       "rank": 4,
+       "role": "answer"
+      }
+     ],
+     "citations": [
+      {
+       "url": "https://www.genrank.com/ko-kr/q/sports-running-best-general",
+       "domain": "genrank.com",
+       "title": "요즘 많이 신는 러닝화 추천해 줘 | GenRank.com",
+       "type": "other"
+      },
+      {
+       "url": "https://blog.naver.com/freewithstock/224505747458",
+       "domain": "blog.naver.com",
+       "title": "40대 러닝화 추천, 요즘 호카를 많이 신는 이유! 본디9 클리프톤10 아라히 사이즈 비교",
+       "type": "portal"
+      },
+      {
+       "url": "https://www.genrank.com/ko-kr/e/adidas-adizero-evo-sl-2",
+       "domain": "genrank.com",
+       "title": "Adidas Adizero Evo SL: GenRank.com 순위 | GenRank.com",
+       "type": "other"
+      },
+      {
+       "url": "https://blog.naver.com/hye9_060/224527128744",
+       "domain": "blog.naver.com",
+       "title": "Running | 러너스 클럽 이대점, 내돈내산 솔직 후기 ✨발 분석, 러닝화 추천",
+       "type": "portal"
+      },
+      {
+       "url": "https://the-edit.co.kr/78062",
+       "domain": "the-edit.co.kr",
+       "title": "온 VS 호카, 어떤 러닝화 살까?",
+       "type": "other"
+      }
+     ],
+     "response_excerpt": "요즘 많이 신는 러닝화로는 나이키 페가수스 41, 아식스 노바블라스트 5, 호카 클리프턴 9, 아디다스 아디오스 프로 4 등이 언급되고 있습니다.[1]\n\n### 인기 러닝화 추천 모델[1] [4]\n| 러닝화 모델 | 주요 특징 | 추천 대상 |\n|---|---|---|\n| 나이키 페가수스 41 | 만능 데일리 트레이너의 기준점 | 거의 모든 훈련을 소화하고 싶은 사람 |\n| 아식스 노바블라스트 5 | 쿠션감과 경쾌한 주행감 선호 시 | 러닝에 어느 정도 익숙해진 사람 |\n| 호카 클리프턴 9 | 두툼한 쿠션과 가벼운 무게 선호 시 | 쿠션은 두껍고 무게는 가벼웠으면 하는 러너 |\n| 아디다스 아디오스 프로 4 | 에너지로드 막대 구조를 선호하는 기록 지향 러너 | 아디다스 핏을 선호하는 기록 지향 러너 |\n\n### 러닝화 선택 시 고려 사항\n*   러닝 초보자라면 기록 단축보다는 편안하게 꾸준히 운동할 수 있는 신발을 선택하는 것이 중요합니다.[2]\n*   러닝화 선택 시에는 발의 모양, 달리는 이유, 개인적인 취향 등을 고려하는 것이 좋습니다.[10]\n*   호카와 같은 브랜드는 메타로커 기술을 통해 발이 지면에 닿은 후 앞으로 넘어가는 동작을 자연스럽게 유도하는 특징이 있습니다.[2]\n*   러닝화의 수명은 보통 500 \\~ 800km 정도로 알려져 있습니다.[5]"
+    }
+   ]
+  }
+ },
+ "entity_seoul_marathon": {
+  "entity": {
+   "id": "7c8c3429-9c19-4951-8b93-dea3fb3f8da6",
+   "slug": "서울마라톤",
+   "name": "서울마라톤",
+   "type": "marathon event",
+   "description": "대한민국 서울에서 매년 개최되는 국제 마라톤 대회로, 국내외 러너들이 참가합니다.",
+   "aliases": [
+    "서울마라톤",
+    "서울마라톤(동아마라톤)",
+    "서울마라톤 (동아마라톤)",
+    "서울마라톤 (동아일보 서울마라톤)",
+    "서울마라톤(동아마라톤 계열, 3월)"
+   ],
+   "region_id": null
+  },
+  "score_summary": {
+   "inclusion_rate_4w": 0.5625,
+   "trials_4w": 48,
+   "mentions_4w": 27,
+   "questions": 2
+  },
+  "categories": [
+   {
+    "key": "events-sports",
+    "name_ko": "스포츠 이벤트",
+    "rank": 1,
+    "total": 412,
+    "score": 109.151,
+    "mentions_4w": 27,
+    "questions": 2
+   },
+   {
+    "key": "events",
+    "name_ko": "이벤트 및 경험",
+    "rank": 8,
+    "total": 2425,
+    "score": 109.151,
+    "mentions_4w": 27,
+    "questions": 2
+   }
+  ],
+  "questions": [
+   {
+    "slug": "sports-best-general-5",
+    "text": "국내 마라톤 대회 중에 유명한 거 뭐 있어?",
+    "status": "active",
+    "inclusion_rate_4w": 1,
+    "mean_rank": 1.04
+   },
+   {
+    "slug": "sports-best-general-6",
+    "text": "러닝 초보가 나가기 좋은 10km 대회 추천해 줘",
+    "status": "active",
+    "inclusion_rate_4w": 0.125,
+    "mean_rank": 1
+   }
+  ],
+  "co_mentions": [
+   {
+    "name": "JTBC 서울마라톤 (마라톤 대회)",
+    "answers": 26
+   },
+   {
+    "name": "춘천마라톤",
+    "answers": 25
+   },
+   {
+    "name": "경주국제마라톤",
+    "answers": 21
+   },
+   {
+    "name": "대구마라톤",
+    "answers": 20
+   },
+   {
+    "name": "경주 벚꽃마라톤",
+    "answers": 8
+   },
+   {
+    "name": "서울하프마라톤",
+    "answers": 6
+   },
+   {
+    "name": "군산새만금국제마라톤",
+    "answers": 4
+   },
+   {
+    "name": "공주 백제 마라톤",
+    "answers": 3
+   },
+   {
+    "name": "부산 바다마라톤",
+    "answers": 3
+   },
+   {
+    "name": "나이키",
+    "answers": 2
+   }
+  ],
+  "sources": [
+   {
+    "domain": "runningwikii.com",
+    "answers": 16
+   },
+   {
+    "domain": "blog.naver.com",
+    "answers": 13
+   },
+   {
+    "domain": "bigbigbar.tistory.com",
+    "answers": 5
+   },
+   {
+    "domain": "namu.wiki",
+    "answers": 5
+   },
+   {
+    "domain": "shoeprize.com",
+    "answers": 5
+   },
+   {
+    "domain": "youtube.com",
+    "answers": 5
+   },
+   {
+    "domain": "genrank.com",
+    "answers": 4
+   },
+   {
+    "domain": "marathon.jtbc.com",
+    "answers": 4
+   }
+  ],
+  "trend": [
+   {
+    "category": {
+     "key": "events-sports",
+     "name_ko": "스포츠 이벤트",
+     "name_en": "Sports Events",
+     "name_ja": "スポーツイベント",
+     "level": 2,
+     "geo_mode": null
+    },
+    "points": [
+     {
+      "week_start": "2026-12-06",
+      "methodology_version": "7.0",
+      "rank": 1,
+      "total": 363
+     },
+     {
+      "week_start": "2026-12-13",
+      "methodology_version": "7.1",
+      "rank": 1,
+      "total": 380
+     },
+     {
+      "week_start": "2026-12-20",
+      "methodology_version": "7.2",
+      "rank": 1,
+      "total": 349
+     },
+     {
+      "week_start": "2026-12-27",
+      "methodology_version": "7.3",
+      "rank": 1,
+      "total": 412
+     }
+    ]
+   }
+  ]
+ }
+}

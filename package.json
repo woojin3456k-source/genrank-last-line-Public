@@ -1,0 +1,13 @@
+{
+  "name": "last-line-before-finish",
+  "version": "1.0.0",
+  "private": true,
+  "description": "완주 전 마지막 한 줄 — GenRank.com 공개 API v2 기반 마라톤 컷오프 검증기 · 러닝화 1km당 원가 · AI 추천 편차 X-ray (정적 사이트, ZIP 배포)",
+  "scripts": {
+    "sync-data": "python3 scripts/sync_genrank.py",
+    "build": "python3 scripts/build.py",
+    "check": "python3 scripts/check.py",
+    "serve": "python3 scripts/serve.py",
+    "verify": "python3 scripts/build.py && python3 scripts/check.py"
+  }
+}
