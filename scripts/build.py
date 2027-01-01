@@ -625,6 +625,9 @@ def build():
     for name in ("styles.css", "core.js", "app.js", "favicon.svg"):
         shutil.copy2(APP_DIR / "static" / name, dist_dir / "assets" / name)
     shutil.copy2(APP_DIR / "data" / "genrank-snapshot.json", dist_dir / "data" / "genrank-snapshot.json")
+    # v3 검수 스크린샷(docs/desktop-v3.png, docs/mobile-v3.png)을 라이브 사이트에서도 받을 수 있게 복사
+    if (APP_DIR / "docs").exists():
+        shutil.copytree(APP_DIR / "docs", dist_dir / "docs")
 
     print(f"build 완료: {dist_dir}")
     print(f"  홈 1 · 대회 {len(races_view)} · 러닝화 {len(shoes_view)} · 목록 2 · about 1 · 404 · sitemap {len(urls)} URL · OG {len(og_items)}장 · 캘린더 .ics {ics_count}개")
