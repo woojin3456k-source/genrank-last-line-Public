@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//완주 전 마지막 한 줄//Last Line v2//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:완주 전 마지막 한 줄
+BEGIN:VEVENT
+UID:race-13-day@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:대회일 — 장수 트레일 레이스 (JTR 70 · 70km 컷 19:00)
+DESCRIPTION:장수 트레일 레이스 (2027-04-03 (토) 07:00~07:15 (JTR 7
+ 0 웨이브)) · 장수종합경기장 (전북 장수)\n종목: JTR 70 · 
+ 70km 컷 19:00\n제한시간 출처: 공식 요강 확인 (대회 공식 
+ 요강 별도 정리 · 기준일 2027-01-01)\n출처: GenRank.com · 2026
+ -12-27 · 방법론 v7.3\n접수 전 해당 연도 공식 요강·접수 
+ 일정을 다시 확인하세요.
+LOCATION:장수종합경기장 (전북 장수)
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/race/%EC%
+ 9E%A5%EC%88%98-%ED%8A%B8%EB%A0%88%EC%9D%BC-%EB%A0%88%EC%9D%B4%EC%8A%A4-jan
+ gsu-trail-race/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-13-train@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:훈련 시작 D-12주 — 장수 트레일 레이스
+DESCRIPTION:장수 트레일 레이스 대회일(2027-04-03 (토) 07:00~07:
+ 15 (JTR 70 웨이브)) 12주 전. 사이트에서 내 목표 기록으로 
+ 컷오프·관문표를 계산하세요.\n출처: GenRank.com · 2026-12-2
+ 7 · 방법론 v7.3
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/#cutoff
+END:VEVENT
+END:VCALENDAR

@@ -36,9 +36,11 @@
       <span class="brand-name">완주 전 마지막 한 줄</span>
     </a>
     <nav class="nav" aria-label="주요 섹션">
+      <a href="../../#rerank">재정렬</a>
       <a href="../../#cutoff">컷오프</a>
       <a href="../../#cost">1km 원가</a>
       <a href="../../#xray">AI 편차</a>
+      <a href="../../#archive">보관함</a>
       <a href="../../about/">방법론</a>
     </nav>
   </div>
@@ -51,6 +53,8 @@
 </header>
 
 <main id="main">
+<div class="wrap"><div class="errbanner" id="data-banner" role="status" aria-live="polite" hidden></div></div>
+<div class="wrap"><div class="errbanner" id="data-error" role="alert" hidden>계산 데이터를 불러오지 못했습니다. 새로고침(F5)하거나, 아래 정적 순위표·설명을 그대로 확인해 주세요.</div></div>
 
 <section class="pagehead">
   <div class="wrap">
@@ -78,6 +82,11 @@
       <div><dt>수명 가정</dt><dd>650km<small>데일리·쿠션 · 범위 500~800km (제조사 공식 아님)</small></dd></div>
       <div><dt>GenRank 연결</dt><dd><a href="https://www.genrank.com/ko-kr/e/%EB%89%B4%EB%B0%9C%EB%9E%80%EC%8A%A4-1080-v15">GenRank에서 이 러닝화 보기 →</a><small><a href="https://www.genrank.com/ko-kr/q/sports-running-best-general">질문 원답변 페이지</a></small></dd></div>
     </dl>
+    <div class="action-bar" id="shoe-actions">
+      <button type="button" class="btn btn-ghost btn-sm bkm-btn" id="shoe-book" data-book-shoe="뉴발란스-1080-v15" aria-pressed="false">☆ 보관함에 넣기</button>
+      <a class="btn btn-ghost btn-sm" href="../../calendar/shoe-07.ics" download>교체 예정일 .ics (주 30km 기준)</a>
+      <button type="button" class="btn btn-sm" id="shoe-ics-live">내 조건 교체 예정일 .ics 받기</button>
+    </div>
   </div>
 </section>
 
@@ -99,6 +108,7 @@
           <input id="in-life" type="range" min="500" max="800" step="25" value="650">
         </label>
         <label class="fld" for="in-used"><span class="lbl">이미 신은 거리</span><span class="input-unit"><input id="in-used" type="number" min="0" max="2000" step="10" value="0" inputmode="numeric"> km</span></label>
+        <div class="errbanner" id="shoe-error" role="alert" aria-live="assertive" hidden></div>
       </div>
       <div class="result" id="shoe-result" aria-live="polite">
         <div class="result-head"><span class="stamp stamp-ink" id="s-stamp">1km당</span><span class="result-label">이 신발의 1km당 원가</span></div>
@@ -290,7 +300,7 @@
             <td><a href="../nike-alphafly-3-2/"><span class="rno">09</span>Nike Alphafly 3</a></td>
             <td class="num">359,000원</td>
             <td class="num">350km</td>
-            <td class="num strong">1026원</td>
+            <td class="num strong">1,026원</td>
             <td class="num hide-sm">59.6</td>
           </tr>
           
@@ -341,12 +351,13 @@
     </div>
     <div class="foot-bottom">
       <span>에디션 2026-12-27 (2026-53주) · 방법론 v7.3 · 완료 문항 2,939개</span>
-      <span><a href="../../about/">데이터와 방법론</a></span>
+      <span><a href="../../races/">대회 16개</a> · <a href="../../shoes/">러닝화 10종</a> · <a href="../../about/">데이터와 방법론</a></span>
     </div>
   </div>
 </footer>
 
-<script id="page-data" type="application/json">{"page": "shoe", "slug": "뉴발란스-1080-v15", "name": "뉴발란스 1080 v15", "rank": 7, "price": 209000, "lifespan_default": 650, "lifespan_lo": 500, "lifespan_hi": 800, "lifespan_label": "데일리·쿠션", "weekly_default": 30, "today": "2027-01-01", "compare": [{"slug": "나이키-페가수스-41", "name": "나이키 페가수스 41", "price": 159000, "lifespan": 650}, {"slug": "아식스-노바블라스트5", "name": "아식스 노바블라스트5", "price": 169000, "lifespan": 650}, {"slug": "나이키-하이브리드-rn", "name": "나이키 하이브리드 RN", "price": 189000, "lifespan": 550}, {"slug": "아디다스-아디오스-프로-4", "name": "아디다스 아디오스 프로 4", "price": 299000, "lifespan": 350}, {"slug": "asics-novablast-6-2", "name": "ASICS Novablast 6", "price": 179000, "lifespan": 650}, {"slug": "adidas-adizero-evo-sl-2", "name": "Adidas Adizero Evo SL", "price": 209000, "lifespan": 550}, {"slug": "뉴발란스-1080-v15", "name": "뉴발란스 1080 v15", "price": 209000, "lifespan": 650}, {"slug": "나이키-페가수스42", "name": "나이키 페가수스42", "price": 169000, "lifespan": 650}, {"slug": "nike-alphafly-3-2", "name": "Nike Alphafly 3", "price": 359000, "lifespan": 350}, {"slug": "호카-본디-9", "name": "호카 본디 9", "price": 219000, "lifespan": 650}]}</script>
+<script id="page-data" type="application/json">{"page": "shoe", "base": "../../", "slug": "뉴발란스-1080-v15", "name": "뉴발란스 1080 v15", "rank": 7, "score": 63.3445, "genrank_url": "https://www.genrank.com/ko-kr/e/%EB%89%B4%EB%B0%9C%EB%9E%80%EC%8A%A4-1080-v15", "ics": "calendar/shoe-07.ics", "replace_date": "2027-06-02", "price": 209000, "lifespan_default": 650, "lifespan_lo": 500, "lifespan_hi": 800, "lifespan_label": "데일리·쿠션", "weekly_default": 30, "today": "2027-01-01", "edition": {"week_start": "2026-12-27", "iso_week": "2026-53", "methodology_version": "7.3"}, "compare": [{"slug": "나이키-페가수스-41", "name": "나이키 페가수스 41", "price": 159000, "lifespan": 650}, {"slug": "아식스-노바블라스트5", "name": "아식스 노바블라스트5", "price": 169000, "lifespan": 650}, {"slug": "나이키-하이브리드-rn", "name": "나이키 하이브리드 RN", "price": 189000, "lifespan": 550}, {"slug": "아디다스-아디오스-프로-4", "name": "아디다스 아디오스 프로 4", "price": 299000, "lifespan": 350}, {"slug": "asics-novablast-6-2", "name": "ASICS Novablast 6", "price": 179000, "lifespan": 650}, {"slug": "adidas-adizero-evo-sl-2", "name": "Adidas Adizero Evo SL", "price": 209000, "lifespan": 550}, {"slug": "뉴발란스-1080-v15", "name": "뉴발란스 1080 v15", "price": 209000, "lifespan": 650}, {"slug": "나이키-페가수스42", "name": "나이키 페가수스42", "price": 169000, "lifespan": 650}, {"slug": "nike-alphafly-3-2", "name": "Nike Alphafly 3", "price": 359000, "lifespan": 350}, {"slug": "호카-본디-9", "name": "호카 본디 9", "price": 219000, "lifespan": 650}]}</script>
+<script src="../../assets/core.js" defer></script>
 <script src="../../assets/app.js" defer></script>
 </body>
 </html>

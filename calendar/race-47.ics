@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//완주 전 마지막 한 줄//Last Line v2//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:완주 전 마지막 한 줄
+BEGIN:VEVENT
+UID:race-47-day@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:대회일 — 골드코스트 마라톤 (풀 42.195km 컷 6:40)
+DESCRIPTION:골드코스트 마라톤 (2027-07-04 (일)) · 골드코스트
+ \n종목: 풀 42.195km 컷 6:40\n제한시간 출처: 2차 출처 · 전
+ 회 기준 (대회 공식 요강 별도 정리 · 기준일 2027-01-01)\n
+ 접수: 2027 접수 1월 8일 마감 · 추첨 결과 1월 19~28일 안내
+  (2차 매체 기준 — 공식 확인 필요)\n출처: GenRank.com · 202
+ 6-12-27 · 방법론 v7.3\n접수 전 해당 연도 공식 요강·접수 
+ 일정을 다시 확인하세요.
+LOCATION:골드코스트
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/race/%EA%
+ B3%A8%EB%93%9C%EC%BD%94%EC%8A%A4%ED%8A%B8-%EB%A7%88%EB%9D%BC%ED%86%A4/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-47-train@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:훈련 시작 D-12주 — 골드코스트 마라톤
+DESCRIPTION:골드코스트 마라톤 대회일(2027-07-04 (일)) 12주 전
+ . 사이트에서 내 목표 기록으로 컷오프·관문표를 계산
+ 하세요.\n출처: GenRank.com · 2026-12-27 · 방법론 v7.3
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/#cutoff
+END:VEVENT
+BEGIN:VEVENT
+UID:race-47-regdeadline@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:접수 마감 — 골드코스트 마라톤
+DESCRIPTION:2027 접수 1월 8일 마감 · 추첨 결과 1월 19~28일 안
+ 내 (2차 매체 기준 — 공식 확인 필요)\n출처: raceweather.run
+  — 골드코스트 마라톤 (2차 정리)\n접수 전 공식 페이지
+ 에서 확인하세요.
+URL:https://raceweather.run/majors
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//완주 전 마지막 한 줄//Last Line v2//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:완주 전 마지막 한 줄
+BEGIN:VEVENT
+UID:shoe-10-replace@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270602
+DTEND;VALUE=DATE:20270603
+SUMMARY:러닝화 교체 검토 — 호카 본디 9 (650km 기준)
+DESCRIPTION:호카 본디 9 정가 219\,000원 ÷ 650km = 337원/km. 주 30
+ km 기준 교체 예정일. 내 누적 주행거리에 맞춘 교체일은
+  사이트 보관함에서 계산한다.\n출처: GenRank.com · 2026-12-2
+ 7 · 방법론 v7.3
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/shoe/%ED%
+ 98%B8%EC%B9%B4-%EB%B3%B8%EB%94%94-9/
+END:VEVENT
+END:VCALENDAR

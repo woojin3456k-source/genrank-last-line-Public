@@ -1,0 +1,49 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//완주 전 마지막 한 줄//Last Line v2//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:완주 전 마지막 한 줄
+BEGIN:VEVENT
+UID:race-43-day@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:대회일 — 경주 벚꽃마라톤 (하프 21.0975km 컷 2:30)
+DESCRIPTION:경주 벚꽃마라톤 (2027-04-03 (토) 08:00) · 경주 보
+ 덕동행정복지센터 옆 헬기장 (보문관광단지)\n종목: 하
+ 프 21.0975km 컷 2:30\, 10km 컷 1:30\, 5km 컷 1:30\n제한시간 출처
+ : 공식 요강 확인 (대회 공식 요강 별도 정리 · 기준일 20
+ 27-01-01)\n접수: 2027년 접수는 종목별로 1월 6일(하프)·7일(
+ 10km)·8일(5km) 오전 10시 선착순 시작 (마감일 미공개)\n출
+ 처: GenRank.com · 2026-12-27 · 방법론 v7.3\n접수 전 해당 연도
+  공식 요강·접수 일정을 다시 확인하세요.
+LOCATION:경주 보덕동행정복지센터 옆 헬기장 (보문관광단
+ 지)
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/race/%EA%
+ B2%BD%EC%A3%BC-%EB%B2%9A%EA%BD%83%EB%A7%88%EB%9D%BC%ED%86%A4/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-43-train@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:훈련 시작 D-12주 — 경주 벚꽃마라톤
+DESCRIPTION:경주 벚꽃마라톤 대회일(2027-04-03 (토) 08:00) 12주 
+ 전. 사이트에서 내 목표 기록으로 컷오프·관문표를 계
+ 산하세요.\n출처: GenRank.com · 2026-12-27 · 방법론 v7.3
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/#cutoff
+END:VEVENT
+BEGIN:VEVENT
+UID:race-43-regopen@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20270106
+DTEND;VALUE=DATE:20270107
+SUMMARY:접수 시작 — 경주 벚꽃마라톤
+DESCRIPTION:2027년 접수는 종목별로 1월 6일(하프)·7일(10km)·8
+ 일(5km) 오전 10시 선착순 시작 (마감일 미공개)\n출처: Crew
+ Hub 제34회 경주벚꽃마라톤 (공식 홈페이지 12-30 확인)\n접
+ 수 전 공식 페이지에서 확인하세요.
+URL:https://crewhub.kr/races/2027-gyeongju-cherry-blossom-marathon
+END:VEVENT
+END:VCALENDAR

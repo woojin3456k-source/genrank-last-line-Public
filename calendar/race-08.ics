@@ -1,0 +1,34 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//완주 전 마지막 한 줄//Last Line v2//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:완주 전 마지막 한 줄
+BEGIN:VEVENT
+UID:race-08-day@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261018
+SUMMARY:대회일 — 경주국제마라톤 (풀 42.195km 컷 5:00)
+DESCRIPTION:경주국제마라톤 (2026-10-17 (토) 08:00) · 경주\n종
+ 목: 풀 42.195km 컷 5:00\, 하프 21.0975km 컷 2:30\, 10km 컷 1:30\n
+ 제한시간 출처: 공식 요강 확인 (대회 공식 요강 별도 정
+ 리 · 기준일 2027-01-01)\n출처: GenRank.com · 2026-12-27 · 방법
+ 론 v7.3\n접수 전 해당 연도 공식 요강·접수 일정을 다시 
+ 확인하세요.
+LOCATION:경주
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/race/%EA%
+ B2%BD%EC%A3%BC%EA%B5%AD%EC%A0%9C%EB%A7%88%EB%9D%BC%ED%86%A4/
+END:VEVENT
+BEGIN:VEVENT
+UID:race-08-train@lastline-before-finish
+DTSTAMP:20270101T082345Z
+DTSTART;VALUE=DATE:20260725
+DTEND;VALUE=DATE:20260726
+SUMMARY:훈련 시작 D-12주 — 경주국제마라톤
+DESCRIPTION:경주국제마라톤 대회일(2026-10-17 (토) 08:00) 12주 
+ 전. 사이트에서 내 목표 기록으로 컷오프·관문표를 계
+ 산하세요.\n출처: GenRank.com · 2026-12-27 · 방법론 v7.3
+URL:https://woojin3456k-source.github.io/genrank-last-line-Public/#cutoff
+END:VEVENT
+END:VCALENDAR
