@@ -24,13 +24,14 @@
             <td class="num">{{ won(s.price_krw) }}</td>
             <td class="num">{{ s.lifespan.default }}km</td>
             <td class="num strong">{{ num0(s.cost_per_km) }}원<small>/km</small></td>
-            <td class="nowrap"><a class="gref" href="{{ s.genrank_url }}" target="_blank" rel="noopener">GenRank</a> <a href="{{ base }}{{ s.ics }}" download>.ics</a></td>
+            <td class="nowrap"><a class="gref" href="{{ s.genrank_url }}" target="_blank" rel="noopener" aria-label="{{ s.name }} GenRank 원본 페이지">GenRank 원본 →</a> <a href="{{ base }}{{ s.ics }}" download>.ics</a></td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
     <p class="note">1km당 원가 = 국내 정가 ÷ 용도별 수명 가정(데일리·쿠션 650km, 템포·하이브리드 550km, 레이싱 350km). 주 {{ weekly_default }}km 기준 교체 예정일은 각 러닝화 페이지와 홈 표에서 주간 거리를 바꿔 계산할 수 있다.</p>
+    <p class="note">출처: <a href="{{ GR_CAT_RUNNING }}" target="_blank" rel="noopener">GenRank 러닝화 및 러닝 장비 순위 원본 →</a> · <a href="{{ q_url('sports-running-best-general') }}" target="_blank" rel="noopener">질문 원답변 페이지 →</a></p>
     <p class="note"><a href="../#rerank">← 내 예산으로 AI 순위 다시 짜기</a> · <a href="../races/">마라톤 대회 16개 전체 목록 →</a></p>
   </div>
 </section>

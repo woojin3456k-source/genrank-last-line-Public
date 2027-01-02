@@ -1,10 +1,44 @@
-# 완주 전 마지막 한 줄 — v3
+# 완주 전 마지막 한 줄 — v4 (v3 보완)
 
-> **AI가 1위로 뽑은 마라톤 대회와 러닝화를, 첫 화면에서 내 목표 기록·주간 거리·예산으로 바로 다시 짜고, 다음 행동(공식 페이지·캘린더 .ics·목표 달성 플랜)과 내 보관함(localStorage)까지 이어 준다.** (v3 · 2027-01-01)
+> **AI가 1위로 뽑은 마라톤 대회와 러닝화를, 첫 화면에서 내 목표 기록·주간 거리·예산으로 바로 다시 짜고, 다음 행동(공식 페이지·캘린더 .ics·목표 달성 플랜)과 내 보관함(localStorage)까지 이어 준다.** (v4 · 2027-01-03 · v3 보완)
 >
 > GenRank.com 공개 API v2.13.1 · **측정 주 `2026-12-27` (2026-53주) · 방법론 `v7.3`** · 완료 문항 2,939개 · **Source: GenRank.com**
 
 라이브: <https://woojin3456k-source.github.io/genrank-last-line-Public/> · 저장소 `woojin3456k-source/genrank-last-line-Public` · 시연 영상: <https://youtu.be/_vtNhJ7OFrI>
+
+## 실행 방법 (Quick Start)
+
+| 항목 | 값 |
+|---|---|
+| **라이브 URL** | <https://woojin3456k-source.github.io/genrank-last-line-Public/> |
+| **저장소 경로** | <https://github.com/woojin3456k-source/genrank-last-line-Public> — 소스 `app/`, 빌드 결과 `app/dist/` |
+| **실행 환경** | 정적 HTML·CSS·JS. 서버·DB·계정·API 키 **불필요** (아래 1번은 Python 3 또는 Node.js만 있으면 됨) |
+
+### 1) 빌드된 사이트를 로컬에서 바로 실행 (복사해서 붙여넣기)
+
+```bash
+git clone https://github.com/woojin3456k-source/genrank-last-line-Public.git
+cd genrank-last-line-Public/app/dist
+python3 -m http.server 8000        # 브라우저에서 http://localhost:8000 열기
+# 또는 Node.js가 있으면: npx serve .   → 표시된 주소(기본 http://localhost:3000) 열기
+```
+
+### 2) 소스에서 다시 빌드해서 실행
+
+```bash
+cd genrank-last-line-Public/app
+pip install -r requirements.txt    # Jinja2, PyMuPDF
+SITE_URL=https://woojin3456k-source.github.io/genrank-last-line-Public \
+BASE_PATH=/genrank-last-line-Public \
+python3 scripts/build.py           # data/genrank-snapshot.json → dist/ (정적 HTML 31개·OG 28장·.ics 26개)
+python3 scripts/serve.py           # → http://127.0.0.1:8787
+# 또는: python3 -m http.server 8000 --directory dist
+python3 scripts/check.py           # 산출물·링크·계산 검사
+```
+
+- `build.py`는 저장소에 커밋된 `data/genrank-snapshot.json`(에디션 2026-12-27 · v7.3)을 쓰므로 **API 키 없이 그대로 재현**된다.
+- 주간 데이터를 새로 받을 때만: `python3 scripts/sync_genrank.py` (키는 `GENRANK_API_KEY` 환경변수 또는 `../.env`에서만 읽음) → `python3 scripts/build.py`.
+- GitHub Pages 배포: `gh-pages` 브랜치 루트에 `dist/` 내용을 올림(내부 링크 전부 상대 경로).
 
 ## v3 첫 화면 (PC 1280×720 · 모바일 390×844)
 
@@ -18,6 +52,13 @@
 2. **느린 응답·로딩 안내와 복원력**: 스냅샷 로딩 중 스켈레톤, **2초 이상 지연 시** `데이터를 불러오는 데 시간이 걸리고 있어요 · 기본 스냅샷으로 먼저 계산합니다` 배너와 `[다시 시도]`, 실패 시 `[다시 시도]` 버튼. 로딩·판정 영역에 `role="status"`·`aria-live="polite"`·`aria-atomic`·`aria-busy`.
 3. **README 최상단**: 실제 호출한 API v2 경로 15개, 측정 주 `2026-12-27`, 방법론 `v7.3`, 핵심 산출 로직 요약표를 첫 100줄 안으로 올렸다.
 4. **반전 요약 카드**: 같은 질문(*요즘 많이 신는 러닝화 추천해 줘*)에 **6개 AI가 낸 1위가 5개의 서로 다른 1위**로 갈렸다는 사실을 첫 화면 판정 바로 아래 1장 카드로 배치(모델별 1위 6개 나열 + Naver AI Tab 1~5위 중 5개가 다른 모델에게 0회 언급). 시연 영상은 기존 YouTube URL을 유지하고, PC/모바일 v3 스크린샷을 `docs/`에 커밋해 위 표에 임베드했다.
+
+## v4에서 바뀐 것 (2027-01-03 · v3 보완, 추가만 함)
+
+1. **GenRank.com 출처 페이지 직접 링크**: 데이터가 보이는 모든 곳에 `GenRank 원본 →` 링크를 붙였다. 재정렬 대회/러닝화 표, 컷오프 표, 1km 원가 표, X-ray 멘션 표, 순위판 두 표, 대회·러닝화 목록의 모든 행(각 엔티티 `/ko-kr/e/{slug}`), 컷오프 결과 패널(`#cut-genrank`), 재정렬 결과·첫 화면 판정 옆 원본 링크(`#rr-src`·`#hero-src`), 반전 카드 각 모델 1위(엔티티), X-ray 원답변 ledger(질문 `/ko-kr/q/...`), 서울마라톤 배번호·통계 카드(카테고리 `/ko-kr/c/...`). 모든 링크는 GenRank 사이트가 실제로 쓰는 경로다.
+2. **README `실행 방법 (Quick Start)`**: 저장소 최상단에 라이브 URL·저장소 경로와 복사해 붙여넣는 로컬 실행 명령(`python3 -m http.server 8000`, `npx serve .`, `scripts/build.py`·`serve.py`·`check.py`)을 명시했다.
+3. **빈 결과 화면**: 검색·필터 0건(컷오프 표), 목표 기록으로 대회 전원 탈락(재정렬 대회), 예산으로 러닝화 0개(재정렬 러닝화), 종목에 대회 0개일 때 표 대신 빈 상태 카드와 한 번에 되돌리는 `[필터 초기화]`·`[기본값 5:10으로 복원]`·`[예산 250,000원으로 복원]` 버튼을 표시한다.
+- v4 스크린샷: `docs/desktop-v4.png`(PC 1280×720) · `docs/mobile-v4.png`(모바일 390×844 @2x) · 빈 결과 예시 `docs/empty-state-v4.png`(컷오프 검색 0건) · `docs/empty-budget-v4.png`(예산 50,000원 → 러닝화 0개).
 
 ## 사용한 GenRank.com API v2 경로 (v2.13.1 · 전부 GET · 동기화 1회 15요청)
 

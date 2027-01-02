@@ -24,7 +24,7 @@
       <div><dt>가격</dt><dd>{{ won(shoe.price_krw) }}<small>{{ shoe.price_label }} · {{ shoe.price_note }}</small></dd></div>
       <div><dt>스펙</dt><dd>{{ shoe.weight_g ~ 'g' if shoe.weight_g else '무게 미확인' }} · 드롭 {{ shoe.drop_mm ~ 'mm' if shoe.drop_mm else '미확인' }}<small>{{ shoe.midsole or '미드솔 표기 미확인' }}{% if shoe.plate %} · {{ shoe.plate }}{% endif %}</small></dd></div>
       <div><dt>수명 가정</dt><dd>{{ shoe.lifespan.default }}km<small>{{ shoe.lifespan.label }} · 범위 {{ shoe.lifespan.lo }}~{{ shoe.lifespan.hi }}km (제조사 공식 아님)</small></dd></div>
-      <div><dt>GenRank 연결</dt><dd><a href="{{ shoe.genrank_url }}">GenRank에서 이 러닝화 보기 →</a><small><a href="{{ q_url('sports-running-best-general') }}">질문 원답변 페이지</a></small></dd></div>
+      <div><dt>GenRank 연결</dt><dd><a href="{{ shoe.genrank_url }}" target="_blank" rel="noopener">GenRank {{ shoe.name }} 원본 페이지 →</a><small><a href="{{ q_url('sports-running-best-general') }}" target="_blank" rel="noopener">질문 원답변 페이지 →</a></small></dd></div>
     </dl>
     <div class="action-bar" id="shoe-actions">
       <button type="button" class="btn btn-ghost btn-sm bkm-btn" id="shoe-book" data-book-shoe="{{ shoe.slug }}" aria-pressed="false">☆ 보관함에 넣기</button>
@@ -97,6 +97,7 @@
         </tbody>
       </table>
     </div>
+    <p class="note src-line">출처: <a href="{{ q_url('sports-running-best-general') }}" target="_blank" rel="noopener">GenRank 질문 원답변 페이지 →</a> · <a href="{{ GR_CAT_RUNNING }}" target="_blank" rel="noopener">GenRank 러닝화 순위 원본 →</a></p>
     <div class="callout">
       <p class="callout-k">편차 한 줄</p>
       <p class="callout-b">4주 {{ shoe.trials_total }}회 시도에서 <strong>{{ shoe.max_models|join(', ') }}</strong>가 최다 {{ shoe.mentions_max }}회, <strong>{{ shoe.min_models|join(', ') }}</strong>가 최저 {{ shoe.mentions_min }}회였다. 같은 질문의 답변 순위는 <strong>{{ shoe.q_named }}</strong>개 모델에만 있고, 가장 높은 순위는 <strong>{{ shoe.q_best if shoe.q_best else '없음' }}{{ '위' if shoe.q_best else '' }}</strong>다. <a href="{{ q_url('sports-running-best-general') }}">질문 원답변·인용 보기 →</a></p>
@@ -115,7 +116,7 @@
     </header>
     <div class="scroll-x">
       <table class="tbl tbl-cost">
-        <thead><tr><th>러닝화</th><th class="num">정가</th><th class="num">수명 가정</th><th class="num">1km당</th><th class="num hide-sm">GenRank</th></tr></thead>
+        <thead><tr><th>러닝화</th><th class="num">정가</th><th class="num">수명 가정</th><th class="num">1km당</th><th class="num hide-sm">GenRank 점수</th><th>출처</th></tr></thead>
         <tbody>
           {% for x in compare|sort(attribute='cost_per_km') %}
           <tr{% if x.slug == shoe.slug %} class="is-self"{% endif %}>
@@ -124,6 +125,7 @@
             <td class="num">{{ x.lifespan.default }}km</td>
             <td class="num strong">{{ num0(x.cost_per_km) }}원</td>
             <td class="num hide-sm">{{ score1(x.genrank_score) }}</td>
+            <td class="nowrap"><a class="gref" href="{{ x.genrank_url }}" target="_blank" rel="noopener" aria-label="{{ x.name }} GenRank 원본 페이지">GenRank 원본 →</a></td>
           </tr>
           {% endfor %}
         </tbody>
@@ -152,7 +154,7 @@
           <li><a href="{{ s.url }}" rel="nofollow noopener" target="_blank">{{ s.label }}</a><small>확인 {{ s.checked }}</small></li>
           {% endfor %}
         </ul>
-        <p class="note">가격·스펙은 공식몰·가격비교·정리 매체에서 확인한 값으로, GenRank.com 데이터가 아니다. GenRank 순위·멘션은 <a href="{{ shoe.genrank_url }}">GenRank 러닝화 엔티티 페이지</a>와 <a href="{{ GR_CAT_RUNNING }}">러닝화 카테고리</a>에서 확인할 수 있다.</p>
+        <p class="note">가격·스펙은 공식몰·가격비교·정리 매체에서 확인한 값으로, GenRank.com 데이터가 아니다. GenRank 순위·멘션은 <a href="{{ shoe.genrank_url }}" target="_blank" rel="noopener">GenRank {{ shoe.name }} 원본 페이지</a>와 <a href="{{ GR_CAT_RUNNING }}" target="_blank" rel="noopener">러닝화 카테고리</a>에서 확인할 수 있다.</p>
         <p class="note"><a href="../../#cost">← 러닝화 1km 원가 표로 돌아가기</a></p>
       </div>
     </div>

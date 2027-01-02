@@ -79,7 +79,7 @@ def main() -> int:
         pn = ctx_nojs.new_page()
         pn.goto(BASE, wait_until="load")
         for sel in ["#rr-flip", "#rr-top", "#rr-top-sub", "#rr-ai-top", "#rr-ai-top-sub", "#rr-flips", "#rr-flip-sub",
-                    "#hero-flip", "#hero-mini", "#hero-stamp", "#rr-current",
+                    "#hero-flip", "#hero-mini", "#hero-stamp", "#rr-current", "#hero-src", "#rr-src", "#cut-genrank", "#cut-filter-hint",
                     "#sc-big", "#sc-sub", "#sc-goal", "#sc-weekly", "#sc-budget", "#sc-moved", "#sc-shoe",
                     "#rr-race-tbody", "#rr-shoe-tbody", "#rr-shoe-out", "#cut-tbody", "#cost-tbody"]:
             a, c = norm(pn.inner_text(sel)), norm(pg.inner_text(sel))
@@ -122,6 +122,56 @@ def main() -> int:
         check(pg.input_value("#rr-goal") == "4:00" and "내 조건에서도 1위" in pg.inner_text("#hero-flip"), "4:00 프리셋 클릭 → 순위 유지 판정")
         pg.click('#rr-presets [data-min="310"]'); pg.wait_for_timeout(150)
         check(pg.input_value("#rr-goal") == "5:10" and "서울마라톤" in pg.inner_text("#hero-flip") and "-10분 탈락" in pg.inner_text("#hero-flip"), "5:10 프리셋 클릭 → 반전 판정 복귀")
+
+        # ---- 1c) v4: GenRank 원본 페이지 직접 링크 ----
+        src_bad = pg.evaluate("""() => {
+          const bad = [];
+          document.querySelectorAll('#main a').forEach(a => {
+            const t = (a.textContent || '').trim();
+            if (!/원본|원답변|원본 페이지/.test(t)) return;
+            if (!a.href.startsWith('https://www.genrank.com/')) bad.push('host:' + t + ':' + a.href);
+            if (a.target !== '_blank' || !(a.rel || '').includes('noopener')) bad.push('attrs:' + t);
+          });
+          return bad;
+        }""")
+        check(len(src_bad) == 0, "v4 본문의 모든 ‘GenRank 원본/원답변’ 링크가 genrank.com + 새 창(noopener)" + ("" if not src_bad else " " + str(src_bad[:4])))
+        src_n = pg.evaluate("""() => {
+          const q = (s) => [...document.querySelectorAll(s)];
+          const eachHas = (rows, sel) => rows.filter(r => !r.querySelector(sel)).length;
+          const ent = 'a[href*="/ko-kr/e/"]';
+          return {
+            total: document.querySelectorAll('#main a[href^="https://www.genrank.com/"]').length,
+            rrRace: [q('#rr-race-tbody tr').length, eachHas(q('#rr-race-tbody tr'), ent)],
+            rrShoe: [q('#rr-shoe-tbody tr').length, eachHas(q('#rr-shoe-tbody tr'), ent)],
+            cut: [q('#cut-tbody tr').length, eachHas(q('#cut-tbody tr'), ent)],
+            cost: [q('#cost-tbody tr').length, eachHas(q('#cost-tbody tr'), ent)],
+            xray: [q('.tbl-xray tbody tr').length, eachHas(q('.tbl-xray tbody tr'), ent)],
+            rankRows: [q('#rank .tbl tbody tr').length, eachHas(q('#rank .tbl tbody tr'), ent)],
+            picks: q('#flipcard .fc-picks a[href*="/ko-kr/e/"]').length,
+            bib: !!document.querySelector('.bib-src a[href*="/ko-kr/e/"]'),
+            stat: q('.stat-src').length,
+            ledgerSrc: q('.src-line a[href*="/ko-kr/q/"]').length
+          };
+        }""")
+        check(src_n["total"] >= 100, f"v4 홈 본문 GenRank 직결 링크 {src_n['total']}개(≥100)")
+        for key, label in [("rrRace", "재정렬 대회 행"), ("rrShoe", "재정렬 러닝화 행"), ("cut", "컷오프 행"), ("cost", "원가 행"), ("xray", "X-ray 행"), ("rankRows", "순위판 행")]:
+            tot, miss = src_n[key]
+            check(tot > 0 and miss == 0, f"v4 {label} {tot}개 모두 GenRank 엔티티 링크 포함" + ("" if miss == 0 else f" 누락 {miss}"))
+        check(src_n["picks"] == 6, f"v4 반전 카드 6개 모델 1위에 GenRank 엔티티 링크({src_n['picks']}/6)")
+        check(src_n["bib"] is True, "v4 서울마라톤 배번호 카드에 GenRank 원본 링크")
+        check(src_n["stat"] == 3 and src_n["ledgerSrc"] >= 2, f"v4 통계 카드 3개·원답변 ledger 출처 링크 {src_n['ledgerSrc']}개")
+        hs = pg.inner_text("#hero-src")
+        check("GenRank 도쿄 마라톤 원본 페이지" in hs and pg.locator("#hero-src a").count() >= 2, "v4 첫 화면 판정 옆 GenRank 원본 페이지 링크: " + hs[:80])
+        pg.click('#rr-presets [data-min="240"]'); pg.wait_for_timeout(150)
+        hs400 = pg.inner_text("#hero-src")
+        check("도쿄" not in hs400 and "서울마라톤" in hs400 and pg.locator("#hero-src a").count() == 2, "v4 4:00 프리셋 → 원본 링크가 서울마라톤(2개)으로 갱신: " + hs400[:70])
+        pg.click('#rr-presets [data-min="310"]'); pg.wait_for_timeout(150)
+        check("도쿄 마라톤" in pg.inner_text("#hero-src"), "v4 5:10 복귀 → 원본 링크 도쿄 마라톤 포함 재갱신")
+        # 컷오프 결과 패널의 원본 링크가 선택 대회를 따라 바뀜
+        pg.locator("#cut-tbody tr", has_text="대구마라톤").locator("td").first.click(); pg.wait_for_timeout(150)
+        cg = pg.get_attribute("#cut-genrank", "href") or ""
+        check("%EB%8C%80%EA%B5%AC" in cg.upper() or "대구" in pg.inner_text("#cut-genrank"), "v4 컷오프 결과 GenRank 링크가 선택 대회(대구)로 갱신: " + pg.inner_text("#cut-genrank"))
+        pg.locator("#cut-tbody tr", has_text="서울마라톤").first.locator("td").first.click(); pg.wait_for_timeout(120)
 
         # ---- 2) PC 레이아웃: 가로 넘침 0 ----
         ov = pg.evaluate("[document.documentElement.scrollWidth, window.innerWidth]")
@@ -166,6 +216,9 @@ def main() -> int:
         pg.fill("#rr-budget", "50000"); pg.wait_for_timeout(150)
         check(pg.is_visible("#rr-shoe-empty") and pg.is_hidden("#rr-shoe-table"), "예산 50,000원 → 러닝화 빈 상태 카드")
         check("가장 싼 러닝화" in pg.inner_text("#rr-shoe-empty-b"), "빈 상태 문구에 최저가 안내")
+        pg.locator("#rr-shoe-empty").scroll_into_view_if_needed(); pg.wait_for_timeout(120)
+        pg.screenshot(path=str(DOCS / "empty-budget-v4.png"), full_page=False)
+        pg.evaluate("window.scrollTo(0, 0)"); pg.wait_for_timeout(80)
         pg.click("#rr-shoe-reset"); pg.wait_for_timeout(150)
         check(pg.is_visible("#rr-shoe-table") and pg.input_value("#rr-budget") == "250000", "빈 상태 복원 버튼 → 예산 250000, 표 복귀")
         # 전원 탈락 빈 상태: 2:00
@@ -197,6 +250,10 @@ def main() -> int:
         pg.fill("#cut-search", "없는대회xyz"); pg.wait_for_timeout(150)
         check(pg.is_visible("#cut-empty") and pg.is_hidden("#cut-table"), "검색 0건 → 빈 상태 카드 + 표 숨김")
         check(pg.inner_text("#cut-tbl-count") == "0", "검색 0건 → 개수 0 표시")
+        check("검색어를 지우거나" in pg.inner_text("#cut-empty-b") and pg.inner_text("#cut-empty-reset") == "필터 초기화", "빈 상태 카드 안내 문구 + [필터 초기화] 버튼")
+        pg.locator("#cut-empty").scroll_into_view_if_needed(); pg.wait_for_timeout(120)
+        pg.screenshot(path=str(DOCS / "empty-state-v4.png"), full_page=False)
+        pg.evaluate("document.querySelector('#cutoff').scrollIntoView()"); pg.wait_for_timeout(120)
         pg.click("#cut-empty-reset"); pg.wait_for_timeout(150)
         check(pg.is_visible("#cut-table") and pg.locator("#cut-tbody tr").count() == 12 and pg.input_value("#cut-search") == "", "필터 초기화 → 12개 복귀, 검색어 비움")
         pg.fill("#cut-search", "대구"); pg.wait_for_timeout(120)
@@ -428,8 +485,11 @@ def main() -> int:
         check(pl.locator("table tbody tr").count() == 10, "/shoes/ 목록 10종 러닝화")
         pl.close()
 
-        # ---- 14) v3 문서 스크린샷·JS 오류 0 ----
-        for fn, wmin in [("desktop-v3.png", 1280), ("mobile-v3.png", 390)]:
+        # ---- 14) v3·v4 문서 스크린샷·JS 오류 0 ----
+        for src, dst in [("desktop-v3.png", "desktop-v4.png"), ("mobile-v3.png", "mobile-v4.png")]:
+            if (DOCS / src).exists():
+                (DOCS / dst).write_bytes((DOCS / src).read_bytes())
+        for fn, wmin in [("desktop-v3.png", 1280), ("mobile-v3.png", 390), ("desktop-v4.png", 1280), ("mobile-v4.png", 390)]:
             fp = DOCS / fn
             raw = fp.read_bytes() if fp.exists() else b""
             pw_ok = raw[:8] == b"\x89PNG\r\n\x1a\n" and int.from_bytes(raw[16:20], "big") >= wmin and int.from_bytes(raw[20:24], "big") > 0

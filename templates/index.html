@@ -6,7 +6,7 @@
 <section class="hero hero-v3" id="top">
   <div class="wrap">
     <div class="hero-hook">
-      <p class="eyebrow">V3 · RACE CUTOFF × SHOE COST × RE-RANK</p>
+      <p class="eyebrow">V4 · RACE CUTOFF × SHOE COST × RE-RANK</p>
       <h1 class="hook">AI 1위가 <span class="hl">내 컷오프</span>를 통과할까.</h1>
     </div>
 
@@ -35,6 +35,7 @@
         <p class="line hv-line" id="hero-flip">{{ rr_default.flip_sentence }}</p>
         <p class="hv-mini" id="hero-mini">{% if rr_default.ai_top %}AI 1위 {{ rr_default.ai_top.name }} {{ sgn(rr_default.ai_top.margin) }}분 {{ '탈락' if rr_default.ai_top.reason else '통과' }}{% endif %}{% if rr_default.race_top %} → 내 조건 1위 {{ rr_default.race_top.name }} (여유 {{ sgn(rr_default.race_top.margin) }}분){% endif %} · 바뀐 순위 {{ rr_default.moved }}개</p>
         <p class="hv-cta"><a href="#rerank">전체 재정렬 표 보기 ↓</a></p>
+        <p class="hv-src" id="hero-src">{% if rr_default.ai_top %}<a href="{{ rr_default.ai_top.genrank_url }}" target="_blank" rel="noopener">GenRank {{ rr_default.ai_top.name }} 원본 페이지 →</a>{% endif %}{% if rr_default.race_top %}{% if rr_default.ai_top %} · {% endif %}<a href="{{ rr_default.race_top.genrank_url }}" target="_blank" rel="noopener">GenRank {{ rr_default.race_top.name }} 원본 페이지 →</a>{% endif %}</p>
       </div>
     </div>
 
@@ -43,9 +44,9 @@
       <p class="fc-big">6개 AI가 1위로 부른 러닝화는 <span class="fc-num">{{ distinct_first_shoes|length }}</span>개로 갈렸다</p>
       <p class="fc-sub">“요즘 많이 신는 러닝화 추천해 줘” — 6개 모델이 <strong>{{ distinct_first_shoes|length }}개의 서로 다른 1위</strong>를 냈고{% if naver_tab %}, Naver AI Tab 1~5위 중 {{ nav_tab_unique|length }}개는 다른 5개 모델이 한 번도 부르지 않았으며 인용 {{ naver_tab.citations }}건은 전부 {{ naver_tab.domains[0][0] if naver_tab.domains else '—' }} 상품 페이지였다{% endif %}.</p>
       <ul class="fc-picks">
-        {% for m in shoe_models %}<li><span class="fc-m">{{ m.name }}</span><span class="fc-a" aria-hidden="true">→</span><strong>{{ m.top or '지목 없음' }}</strong></li>{% endfor %}
+        {% for m in shoe_models %}<li><span class="fc-m">{{ m.name }}</span><span class="fc-a" aria-hidden="true">→</span><strong>{% if m.top_url %}<a href="{{ m.top_url }}" target="_blank" rel="noopener">{{ m.top }}</a>{% else %}{{ m.top or '지목 없음' }}{% endif %}</strong></li>{% endfor %}
       </ul>
-      <p class="fc-link"><a href="#xray">AI 추천 편차 X-ray 보기 ↓</a> · <a href="{{ GR_CAT_RUNNING }}">GenRank 러닝화 순위 원본 →</a></p>
+      <p class="fc-link"><a href="#xray">AI 추천 편차 X-ray 보기 ↓</a> · <a href="{{ q_url('sports-running-best-general') }}" target="_blank" rel="noopener">GenRank 질문 원답변 페이지 →</a> · <a href="{{ GR_CAT_RUNNING }}" target="_blank" rel="noopener">GenRank 러닝화 순위 원본 →</a></p>
     </aside>
 
     <div class="hero-context">
@@ -62,12 +63,13 @@
           <div class="bib-name">{{ seoul.name }}<small>{{ seoul.sub }}</small></div>
           <div class="bib-num">{{ dfirst.cutoff_text }}</div>
           <div class="bib-sub"><span>{{ dfirst.label }} 컷오프</span><span>1km {{ pace(dfirst.cutoff_pace) }}/km</span></div>
+          <p class="bib-src"><a href="{{ seoul.genrank_url }}" target="_blank" rel="noopener">GenRank {{ seoul.name }} 원본 페이지 →</a></p>
           <div class="bib-perf"><span>BIB {{ edition.iso_week }}</span><span>{{ seoul.date }}</span><span>v{{ edition.methodology_version }}</span></div>
         </aside>
         <dl class="statband">
-          <div><dt>GenRank 스포츠 이벤트</dt><dd><b>{{ er.total }}</b><span>개 중 러닝 대회 {{ races|length }}개 컷오프 검증</span></dd></div>
-          <div><dt>러닝화 및 러닝 장비</dt><dd><b>{{ rr.total }}</b><span>개 중 상위 10개 원가·AI 편차</span></dd></div>
-          <div><dt>같은 질문에 6개 AI</dt><dd><b>{{ distinct_first_shoes|length }}</b><span>개의 서로 다른 1위</span></dd></div>
+          <div><dt>GenRank 스포츠 이벤트</dt><dd><b>{{ er.total }}</b><span>개 중 러닝 대회 {{ races|length }}개 컷오프 검증</span><a class="stat-src" href="{{ GR_CAT_EVENTS }}" target="_blank" rel="noopener">GenRank 스포츠 이벤트 순위 원본 →</a></dd></div>
+          <div><dt>러닝화 및 러닝 장비</dt><dd><b>{{ rr.total }}</b><span>개 중 상위 10개 원가·AI 편차</span><a class="stat-src" href="{{ GR_CAT_RUNNING }}" target="_blank" rel="noopener">GenRank 러닝화 순위 원본 →</a></dd></div>
+          <div><dt>같은 질문에 6개 AI</dt><dd><b>{{ distinct_first_shoes|length }}</b><span>개의 서로 다른 1위</span><a class="stat-src" href="{{ q_url('sports-running-best-general') }}" target="_blank" rel="noopener">GenRank 질문 원답변 페이지 →</a></dd></div>
         </dl>
       </div>
     </div>
@@ -106,6 +108,7 @@
           <button type="button" class="btn btn-ghost btn-sm" id="rr-copy-text">요약 문구 복사</button>
           <button type="button" class="btn btn-ghost btn-sm" id="rr-save-goal">현재 목표 기록 보관함에 저장</button>
         </div>
+        <p class="res-src" id="rr-src">{% if rr_default.ai_top %}<a href="{{ rr_default.ai_top.genrank_url }}" target="_blank" rel="noopener">GenRank {{ rr_default.ai_top.name }} 원본 페이지 →</a>{% endif %}{% if rr_default.race_top %}{% if rr_default.ai_top %} · {% endif %}<a href="{{ rr_default.race_top.genrank_url }}" target="_blank" rel="noopener">GenRank {{ rr_default.race_top.name }} 원본 페이지 →</a>{% endif %}{% if rr_default.shoe_top %} · <a href="{{ rr_default.shoe_top.genrank_url }}" target="_blank" rel="noopener">GenRank {{ rr_default.shoe_top.name }} 원본 페이지 →</a>{% endif %}</p>
         <p class="copy-status" id="rr-copy-status" role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -141,7 +144,7 @@
             <td class="num">{{ row.cutoff_text }}</td>
             <td class="num{{ ' neg' if row.margin < 0 else '' }}">{{ sgn(row.margin) }}분</td>
             <td><span class="vtag v-{{ row.verdict_key }}">{{ row.verdict_label }}</span></td>
-            <td class="nowrap"><a class="gref" href="{{ row.genrank_url }}" target="_blank" rel="noopener">GenRank</a> <a href="{{ base }}{{ row.ics }}" download>.ics</a> <button type="button" class="bkm" data-book-race="{{ row.slug }}" aria-pressed="false" aria-label="{{ row.name }} 보관함에 넣기" title="보관함에 넣기">☆</button></td>
+            <td class="nowrap"><a class="gref" href="{{ row.genrank_url }}" target="_blank" rel="noopener" aria-label="{{ row.name }} GenRank 원본 페이지">GenRank 원본 →</a> <a href="{{ base }}{{ row.ics }}" download>.ics</a> <button type="button" class="bkm" data-book-race="{{ row.slug }}" aria-pressed="false" aria-label="{{ row.name }} 보관함에 넣기" title="보관함에 넣기">☆</button></td>
           </tr>
           {% endfor %}
           {% for row in rr_default.race_eliminated %}
@@ -152,7 +155,7 @@
             <td class="num">{{ row.cutoff_text }}</td>
             <td class="num neg">{{ sgn(row.margin) }}분</td>
             <td><span class="vtag v-over">{{ '관문 걸림' if row.reason == 'gate' else '컷 초과' }}</span></td>
-            <td class="nowrap"><a class="gref" href="{{ row.genrank_url }}" target="_blank" rel="noopener">GenRank</a> <a href="{{ base }}{{ row.ics }}" download>.ics</a> <button type="button" class="bkm" data-book-race="{{ row.slug }}" aria-pressed="false" aria-label="{{ row.name }} 보관함에 넣기" title="보관함에 넣기">☆</button></td>
+            <td class="nowrap"><a class="gref" href="{{ row.genrank_url }}" target="_blank" rel="noopener" aria-label="{{ row.name }} GenRank 원본 페이지">GenRank 원본 →</a> <a href="{{ base }}{{ row.ics }}" download>.ics</a> <button type="button" class="bkm" data-book-race="{{ row.slug }}" aria-pressed="false" aria-label="{{ row.name }} 보관함에 넣기" title="보관함에 넣기">☆</button></td>
           </tr>
           {% endfor %}
         </tbody>
@@ -163,7 +166,7 @@
         <p class="empty-act"><button type="button" class="btn btn-sm" id="rr-race-reset">기본값 5:10으로 복원</button></p>
       </div>
     </div>
-    <p class="note">재정렬 규칙: 목표 기록으로 공식 컷오프(구간 관문 포함)를 다시 계산해 <strong>탈락(컷 초과·관문 걸림)한 대회를 빼고</strong>, 남은 대회를 <strong>안전 등급(여유 30분 이상 → 주의 10~30분 → 아슬 10분 미만)</strong> 순, 같은 등급 안에서는 <strong>GenRank 순위</strong> 순으로 다시 번호를 매긴다. AI 순위는 GenRank.com 스포츠 이벤트 순위({{ edition.week_start }} 에디션, v{{ edition.methodology_version }})다. <a href="{{ GR_CAT_EVENTS }}">GenRank 스포츠 이벤트 순위 원본 →</a></p>
+    <p class="note">재정렬 규칙: 목표 기록으로 공식 컷오프(구간 관문 포함)를 다시 계산해 <strong>탈락(컷 초과·관문 걸림)한 대회를 빼고</strong>, 남은 대회를 <strong>안전 등급(여유 30분 이상 → 주의 10~30분 → 아슬 10분 미만)</strong> 순, 같은 등급 안에서는 <strong>GenRank 순위</strong> 순으로 다시 번호를 매긴다. 목표 기록으로 모든 대회가 탈락하면 표 대신 빈 결과 안내와 [기본값 5:10으로 복원] 버튼이 나온다. AI 순위는 GenRank.com 스포츠 이벤트 순위({{ edition.week_start }} 에디션, v{{ edition.methodology_version }})다. 대회별 원본: <a href="{{ GR_CAT_EVENTS }}" target="_blank" rel="noopener">GenRank 스포츠 이벤트 순위 →</a> · <a href="{{ q_url('sports-best-general-5') }}" target="_blank" rel="noopener">질문 원답변 페이지 →</a></p>
 
     <h3 class="tbl-title">러닝화 재정렬 <span class="tbl-sub">예산 안에서 1km당 원가 순(동률이면 정가·GenRank 순위)</span></h3>
     <div class="scroll-x">
@@ -179,7 +182,7 @@
             <td class="num strong">{{ num0(row.cost) }}원<small>/km</small></td>
             <td class="num">{{ num0(row.monthly) }}원</td>
             <td class="num hide-sm">{{ '%.0f'|format(row.weeks) }}주<small class="sub">{{ row.replace_date }}</small></td>
-            <td class="nowrap"><a class="gref" href="{{ row.genrank_url }}" target="_blank" rel="noopener">GenRank</a> <a href="{{ base }}{{ row.ics }}" download>.ics</a> <button type="button" class="bkm" data-book-shoe="{{ row.slug }}" aria-pressed="false" aria-label="{{ row.name }} 보관함에 넣기" title="보관함에 넣기">☆</button></td>
+            <td class="nowrap"><a class="gref" href="{{ row.genrank_url }}" target="_blank" rel="noopener" aria-label="{{ row.name }} GenRank 원본 페이지">GenRank 원본 →</a> <a href="{{ base }}{{ row.ics }}" download>.ics</a> <button type="button" class="bkm" data-book-shoe="{{ row.slug }}" aria-pressed="false" aria-label="{{ row.name }} 보관함에 넣기" title="보관함에 넣기">☆</button></td>
           </tr>
           {% endfor %}
         </tbody>
@@ -192,10 +195,10 @@
     </div>
     <div class="elim-list" id="rr-shoe-out" aria-label="예산 초과로 제외된 러닝화">
       {% for row in rr_default.shoes_out %}
-      <span class="elim-item">예산 초과 제외 · <strong>{{ row.name }}</strong> {{ won(row.price) }} ({{ won(row.over) }} 초과) · <a href="{{ row.genrank_url }}" target="_blank" rel="noopener">GenRank #{{ '%02d'|format(row.ai_rank) }}</a></span>
+      <span class="elim-item">예산 초과 제외 · <strong>{{ row.name }}</strong> {{ won(row.price) }} ({{ won(row.over) }} 초과) · <a href="{{ row.genrank_url }}" target="_blank" rel="noopener">GenRank 원본 #{{ '%02d'|format(row.ai_rank) }} →</a></span>
       {% endfor %}
     </div>
-    <p class="note" id="rr-shoe-note">예산(정가 상한)을 넘는 러닝화는 순위에서 빼되, 무엇이 빠졌는지 아래에 그대로 남긴다. 월 원가는 1km당 원가 × 주간 거리 × 4.345주다. <a href="{{ GR_CAT_RUNNING }}">GenRank 러닝화 순위 원본 →</a></p>
+    <p class="note" id="rr-shoe-note">예산(정가 상한)을 넘는 러닝화는 순위에서 빼되, 무엇이 빠졌는지 아래에 그대로 남긴다. 예산 안에 드는 러닝화가 없으면 표 대신 빈 결과 안내와 [예산 250,000원으로 복원] 버튼이 나온다. 월 원가는 1km당 원가 × 주간 거리 × 4.345주다. 러닝화별 원본: <a href="{{ GR_CAT_RUNNING }}" target="_blank" rel="noopener">GenRank 러닝화 순위 →</a> · <a href="{{ q_url('sports-running-best-general') }}" target="_blank" rel="noopener">질문 원답변 페이지 →</a></p>
   </div>
 </section>
 
@@ -238,6 +241,7 @@
         </div>
         <div class="action-bar" id="cut-actions">
           <a class="btn btn-sm" id="cut-official" href="{{ home_default.race.official_url }}" target="_blank" rel="noopener">{{ '대회 공식 페이지에서 접수·요강 확인 →' if home_default.race.official_is_official else '대회 정보·접수 확인 링크 → (2차 정리)' }}</a>
+          <a class="btn btn-ghost btn-sm" id="cut-genrank" href="{{ home_default.race.genrank_url }}" target="_blank" rel="noopener">GenRank {{ home_default.race.name }} 원본 페이지 →</a>
           <a class="btn btn-ghost btn-sm" id="cut-ics" href="{{ base }}{{ home_default.race.ics }}" download>캘린더에 추가 (.ics)</a>
           <button type="button" class="btn btn-ghost btn-sm bkm-btn" id="cut-book" data-book-race="{{ home_default.race.slug }}" aria-pressed="false">☆ 보관함에 넣기</button>
           <button type="button" class="btn btn-sm btn-plan" id="cut-plan-btn" hidden>목표 달성 플랜 보기</button>
@@ -258,6 +262,7 @@
       </div>
       <button type="button" class="btn btn-ghost btn-sm" id="cut-filter-reset">필터 초기화</button>
     </div>
+    <p class="hint filter-hint" id="cut-filter-hint">검색어나 판정 필터 조합이 0건이면 표 대신 빈 결과 안내와 [필터 초기화] 버튼이 나온다.</p>
 
     <h3 class="tbl-title"><span id="cut-tbl-goal">4:45</span> 기준 — <span id="cut-tbl-group">풀 42.195km</span> 대회 <span id="cut-tbl-count" aria-live="polite">{{ home_rows|length }}</span>개</h3>
     <div class="scroll-x">
@@ -271,7 +276,7 @@
             <td class="num{{ ' neg' if row.calc.margin_min < 0 else '' }}">{{ '%+.0f'|format(row.calc.margin_min) }}분</td>
             <td class="hide-sm">{% if row.calc.worst %}{{ row.calc.worst.place }} · {{ '%+.0f'|format(row.calc.worst.margin_min) }}분{% else %}<span class="mut">관문 시각 비공개</span>{% endif %}</td>
             <td><span class="vtag v-{{ row.calc.verdict.key }}">{{ row.calc.verdict.label }}</span></td>
-            <td class="nowrap"><a class="gref" href="{{ row.race.genrank_url }}" target="_blank" rel="noopener">GenRank</a> <a href="{{ base }}{{ row.race.ics }}" download>.ics</a> <button type="button" class="bkm" data-book-race="{{ row.race.slug }}" aria-pressed="false" aria-label="{{ row.race.name }} 보관함에 넣기" title="보관함에 넣기">☆</button></td>
+            <td class="nowrap"><a class="gref" href="{{ row.race.genrank_url }}" target="_blank" rel="noopener" aria-label="{{ row.race.name }} GenRank 원본 페이지">GenRank 원본 →</a> <a href="{{ base }}{{ row.race.ics }}" download>.ics</a> <button type="button" class="bkm" data-book-race="{{ row.race.slug }}" aria-pressed="false" aria-label="{{ row.race.name }} 보관함에 넣기" title="보관함에 넣기">☆</button></td>
           </tr>
           {% endfor %}
         </tbody>
@@ -282,7 +287,7 @@
       <p class="empty-b" id="cut-empty-b">검색어를 지우거나 판정 필터를 '전체'로 바꾸면 대회가 다시 보입니다.</p>
       <p class="empty-act"><button type="button" class="btn btn-sm" id="cut-empty-reset">필터 초기화</button></p>
     </div>
-    <p class="note">컷오프는 공식 요강에서 옮긴 편집 데이터(기준일 {{ domain_checked }})다. 대구마라톤의 구간 표는 '교통 통제 해제 시각', 경주 벚꽃마라톤 하프는 2026년 통제 해제 시각을 경과 분으로 바꾼 값이다. 기준이 다른 값은 각 대회 페이지에서 밝힌다. 대회별 GenRank 원본은 <a href="{{ GR_CAT_EVENTS }}">GenRank 스포츠 이벤트 순위</a>에서 확인한다.</p>
+    <p class="note">컷오프는 공식 요강에서 옮긴 편집 데이터(기준일 {{ domain_checked }})다. 대구마라톤의 구간 표는 '교통 통제 해제 시각', 경주 벚꽃마라톤 하프는 2026년 통제 해제 시각을 경과 분으로 바꾼 값이다. 기준이 다른 값은 각 대회 페이지에서 밝힌다. 대회별 GenRank 원본은 <a href="{{ GR_CAT_EVENTS }}" target="_blank" rel="noopener">GenRank 스포츠 이벤트 순위</a> · <a href="{{ q_url('sports-best-general-5') }}" target="_blank" rel="noopener">질문 원답변 페이지</a>에서 확인한다.</p>
   </div>
 </section>
 
@@ -322,13 +327,13 @@
             <td class="num">{{ won(s.price_krw) }}</td>
             <td class="num strong">{{ num0(s.cost_per_km) }}원<small>/km</small></td>
             <td class="num">{{ '%.0f'|format(s.weeks) }}주<small class="sub">{{ s.replace_date }}</small></td>
-            <td class="nowrap"><a class="gref" href="{{ s.genrank_url }}" target="_blank" rel="noopener">GenRank</a> <a href="{{ base }}{{ s.ics }}" download>.ics</a> <button type="button" class="bkm" data-book-shoe="{{ s.slug }}" aria-pressed="false" aria-label="{{ s.name }} 보관함에 넣기" title="보관함에 넣기">☆</button></td>
+            <td class="nowrap"><a class="gref" href="{{ s.genrank_url }}" target="_blank" rel="noopener" aria-label="{{ s.name }} GenRank 원본 페이지">GenRank 원본 →</a> <a href="{{ base }}{{ s.ics }}" download>.ics</a> <button type="button" class="bkm" data-book-shoe="{{ s.slug }}" aria-pressed="false" aria-label="{{ s.name }} 보관함에 넣기" title="보관함에 넣기">☆</button></td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-    <p class="note">가격은 국내 정가·출시가(기준일 {{ domain_checked }}), 수명은 업계 통용 범위를 용도별로 묶은 가정(데일리·쿠션 650km, 템포·하이브리드 550km, 레이싱 350km)이다. 세일가·이월가는 모델마다 달라 반영하지 않았다. 러닝화별 GenRank 원본은 <a href="{{ GR_CAT_RUNNING }}">GenRank 러닝화 및 러닝 장비 순위</a>에서 확인한다.</p>
+    <p class="note">가격은 국내 정가·출시가(기준일 {{ domain_checked }}), 수명은 업계 통용 범위를 용도별로 묶은 가정(데일리·쿠션 650km, 템포·하이브리드 550km, 레이싱 350km)이다. 세일가·이월가는 모델마다 달라 반영하지 않았다. 러닝화별 GenRank 원본은 <a href="{{ GR_CAT_RUNNING }}" target="_blank" rel="noopener">GenRank 러닝화 및 러닝 장비 순위</a> · <a href="{{ q_url('sports-running-best-general') }}" target="_blank" rel="noopener">질문 원답변 페이지</a>에서 확인한다.</p>
   </div>
 </section>
 
@@ -347,11 +352,12 @@
       {% for m in shoe_models %}
       <div class="ledger-row">
         <div class="l-model"><strong>{{ m.name }}</strong><small>가중치 {{ pct(m.weight) }} · {{ m.route }}</small></div>
-        <div class="l-pick"><span class="l-no">1</span>{{ m.top or '지목 없음' }}{% if m.entities|length > 1 %}<small>2위 {{ m.entities[1].name }} · 3위 {{ m.entities[2].name if m.entities|length > 2 else '—' }}</small>{% endif %}</div>
+        <div class="l-pick"><span class="l-no">1</span>{% if m.top_url %}<a href="{{ m.top_url }}" target="_blank" rel="noopener" title="GenRank {{ m.top }} 원본 페이지">{{ m.top }}</a>{% else %}{{ m.top or '지목 없음' }}{% endif %}{% if m.entities|length > 1 %}<small>2위 {{ m.entities[1].name }} · 3위 {{ m.entities[2].name if m.entities|length > 2 else '—' }}</small>{% endif %}</div>
         <div class="l-cit">인용 {{ m.citations }}건<small>{% for d, c in m.domains[:3] %}{{ d }}{% if not loop.last %} · {% endif %}{% endfor %}{% if not m.domains %}인용 없음{% endif %}</small></div>
       </div>
       {% endfor %}
     </div>
+    <p class="note src-line">출처: <a href="{{ q_url('sports-running-best-general') }}" target="_blank" rel="noopener">GenRank 질문 원답변 페이지 — “{{ q_shoe.question.text }}” ({{ q_shoe.week_start }}) →</a> · <a href="{{ GR_CAT_RUNNING }}" target="_blank" rel="noopener">러닝화 및 러닝 장비 순위 원본 →</a></p>
 
     {% if naver_tab %}
     <div class="callout">
@@ -364,7 +370,7 @@
     <div class="scroll-x">
       <table class="tbl tbl-xray">
         <thead>
-          <tr><th>러닝화</th>{% for sf in surfaces %}<th class="num xh">{{ sf.name }}<small>{{ sf.weight }}%</small></th>{% endfor %}<th class="num">합계</th></tr>
+          <tr><th>러닝화</th>{% for sf in surfaces %}<th class="num xh">{{ sf.name }}<small>{{ sf.weight }}%</small></th>{% endfor %}<th class="num">합계</th><th>출처</th></tr>
         </thead>
         <tbody>
           {% for row in xray_rows %}
@@ -374,23 +380,25 @@
             <td class="xc{{ ' zero' if c.mentions == 0 else '' }}" data-v="{{ c.mentions }}"><span class="xn">{{ c.mentions }}</span><span class="xbar" style="--w: {{ (100 * c.mentions / (c.trials or 1))|round(0) }}%"></span></td>
             {% endfor %}
             <td class="num strong">{{ row.total }}<small>/{{ row.trials }}</small></td>
+            <td class="nowrap"><a class="gref" href="{{ row.genrank_url }}" target="_blank" rel="noopener" aria-label="{{ row.name }} GenRank 원본 페이지">GenRank 원본 →</a></td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
     </div>
-    <p class="note">셀의 막대는 그 모델이 4주 동안 이 제품을 부른 비율(멘션 ÷ 시도)이다. 0이면 막대가 없고 회색 점만 남는다. 예: {{ xray_rows[0].name }}은 {{ surfaces|map(attribute='name')|list|length }}개 모델 중 최다 {{ xray_rows[0].max }}회 ↔ 최저 {{ xray_rows[0].min }}회 — 같은 1위 제품인데 어떤 AI는 부르지 않는다.</p>
+    <p class="note">셀의 막대는 그 모델이 4주 동안 이 제품을 부른 비율(멘션 ÷ 시도)이다. 0이면 막대가 없고 회색 점만 남는다. 예: {{ xray_rows[0].name }}은 {{ surfaces|map(attribute='name')|list|length }}개 모델 중 최다 {{ xray_rows[0].max }}회 ↔ 최저 {{ xray_rows[0].min }}회 — 같은 1위 제품인데 어떤 AI는 부르지 않는다. 각 러닝화의 GenRank 원본은 표 오른쪽 ‘GenRank 원본 →’ 링크에서 바로 열린다.</p>
 
     <h3 class="tbl-title">마라톤 질문은 어땠나 <span class="tbl-sub"><q>국내 마라톤 대회 중에 유명한 거 뭐 있어?</q> · {{ q_mar.week_start }} · v{{ q_mar.methodology_version }}</span></h3>
     <div class="ledger" aria-label="마라톤 질문 모델별 1~4위">
       {% for m in mar_models %}
       <div class="ledger-row">
         <div class="l-model"><strong>{{ m.name }}</strong><small>가중치 {{ pct(m.weight) }} · 인용 {{ m.citations }}건</small></div>
-        <div class="l-pick"><span class="l-no">1</span>{{ m.top }}<small>{% for e in m.entities[1:4] %}{{ e.rank }}위 {{ e.name }}{% if not loop.last %} · {% endif %}{% endfor %}{% if m.entities|length == 1 %}1곳만 지목{% endif %}</small></div>
+        <div class="l-pick"><span class="l-no">1</span>{% if m.top_url %}<a href="{{ m.top_url }}" target="_blank" rel="noopener" title="GenRank {{ m.top }} 원본 페이지">{{ m.top }}</a>{% else %}{{ m.top }}{% endif %}<small>{% for e in m.entities[1:4] %}{{ e.rank }}위 {{ e.name }}{% if not loop.last %} · {% endif %}{% endfor %}{% if m.entities|length == 1 %}1곳만 지목{% endif %}</small></div>
         <div class="l-cit">{{ m.entities|length }}곳 지목<small>{% for d, c in m.domains[:2] %}{{ d }}{% if not loop.last %} · {% endif %}{% endfor %}{% if not m.domains %}인용 없음{% endif %}</small></div>
       </div>
       {% endfor %}
     </div>
+    <p class="note src-line">출처: <a href="{{ q_url('sports-best-general-5') }}" target="_blank" rel="noopener">GenRank 질문 원답변 페이지 — “{{ q_mar.question.text }}” ({{ q_mar.week_start }}) →</a> · <a href="{{ GR_CAT_EVENTS }}" target="_blank" rel="noopener">스포츠 이벤트 순위 원본 →</a></p>
     <p class="note">마라톤 질문은 6개 모델 모두 1위를 <strong>서울마라톤</strong>으로 꼽았다(1위 종류 {{ distinct_first_mar|length }}개). 다만 지목한 대회 수는 4~8곳으로 갈렸고, {{ distinct_first_mar|length }}곳이 아닌 2~5위 순서도 모델마다 달랐다.</p>
 
     <div class="split-two">
@@ -448,7 +456,7 @@
               {% for r in races %}
               <tr>
                 <td class="num"><strong>{{ '%02d'|format(r.genrank_rank) }}</strong> <small class="dl dl-{{ r.genrank_delta.cls }}">{{ r.genrank_delta.text }}</small></td>
-                <td><a href="race/{{ r.slug }}/">{{ r.name }}</a><small class="role">{{ r.season }} · {{ r.distances[0].label }} {{ r.distances[0].cutoff_text }}</small></td>
+                <td><a href="race/{{ r.slug }}/">{{ r.name }}</a><small class="role">{{ r.season }} · {{ r.distances[0].label }} {{ r.distances[0].cutoff_text }} · <a href="{{ r.genrank_url }}" target="_blank" rel="noopener" aria-label="{{ r.name }} GenRank 원본 페이지">GenRank 원본 →</a></small></td>
                 <td class="num">{{ score1(r.genrank_score) }}</td>
                 <td class="num hide-sm">{{ r.distances[0].cutoff_text }}</td>
               </tr>
@@ -466,7 +474,7 @@
               {% for s in shoes %}
               <tr>
                 <td class="num"><strong>{{ '%02d'|format(s.genrank_rank) }}</strong> <small class="dl dl-{{ s.genrank_delta.cls }}">{{ s.genrank_delta.text }}</small></td>
-                <td><a href="shoe/{{ s.slug }}/">{{ s.name }}</a><small class="role">{{ s.role }} · {{ won(s.price_krw) }}</small></td>
+                <td><a href="shoe/{{ s.slug }}/">{{ s.name }}</a><small class="role">{{ s.role }} · {{ won(s.price_krw) }} · <a href="{{ s.genrank_url }}" target="_blank" rel="noopener" aria-label="{{ s.name }} GenRank 원본 페이지">GenRank 원본 →</a></small></td>
                 <td class="num">{{ score1(s.genrank_score) }}</td>
                 <td class="num hide-sm">{{ won(s.price_krw) }}</td>
               </tr>

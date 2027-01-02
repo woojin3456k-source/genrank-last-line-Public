@@ -613,6 +613,89 @@ def main() -> int:
                     fails.append(f"docs/{fn}: 크기 {w}×{h}")
     notes.append("docs/desktop-v3.png(1280×720)·docs/mobile-v3.png 존재 · README 임베드")
 
+    # ================= v4 검증 =================
+    # 20) GenRank.com 출처 페이지 직접 링크 — 모든 대회·러닝화·카테고리·질문에 실제 GenRank 경로 링크
+    snap_slugs = ({x["slug"] for x in snap["categories"]["events-sports"]["rankings"]["rankings"]}
+                  | {x["slug"] for x in snap["categories"]["products-sports-running"]["rankings"]["rankings"]})
+    bad_slugs = set()
+    for p in pages:
+        html = p.read_text(encoding="utf-8")
+        for raw_slug in re.findall(r'https://www\.genrank\.com/ko-kr/e/([^"#?&\\]+)', html):
+            u = urllib.parse.unquote(raw_slug)
+            if u not in snap_slugs:
+                bad_slugs.add(u)
+    if bad_slugs:
+        fails.append(f"스냅샷에 없는 GenRank 엔티티 슬러그 링크: {sorted(bad_slugs)[:5]}")
+    else:
+        notes.append("GenRank 엔티티 링크 슬러그 전부 스냅샷 rankings의 실제 slug와 일치 (지어낸 URL 0건)")
+    v4_home_must = [
+        'id="hero-src"', 'id="rr-src"', 'id="cut-genrank"', 'class="bib-src"', 'class="stat-src"', 'src-line',
+        'id="cut-filter-hint"', "GenRank 원본 →", "원본 페이지 →", "GenRank 질문 원답변 페이지 →",
+        'href="https://www.genrank.com/ko-kr/c/events-sports"', 'href="https://www.genrank.com/ko-kr/c/products-sports-running"',
+        'href="https://www.genrank.com/ko-kr/q/sports-best-general-5"', 'href="https://www.genrank.com/ko-kr/q/sports-running-best-general"',
+    ]
+    for must in v4_home_must:
+        if must not in home:
+            fails.append(f"v4 홈 정적 HTML에 '{must}' 없음")
+    ent_links_home = len(re.findall(r'href="https://www\.genrank\.com/ko-kr/e/', home))
+    q_links_home = len(re.findall(r'href="https://www\.genrank\.com/ko-kr/q/', home))
+    cat_links_home = len(re.findall(r'href="https://www\.genrank\.com/ko-kr/c/', home))
+    if ent_links_home < 90:
+        fails.append(f"v4 홈 엔티티 직결 링크 {ent_links_home}개 — 90 이상이어야 함")
+    if q_links_home < 6 or cat_links_home < 8:
+        fails.append(f"v4 홈 질문·카테고리 링크 부족 (q {q_links_home} · c {cat_links_home})")
+    # 표 행마다 엔티티 링크가 있는지 (재정렬·컷오프·원가·X-ray·순위판)
+    for tbl_id, row_min in (("rr-race-tbody", 8), ("rr-shoe-tbody", 8), ("cut-tbody", 12), ("cost-tbody", 10)):
+        m = re.search(r'<tbody id="' + tbl_id + r'">(.*?)</tbody>', home, re.S)
+        if not m:
+            fails.append(f"v4 {tbl_id} tbody 없음")
+            continue
+        rows_html = re.findall(r'<tr\b.*?</tr>', m.group(1), re.S)
+        miss = sum(1 for r in rows_html if '/ko-kr/e/' not in r)
+        if len(rows_html) < row_min or miss:
+            fails.append(f"v4 {tbl_id} 행 {len(rows_html)}개 중 GenRank 엔티티 링크 누락 {miss}개")
+    xray_rows_html = re.findall(r'<tr>\s*<td><a href="shoe/[^"]+/">.*?</tr>', home, re.S)
+    xray_rows_html = [r for r in xray_rows_html if 'class="xbar"' in r]
+    if len(xray_rows_html) < 10 or any('/ko-kr/e/' not in r for r in xray_rows_html):
+        fails.append(f"v4 X-ray 표 행 {len(xray_rows_html)}개 중 엔티티 링크 누락")
+    flip_part = home[home.find('id="flipcard"'):home.find('class="hero-context"')]
+    if len(re.findall(r'class="fc-picks".*?</ul>', flip_part, re.S)) == 0 or flip_part.count('/ko-kr/e/') < 6:
+        fails.append("v4 반전 카드 모델별 1위 엔티티 링크 6개 미만")
+    race_seoul_v4 = (DIST / "race" / "서울마라톤" / "index.html").read_text(encoding="utf-8")
+    shoe1_v4 = (DIST / "shoe" / "나이키-페가수스-41" / "index.html").read_text(encoding="utf-8")
+    if "GenRank 서울마라톤 원본 페이지 →" not in race_seoul_v4 or "질문 원답변 페이지 →" not in race_seoul_v4:
+        fails.append("v4 대회 페이지 GenRank 원본·질문 링크 문구 없음")
+    if "GenRank 나이키 페가수스 41 원본 페이지 →" not in shoe1_v4 or shoe1_v4.count('/ko-kr/e/') < 10:
+        fails.append("v4 러닝화 페이지 GenRank 원본 링크 부족")
+    for idx_name, idx_html in (("races", (DIST / "races" / "index.html").read_text(encoding="utf-8")), ("shoes", (DIST / "shoes" / "index.html").read_text(encoding="utf-8"))):
+        if idx_html.count("GenRank 원본 →") < (16 if idx_name == "races" else 10):
+            fails.append(f"v4 /{idx_name}/ 목록 행에 GenRank 원본 링크 부족")
+    # 빈 결과 화면 처리(정적 HTML에 카드·복원 버튼 존재)
+    for eid in ("cut-empty", "cut-empty-reset", "rr-race-empty", "rr-race-reset", "rr-shoe-empty", "rr-shoe-reset"):
+        if f'id="{eid}"' not in home:
+            fails.append(f"v4 빈 결과 요소 '{eid}' 없음")
+    if "필터 초기화" not in home or "기본값 5:10으로 복원" not in home or "예산 250,000원으로 복원" not in home:
+        fails.append("v4 빈 결과 복원 버튼 문구 누락")
+    notes.append(f"v4 GenRank 직결 링크 — 홈 엔티티 {ent_links_home}개·질문 {q_links_home}개·카테고리 {cat_links_home}개 · 대회/러닝화/목록 페이지 전 행 링크 · 빈 결과 카드·복원 버튼 6종 확인")
+    # 21) README 실행 방법 (Quick Start) — 최상단 40줄 이내
+    if readme_p.exists():
+        rl = readme_p.read_text(encoding="utf-8").splitlines()
+        head_qs = "\n".join(rl[:40])
+        for must in ("실행 방법 (Quick Start)", "https://woojin3456k-source.github.io/genrank-last-line-Public/",
+                     "git clone https://github.com/woojin3456k-source/genrank-last-line-Public.git",
+                     "python3 -m http.server 8000", "npx serve .", "python3 scripts/build.py", "python3 scripts/serve.py"):
+            if must not in head_qs:
+                fails.append(f"README 상단 40줄 Quick Start에 '{must}' 없음")
+        notes.append("README 최상단(40줄 안) 실행 방법(Quick Start): 라이브 URL·저장소 경로·git clone·http.server/npx serve·build/serve/check 명령 확인")
+    # 22) v4 문서 스크린샷
+    for fn in ("desktop-v4.png", "mobile-v4.png", "empty-state-v4.png", "empty-budget-v4.png"):
+        fp = APP / "docs" / fn
+        if not fp.exists():
+            fails.append(f"docs/{fn} 없음 (v4 브라우저 검수 스크린샷)")
+        elif fp.read_bytes()[:8] != b"\x89PNG\r\n\x1a\n":
+            fails.append(f"docs/{fn}: PNG 아님")
+    notes.append("docs/desktop-v4.png·docs/mobile-v4.png·docs/empty-state-v4.png·docs/empty-budget-v4.png 존재")
+
     # 17) 선택: 브라우저 검수(Playwright)
     if os.environ.get("LASTLINE_BROWSER_QA") == "1":
         qa = APP / "scripts" / "qa_browser.py"

@@ -23,7 +23,7 @@
             <td><a href="../race/{{ r.slug }}/">{{ r.name }}</a><small class="role">{{ r.date }} · {{ r.place }}</small></td>
             <td class="num">{% for d in r.distances %}{{ d.label }} {{ d.cutoff_text }}{% if not loop.last %} · {% endif %}{% endfor %}</td>
             <td><span class="status status-{{ r.status }}">{{ r.status_label }}</span></td>
-            <td class="nowrap"><a class="gref" href="{{ r.genrank_url }}" target="_blank" rel="noopener">GenRank</a> <a href="{{ base }}{{ r.ics }}" download>.ics</a></td>
+            <td class="nowrap"><a class="gref" href="{{ r.genrank_url }}" target="_blank" rel="noopener" aria-label="{{ r.name }} GenRank 원본 페이지">GenRank 원본 →</a> <a href="{{ base }}{{ r.ics }}" download>.ics</a></td>
           </tr>
           {% endfor %}
         </tbody>
@@ -39,6 +39,7 @@
       </ul>
       <p class="note">공식 요강에서 제한시간을 확인하기 전에는 컷오프를 계산하지 않는다. 지어낸 숫자를 넣지 않기 위해서다.</p>
     </details>
+    <p class="note">출처: <a href="{{ GR_CAT_EVENTS }}" target="_blank" rel="noopener">GenRank 스포츠 이벤트 순위 원본 →</a> · <a href="{{ q_url('sports-best-general-5') }}" target="_blank" rel="noopener">질문 원답변 페이지 →</a></p>
     <p class="note"><a href="../#rerank">← 내 목표 기록으로 AI 순위 다시 짜기</a> · <a href="../shoes/">러닝화 10종 전체 목록 →</a></p>
   </div>
 </section>

@@ -12,6 +12,13 @@
   var esc = C.esc, pad = C.pad, r0 = C.r0, sgn = C.sgn, fmtHMS = C.fmtHMS, fmtPace = C.fmtPace, fmtKm = C.fmtKm, fmtNum = C.fmtNum, fmtWon = C.fmtWon, fmtSigned = C.fmtSigned;
   var BASE = D.base || './';
 
+  /* GenRank 원본 페이지 링크 (표·카드 옆에 붙는 직접 출처 링크) */
+  function genrankLinks(items) {
+    return items.filter(function (x) { return x && x.name && x.url; }).map(function (x) {
+      return '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">GenRank ' + esc(x.name) + ' 원본 페이지 →</a>';
+    }).join(' · ');
+  }
+
   /* ---------- 데이터 스냅샷 로딩(스켈레톤)·느린 응답 안내·재시도 배지 ---------- */
   (function snapshotCheck() {
     if (!window.fetch) return;
@@ -183,7 +190,7 @@
         '<td class="num">' + esc(r.cutoff_text) + '</td>' +
         '<td class="num' + marginCls + '">' + sgn(r.margin) + '분</td>' +
         '<td><span class="vtag v-' + vk + '">' + esc(vlabel) + '</span></td>' +
-        '<td class="nowrap"><a class="gref" href="' + esc(r.genrank_url) + '" target="_blank" rel="noopener">GenRank</a> <a href="' + BASE + r.ics + '" download>.ics</a> <button type="button" class="bkm" data-book-race="' + esc(r.slug) + '" aria-pressed="false" aria-label="' + esc(r.name) + ' 보관함에 넣기" title="보관함에 넣기">☆</button></td>' +
+        '<td class="nowrap"><a class="gref" href="' + esc(r.genrank_url) + '" target="_blank" rel="noopener" aria-label="' + esc(r.name) + ' GenRank 원본 페이지">GenRank 원본 →</a> <a href="' + BASE + r.ics + '" download>.ics</a> <button type="button" class="bkm" data-book-race="' + esc(r.slug) + '" aria-pressed="false" aria-label="' + esc(r.name) + ' 보관함에 넣기" title="보관함에 넣기">☆</button></td>' +
         '</tr>';
     }
     function shoeRowHtml(r) {
@@ -196,7 +203,7 @@
         '<td class="num strong">' + fmtNum(r.cost) + '원<small>/km</small></td>' +
         '<td class="num">' + fmtNum(r.monthly) + '원</td>' +
         '<td class="num hide-sm">' + Math.round(r.weeks) + '주<small class="sub">' + r.replace_date + '</small></td>' +
-        '<td class="nowrap"><a class="gref" href="' + esc(r.genrank_url) + '" target="_blank" rel="noopener">GenRank</a> <a href="' + BASE + r.ics + '" download>.ics</a> <button type="button" class="bkm" data-book-shoe="' + esc(r.slug) + '" aria-pressed="false" aria-label="' + esc(r.name) + ' 보관함에 넣기" title="보관함에 넣기">☆</button></td>' +
+        '<td class="nowrap"><a class="gref" href="' + esc(r.genrank_url) + '" target="_blank" rel="noopener" aria-label="' + esc(r.name) + ' GenRank 원본 페이지">GenRank 원본 →</a> <a href="' + BASE + r.ics + '" download>.ics</a> <button type="button" class="bkm" data-book-shoe="' + esc(r.slug) + '" aria-pressed="false" aria-label="' + esc(r.name) + ' 보관함에 넣기" title="보관함에 넣기">☆</button></td>' +
         '</tr>';
     }
 
@@ -232,6 +239,14 @@
       var rrCur = $('rr-current');
       if (rrCur) rrCur.textContent = '목표 ' + fmtHMS(rr.goalMin) + ' · 주간 ' + rr.weekly + 'km · 예산 ' + fmtWon(rr.budget);
 
+      /* 판정 옆 GenRank 원본 페이지 직접 링크 */
+      var pair = [];
+      if (aiTop) pair.push({ name: aiTop.name, url: aiTop.genrank_url });
+      if (top) pair.push({ name: top.name, url: top.genrank_url });
+      var hSrc = $('hero-src'); if (hSrc) hSrc.innerHTML = genrankLinks(pair);
+      var rSrc = $('rr-src');
+      if (rSrc) { var p2 = pair.slice(); if (res.shoe_top) p2.push({ name: res.shoe_top.name, url: res.shoe_top.genrank_url }); rSrc.innerHTML = genrankLinks(p2); }
+
       var tbody = $('rr-race-tbody'), table = $('rr-race-table'), empty = $('rr-race-empty');
       tbody.innerHTML = res.race_ranked.map(raceRowHtml).join('') + res.race_eliminated.map(raceRowHtml).join('');
       if (res.race_survivors_empty) {
@@ -248,7 +263,7 @@
         $('rr-shoe-empty-b').textContent = res.shoe_sentence;
       } else { st.hidden = false; se.hidden = true; }
       $('rr-shoe-out').innerHTML = res.shoes_out.map(function (r) {
-        return '<span class="elim-item">예산 초과 제외 · <strong>' + esc(r.name) + '</strong> ' + fmtWon(r.price) + ' (' + fmtWon(r.over) + ' 초과) · <a href="' + esc(r.genrank_url) + '" target="_blank" rel="noopener">GenRank #' + pad(r.ai_rank) + '</a></span>';
+        return '<span class="elim-item">예산 초과 제외 · <strong>' + esc(r.name) + '</strong> ' + fmtWon(r.price) + ' (' + fmtWon(r.over) + ' 초과) · <a href="' + esc(r.genrank_url) + '" target="_blank" rel="noopener">GenRank 원본 #' + pad(r.ai_rank) + ' →</a></span>';
       }).join('');
 
       $('sc-big').textContent = res.sc_big;
@@ -362,7 +377,7 @@
         '<td class="num' + (row.c.marginMin < 0 ? ' neg' : '') + '">' + fmtSigned(row.c.marginMin) + '</td>' +
         '<td class="hide-sm">' + worstTxt + '</td>' +
         '<td><span class="vtag v-' + row.c.verdict.key + '">' + esc(row.c.verdict.label) + '</span></td>' +
-        '<td class="nowrap"><a class="gref" href="' + esc(row.race.genrank_url) + '" target="_blank" rel="noopener">GenRank</a> <a href="' + BASE + row.race.ics + '" download>.ics</a> <button type="button" class="bkm" data-book-race="' + esc(row.race.slug) + '" aria-pressed="false" aria-label="' + esc(row.race.name) + ' 보관함에 넣기" title="보관함에 넣기">☆</button></td></tr>';
+        '<td class="nowrap"><a class="gref" href="' + esc(row.race.genrank_url) + '" target="_blank" rel="noopener" aria-label="' + esc(row.race.name) + ' GenRank 원본 페이지">GenRank 원본 →</a> <a href="' + BASE + row.race.ics + '" download>.ics</a> <button type="button" class="bkm" data-book-race="' + esc(row.race.slug) + '" aria-pressed="false" aria-label="' + esc(row.race.name) + ' 보관함에 넣기" title="보관함에 넣기">☆</button></td></tr>';
     }
     function matchCut(row) {
       if (state.filter === 'pass' && row.c.verdict.key === 'over') return false;
@@ -387,9 +402,16 @@
       tbody.innerHTML = filtered.map(cutRowHtml).join('');
       if (!filtered.length) {
         cutTable.hidden = true; cutEmpty.hidden = false;
-        var fl = state.filter === 'pass' ? '통과 가능' : (state.filter === 'over' ? '컷 초과만' : '전체');
-        $('cut-empty-k').textContent = '조건에 맞는 대회가 0개입니다';
-        $('cut-empty-b').textContent = (state.query ? '‘' + state.query + '’ 검색' : '검색어 없음') + ' + ‘' + fl + '’ 필터 결과가 없습니다. 검색어를 지우거나 [필터 초기화]를 누르면 ' + rows.length + '개 대회가 다시 보입니다.';
+        if (!rows.length) {
+          $('cut-empty-k').textContent = '이 종목에 등록된 대회가 없습니다';
+          $('cut-empty-b').textContent = (g ? g.label : state.group) + ' 종목에는 컷오프를 확인한 대회가 아직 없습니다. [풀 42.195km로 되돌리기]를 누르면 대회 목록이 다시 보입니다.';
+          $('cut-empty-reset').textContent = '풀 42.195km로 되돌리기';
+        } else {
+          var fl = state.filter === 'pass' ? '통과 가능' : (state.filter === 'over' ? '컷 초과만' : '전체');
+          $('cut-empty-k').textContent = '조건에 맞는 대회가 0개입니다';
+          $('cut-empty-b').textContent = (state.query ? '‘' + state.query + '’ 검색' : '검색어 없음') + ' + ‘' + fl + '’ 필터 결과가 없습니다. 검색어를 지우거나 [필터 초기화]를 누르면 ' + rows.length + '개 대회가 다시 보입니다.';
+          $('cut-empty-reset').textContent = '필터 초기화';
+        }
       } else { cutTable.hidden = false; cutEmpty.hidden = true; }
       tbody.querySelectorAll('tr').forEach(function (tr) {
         function pick(ev) {
@@ -418,6 +440,8 @@
       $('cut-rem').textContent = c.allowedRemainingPace !== null ? ('30km 뒤 ' + fmtKm(c.remainingKm) + 'km는 ' + fmtPace(c.allowedRemainingPace, true) + '/km까지') : (c.worst ? (c.worst.place + ' 여유 ' + fmtSigned(c.worst.marginMin)) : ('1km ' + fmtPace(c.goalPace, true)));
       var off = $('cut-official');
       if (off) { off.href = race.official_url || '#'; off.textContent = race.official_is_official ? '대회 공식 페이지에서 접수·요강 확인 →' : '대회 정보·접수 확인 링크 → (2차 정리)'; }
+      var gr = $('cut-genrank');
+      if (gr) { gr.href = race.genrank_url || '#'; gr.textContent = 'GenRank ' + race.name + ' 원본 페이지 →'; gr.setAttribute('aria-label', race.name + ' GenRank 원본 페이지'); }
       var ics = $('cut-ics'); if (ics) ics.href = BASE + race.ics;
       var book = $('cut-book'); if (book) { book.dataset.bookRace = race.slug; book.setAttribute('aria-label', race.name + ' 보관함에 넣기'); }
       var pb = $('cut-plan-btn'); if (pb) { pb.hidden = c.verdict.key !== 'over'; pb.textContent = '목표 달성 플랜 보기'; pb.setAttribute('aria-expanded', 'false'); }
@@ -430,7 +454,7 @@
       if (!p.needed) return '<p class="plan-sum">이 대회는 목표 기록이 이미 컷 안에 듭니다. 목표를 늦추거나 관문을 확인해 보세요.</p>';
       var alts = allRows.filter(function (r) { return r.race.slug !== row.race.slug && r.c.verdict.key === 'ok' && r.c.marginMin >= 30; }).sort(function (a, b) { return (b.c.marginMin - a.c.marginMin) || (a.race.rank - b.race.rank); }).slice(0, 3);
       var altHtml = alts.length ? alts.map(function (r) {
-        return '<li><button type="button" class="linkbtn" data-plan-pick="' + esc(r.race.slug) + '">' + esc(r.race.name) + '</button> <small>컷 ' + esc(r.dist.cutoff_text) + ' · 여유 ' + fmtSigned(r.c.marginMin) + ' · <a href="' + esc(r.race.genrank_url) + '" target="_blank" rel="noopener">GenRank #' + pad(r.race.rank) + '</a></small></li>';
+        return '<li><button type="button" class="linkbtn" data-plan-pick="' + esc(r.race.slug) + '">' + esc(r.race.name) + '</button> <small>컷 ' + esc(r.dist.cutoff_text) + ' · 여유 ' + fmtSigned(r.c.marginMin) + ' · <a href="' + esc(r.race.genrank_url) + '" target="_blank" rel="noopener">GenRank 원본 #' + pad(r.race.rank) + ' →</a></small></li>';
       }).join('') : '<li>같은 종목에 여유 30분 이상인 대안 대회가 없습니다. 종목을 바꿔 보세요.</li>';
       return '<p class="plan-k">목표 달성 플랜 · ' + esc(row.race.name) + ' ' + esc(row.dist.label) + '</p>' +
         '<p class="plan-sum">' + esc(p.summary) + '</p>' +
@@ -470,8 +494,18 @@
       document.querySelectorAll('[data-cut-filter]').forEach(function (x) { var on = x.dataset.cutFilter === 'all'; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       renderCut(false); if (cutSearch) cutSearch.focus();
     }
+    function cutEmptyReset() {
+      if (!rowsFor(state.group, state.goalMin).length) {
+        state.group = 'full'; groupSel.value = 'full';
+        state.goalMin = GROUP_DEFAULT['full'] || 285; goalIn.value = fmtHMS(state.goalMin);
+        clearErr(cutErr, goalIn);
+        resetCutFilter();
+        return;
+      }
+      resetCutFilter();
+    }
     var cfr = $('cut-filter-reset'); if (cfr) cfr.addEventListener('click', resetCutFilter);
-    var cer = $('cut-empty-reset'); if (cer) cer.addEventListener('click', resetCutFilter);
+    var cer = $('cut-empty-reset'); if (cer) cer.addEventListener('click', cutEmptyReset);
     var planBtn = $('cut-plan-btn');
     if (planBtn) planBtn.addEventListener('click', function () {
       var planBox = $('cut-plan');
@@ -498,7 +532,7 @@
         '<td class="num">' + fmtWon(s.price) + '</td>' +
         '<td class="num strong">' + fmtNum(r.cost) + '원<small>/km</small></td>' +
         '<td class="num">' + Math.round(r.weeks) + '주<small class="sub">' + r.date + '</small></td>' +
-        '<td class="nowrap"><a class="gref" href="' + esc(s.genrank_url) + '" target="_blank" rel="noopener">GenRank</a> <a href="' + BASE + s.ics + '" download>.ics</a> <button type="button" class="bkm" data-book-shoe="' + esc(s.slug) + '" aria-pressed="false" aria-label="' + esc(s.name) + ' 보관함에 넣기" title="보관함에 넣기">☆</button></td></tr>';
+        '<td class="nowrap"><a class="gref" href="' + esc(s.genrank_url) + '" target="_blank" rel="noopener" aria-label="' + esc(s.name) + ' GenRank 원본 페이지">GenRank 원본 →</a> <a href="' + BASE + s.ics + '" download>.ics</a> <button type="button" class="bkm" data-book-shoe="' + esc(s.slug) + '" aria-pressed="false" aria-label="' + esc(s.name) + ' 보관함에 넣기" title="보관함에 넣기">☆</button></td></tr>';
     }
     function renderCost() {
       var w = rr.weekly, todayIso = C.localTodayIso();
@@ -578,7 +612,7 @@
             '<div class="arch-head"><h5>' + esc(race.name) + '</h5><span class="vtag v-' + c.verdict.key + '">' + esc(c.verdict.label) + '</span></div>' +
             '<p class="arch-meta">' + esc(race.date_text || '') + ' · ' + esc(dist.label) + ' 컷 ' + esc(dist.cutoff_text) + ' · 목표 ' + fmtHMS(goalMin) + ' (' + (dist.group === 'full' ? '재정렬 목표' : '기본 목표') + ') · 1km 목표 ' + fmtPace(c.goalPace, false) + '</p>' +
             '<p class="arch-line">' + esc(c.sentence) + '</p>' + splitsHtml +
-            '<div class="arch-actions"><a class="btn btn-ghost btn-xs" href="race/' + esc(slug) + '/">대회 페이지</a><a class="btn btn-ghost btn-xs" href="' + esc(race.official_url || '#') + '" target="_blank" rel="noopener">' + (race.official_is_official ? '공식 페이지' : '안내 링크') + '</a><a class="btn btn-ghost btn-xs" href="' + BASE + race.ics + '" download>캘린더 .ics</a><a class="btn btn-ghost btn-xs" href="' + esc(race.genrank_url) + '" target="_blank" rel="noopener">GenRank #' + pad(race.rank) + '</a><button type="button" class="btn btn-ghost btn-xs" data-book-race="' + esc(slug) + '">보관 해제</button></div>' +
+            '<div class="arch-actions"><a class="btn btn-ghost btn-xs" href="race/' + esc(slug) + '/">대회 페이지</a><a class="btn btn-ghost btn-xs" href="' + esc(race.official_url || '#') + '" target="_blank" rel="noopener">' + (race.official_is_official ? '공식 페이지' : '안내 링크') + '</a><a class="btn btn-ghost btn-xs" href="' + BASE + race.ics + '" download>캘린더 .ics</a><a class="btn btn-ghost btn-xs" href="' + esc(race.genrank_url) + '" target="_blank" rel="noopener">GenRank 원본 페이지 →</a><button type="button" class="btn btn-ghost btn-xs" data-book-race="' + esc(slug) + '">보관 해제</button></div>' +
             '</article>';
         }).join('');
       }
@@ -597,7 +631,7 @@
             '<label class="fld fld-used" for="used-' + esc(s.slug) + '"><span class="lbl">누적 주행거리 <small>0~' + s.lifespan_default + 'km</small></span><span class="input-unit"><input id="used-' + esc(s.slug) + '" type="number" min="0" max="' + s.lifespan_default + '" step="10" value="' + cal.used + '" inputmode="numeric" data-shoe-used="' + esc(s.slug) + '"> km</span></label>' +
             '<div class="life-bar" aria-hidden="true"><span style="width:' + Math.max(0, Math.min(100, Math.round(cal.pct))) + '%"></span></div>' +
             '<div class="arch-stats"><div><span>남은 수명</span><b>' + cal.left + ' km</b><small>' + Math.round(cal.pct) + '% 소진</small></div><div><span>교체 예상일</span><b>' + cal.replace_date + '</b><small>약 ' + Math.round(cal.weeks) + '주 뒤 (주 ' + rr.weekly + 'km)</small></div><div><span>남은 수명 원가</span><b>' + fmtWon(cal.cost * cal.left) + '</b><small>1km당 ' + fmtNum(cal.cost) + '원</small></div></div>' +
-            '<div class="arch-actions"><button type="button" class="btn btn-ghost btn-xs" data-ics-shoe="' + esc(s.slug) + '">교체 예정일 .ics</button><a class="btn btn-ghost btn-xs" href="shoe/' + esc(s.slug) + '/">러닝화 페이지</a><a class="btn btn-ghost btn-xs" href="' + esc(s.genrank_url) + '" target="_blank" rel="noopener">GenRank #' + pad(s.rank) + '</a><button type="button" class="btn btn-ghost btn-xs" data-book-shoe="' + esc(s.slug) + '">보관 해제</button></div>' +
+            '<div class="arch-actions"><button type="button" class="btn btn-ghost btn-xs" data-ics-shoe="' + esc(s.slug) + '">교체 예정일 .ics</button><a class="btn btn-ghost btn-xs" href="shoe/' + esc(s.slug) + '/">러닝화 페이지</a><a class="btn btn-ghost btn-xs" href="' + esc(s.genrank_url) + '" target="_blank" rel="noopener">GenRank 원본 페이지 →</a><button type="button" class="btn btn-ghost btn-xs" data-book-shoe="' + esc(s.slug) + '">보관 해제</button></div>' +
             '</article>';
         }).join('');
       }
@@ -777,7 +811,7 @@
       });
       alts.sort(function (a, b) { return (b.c.marginMin - a.c.marginMin) || (a.alt.rank - b.alt.rank); });
       var altHtml = alts.slice(0, 3).map(function (x) {
-        return '<li><a href="../' + esc(x.alt.slug) + '/">' + esc(x.alt.name) + '</a> <small>컷 ' + esc(x.d.cutoff_text) + ' · 여유 ' + fmtSigned(x.c.marginMin) + ' · <a href="' + esc(x.alt.genrank_url || '#') + '" target="_blank" rel="noopener">GenRank #' + pad(x.alt.rank) + '</a></small></li>';
+        return '<li><a href="../' + esc(x.alt.slug) + '/">' + esc(x.alt.name) + '</a> <small>컷 ' + esc(x.d.cutoff_text) + ' · 여유 ' + fmtSigned(x.c.marginMin) + ' · <a href="' + esc(x.alt.genrank_url || '#') + '" target="_blank" rel="noopener">GenRank 원본 #' + pad(x.alt.rank) + ' →</a></small></li>';
       }).join('') || '<li>같은 종목에 여유 30분 이상인 대안 대회가 없습니다. 종목을 바꿔 보세요.</li>';
       planBox.innerHTML = '<p class="plan-k">목표 달성 플랜 · ' + esc(D.name) + ' ' + esc(d.label) + '</p>' +
         '<p class="plan-sum">' + esc(p.summary) + '</p>' +

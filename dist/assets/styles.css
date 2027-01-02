@@ -495,3 +495,26 @@ h1.hook{margin:0;font-size:clamp(29px,4.2vw,50px);line-height:1.04;letter-spacin
   .hero-tool{margin-top:8px}
   .hero-context{margin-top:18px;padding-top:14px}
 }
+
+/* ================= v4: GenRank 원본 직접 링크 · 빈 결과 안내 ================= */
+.hv-src{margin:0;font-size:11px;line-height:1.5;font-weight:600;word-break:keep-all}
+.res-src{margin:0;font-size:12px;line-height:1.55;font-weight:600;word-break:keep-all}
+.hv-src a,.res-src a,.src-line a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.hv-src a:hover,.res-src a:hover,.src-line a:hover{color:var(--red)}
+.bib-src{margin:0 0 10px;font-size:11.5px;font-weight:700}
+.bib-src a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.bib-src a:hover{color:var(--red)}
+.stat-src{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.stat-src:hover{color:var(--red)}
+.fc-picks a{color:var(--paper);text-decoration:underline;text-underline-offset:2px}
+.fc-picks a:hover{color:#ff7a5c}
+.l-pick a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.l-pick a:hover{color:var(--red)}
+.filter-hint{margin:8px 0 0}
+.src-line{margin-top:8px}
+.link-list .lk-row{display:flex;align-items:flex-start;gap:10px;border-bottom:1px solid var(--hair2)}
+.link-list .lk-row > a:first-child{flex:1;min-width:0;border-bottom:0}
+.link-list .lk-row > a.lk-src{flex:none;display:inline-block;padding:11px 0;border-bottom:0;font-size:11.5px;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+.link-list .lk-row > a.lk-src:hover{color:var(--red)}
+.tbl-xray{min-width:740px}
+.tbl-cost{min-width:430px}

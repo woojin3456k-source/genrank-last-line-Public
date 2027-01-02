@@ -24,7 +24,7 @@
       <div><dt>대회일</dt><dd>{{ race.date }}<small>{{ race.date_note }}</small></dd></div>
       <div><dt>장소 · 코스</dt><dd>{{ race.place }}<small>{{ race.course_type }} · {{ race.profile }}</small></dd></div>
       <div><dt>제한시간 출처</dt><dd><span class="status status-{{ race.status }}">{{ race.status_label }}</span><small>공식 요강 정리 · GenRank 데이터와 별도</small></dd></div>
-      <div><dt>GenRank 연결</dt><dd><a href="{{ race.genrank_url }}">GenRank에서 이 대회 보기 →</a><small><a href="{{ q_url('sports-best-general-5') }}">질문 원답변 페이지</a></small></dd></div>
+      <div><dt>GenRank 연결</dt><dd><a href="{{ race.genrank_url }}" target="_blank" rel="noopener">GenRank {{ race.name }} 원본 페이지 →</a><small><a href="{{ q_url('sports-best-general-5') }}" target="_blank" rel="noopener">질문 원답변 페이지 →</a></small></dd></div>
     </dl>
     <div class="action-bar" id="race-actions">
       <a class="btn btn-sm" id="race-official" href="{{ race.official_url }}" target="_blank" rel="noopener">{{ '대회 공식 페이지에서 접수·요강 확인 →' if race.official_is_official else '대회 정보·접수 확인 링크 → (2차 정리)' }}</a>
@@ -185,9 +185,10 @@
     <h3 class="tbl-title">같은 종목 다른 대회</h3>
     <div class="link-list">
       {% for o in others %}
-      <a href="../{{ o.slug }}/"><span class="rno">{{ '%02d'|format(o.genrank_rank) }}</span><strong>{{ o.name }}</strong><small>{{ o.season }} · {{ o.distances[0].label }} 컷 {{ o.distances[0].cutoff_text }} · {{ o.status_label }}</small></a>
+      <div class="lk-row"><a href="../{{ o.slug }}/"><span class="rno">{{ '%02d'|format(o.genrank_rank) }}</span><strong>{{ o.name }}</strong><small>{{ o.season }} · {{ o.distances[0].label }} 컷 {{ o.distances[0].cutoff_text }} · {{ o.status_label }}</small></a><a class="gref lk-src" href="{{ o.genrank_url }}" target="_blank" rel="noopener" aria-label="{{ o.name }} GenRank 원본 페이지">GenRank 원본 →</a></div>
       {% endfor %}
     </div>
+    <p class="note"><a href="{{ GR_CAT_EVENTS }}" target="_blank" rel="noopener">GenRank 스포츠 이벤트 순위 원본 →</a> · <a href="{{ q_url('sports-best-general-5') }}" target="_blank" rel="noopener">질문 원답변 페이지 →</a></p>
     <p class="note"><a href="../../#cutoff">← 컷오프 검증기로 돌아가 내 목표 기록으로 전체 대회 비교하기</a></p>
   </div>
 </section>

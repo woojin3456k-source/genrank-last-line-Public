@@ -113,14 +113,15 @@ def load_json(p: Path):
 
 
 # ---------- 분석 ----------
-def model_divergence(results: dict, models_by_id: dict):
-    """질문 결과에서 모델별 엔티티 순위·인용 통계."""
+def model_divergence(results: dict, models_by_id: dict, url_by_name: dict | None = None):
+    """질문 결과에서 모델별 엔티티 순위·인용 통계. url_by_name: 엔티티 이름 → GenRank 엔티티 페이지 URL."""
+    url_by_name = url_by_name or {}
     per_entity: dict[str, dict] = {}
     per_model = []
     for r in results["responses"]:
         mid = r["model_id"]
         m = models_by_id.get(mid, {})
-        ent = [{"name": e["name"], "rank": e["rank"]} for e in sorted(r["entities"], key=lambda x: (x["rank"] is None, x["rank"]))]
+        ent = [{"name": e["name"], "rank": e["rank"], "url": url_by_name.get(e["name"])} for e in sorted(r["entities"], key=lambda x: (x["rank"] is None, x["rank"]))]
         for e in ent:
             per_entity.setdefault(e["name"], {})[mid] = e["rank"]
         doms = {}
@@ -130,6 +131,7 @@ def model_divergence(results: dict, models_by_id: dict):
             "model_id": mid, "name": m.get("name", mid), "weight": m.get("weight"),
             "status": r["status"], "route": r["route"],
             "entities": ent, "top": ent[0]["name"] if ent else None,
+            "top_url": ent[0]["url"] if ent else None,
             "citations": len(r["citations"]),
             "domains": sorted(doms.items(), key=lambda kv: -kv[1]),
         })
@@ -158,10 +160,13 @@ def build():
     surfaces = running["matrix"]["surfaces"]
 
     # --- 질문 결과 분석 ---
+    # 질문 원답변에 나온 이름 → GenRank 사이트 엔티티 페이지 URL(/ko-kr/e/{slug})
+    race_url_by_name = {x["name"]: e_url(x["slug"]) for x in er["rankings"]}
+    shoe_url_by_name = {x["name"]: e_url(x["slug"]) for x in rr["rankings"]}
     q_mar = snapshot["questions"]["marathon"]
     q_shoe = snapshot["questions"]["shoes"]
-    mar_ent, mar_models = model_divergence(q_mar, models_by_id)
-    shoe_ent, shoe_models = model_divergence(q_shoe, models_by_id)
+    mar_ent, mar_models = model_divergence(q_mar, models_by_id, race_url_by_name)
+    shoe_ent, shoe_models = model_divergence(q_shoe, models_by_id, shoe_url_by_name)
 
     # 러닝화 편차 지표
     naver_tab = next((m for m in shoe_models if m["model_id"] == "serpapi/naver-ai-mode"), None)
@@ -364,6 +369,7 @@ def build():
         xray_rows.append({
             "name": s["name"], "slug": s["slug"], "rank": s["genrank_rank"], "cells": s["matrix_cells"],
             "total": s["mentions_total"], "trials": s["trials_total"], "max": s["mentions_max"], "min": s["mentions_min"],
+            "genrank_url": s["genrank_url"],
         })
 
     # 10주 추이 (히스토리 상위 엔티티 중 러닝 대회)
